@@ -34,6 +34,10 @@ Somewhere between pulling shots, I started building little apps for the things I
 - **Recipe Box**: for saving the recipes that actually worked.
 - **My Little Siopao**: still brewing. 👀
 
+<img class="ph-half" src="/img/log.webp" alt="Brew's Cool app: log any drink in seconds"><img class="ph-half" src="/img/journal.webp" alt="Brew's Cool app: your coffee journal">
+
+That's **Brew's Cool**, my coffee journal, in action. You can try it at [brewscool.com](https://brewscool.com)! ☕
+
 ## Wait, who's the little bun? 🥟
 
 That's **Siopao**! He started with my partner. She came up with the idea of an app where couples could share their feelings with each other, and I thought of a little siopao as the character. Back home in the Philippines, siopao is comfort food: warm, soft, and full of heart, just like the people we love. ❤️

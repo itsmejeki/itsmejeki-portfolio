@@ -49,6 +49,17 @@ img{max-width:100%;display:block}
 .btn:hover,nav a.pill:hover,.mhire:hover,.ttbar button:hover,.ttfol:hover,.ttx:hover,.chip:hover{animation:boing .45s ease-out forwards}
 .btn:active,nav a.pill:active,.mhire:active,.ttbar button:active,.ttfol:active,.ttx:active,.chip:active{animation:none;transform:scale(.92)}
 @media (prefers-reduced-motion:reduce){.btn:hover,nav a.pill:hover,.mhire:hover,.ttbar button:hover,.ttfol:hover,.ttx:hover,.chip:hover{animation:none}}
+/* cards lift with a springy bounce */
+.card,.vid{transition:transform .4s cubic-bezier(.34,1.8,.64,1),box-shadow .3s}
+.card:hover,.vid:hover,.card:focus-within,.vid:focus-visible{transform:translateY(-6px) rotate(-.6deg);box-shadow:4px 6px 0 var(--ink)}
+.card:active,.vid:active{transform:translateY(-2px) scale(.98);transition-duration:.1s}
+/* clickable things that don't bounce get a highlighter swipe */
+nav a:not(.pill),.l a,.go,.card a:not(.btn),.chips button,.burger,.x,.logo{transition:background-color .2s,color .2s,box-shadow .2s}
+nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{background:linear-gradient(transparent 45%,var(--yel) 45%,var(--yel) 90%,transparent 90%);border-radius:2px}
+.chips button:not([aria-pressed=true]):hover{background:var(--yel)}
+.chips button[aria-pressed=true]:hover{background:var(--red);border-color:var(--red)}
+.burger:hover,.x:hover{background:var(--yel);border-radius:8px}
+@media (prefers-reduced-motion:reduce){.card,.vid{transition:box-shadow .2s}.card:hover,.vid:hover{transform:none}}
 </style>
 </head>
 <body>

@@ -281,7 +281,7 @@ $('#bSave').onclick=()=>tab==='posts'?savePost(false):saveLists();
 (()=>{const CATS={yt:{howto:'Barista how-to',gear:'Coffee gear',product:'Product review',diy:'Home & DIY',sing:'Singing'},tt:{coffee:'Behind the bar (coffee)',sing:'Singing'}};
 let Q=null;const $q=id=>document.getElementById(id);
 const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];
-const guessYt=t=>/cover|sing|song|karaoke|smule/i.test(t)?'sing':/espresso|coffee|latte|grinder|barista|mocha|brew/i.test(t)?(/unbox|review|grinder|machine/i.test(t)?'gear':'howto'):/how to|diy|install|clean/i.test(t)?'diy':'product';
+const guessYt=t=>/cover|sing|song|karaoke|smule/i.test(t)?'sing':/espresso|coffee|latte|grinder|barista|mocha|brew|breville|bambino|rancilio|silvia|df64|chemex|pour.?over|matcha|cappuccino|cortado|portafilter|tamp/i.test(t)?(/unbox|review|grinder|machine/i.test(t)?'gear':'howto'):/how to|diy|install|clean/i.test(t)?'diy':'product';
 const cats=()=>{$q('qa-cats').innerHTML=Object.entries(CATS[Q.src]).map(([k,l])=>`<button type="button" data-qc="${k}" aria-pressed="${Q.cat===k}">${l}</button>`).join('')};
 const show=()=>{$q('qa-card').hidden=false;$q('qa-src').textContent=Q.src==='tt'?'TikTok':'YouTube';$q('qa-src').className='qa-src'+(Q.src==='yt'?' yt':'');$q('qa-thumb').className='qa-thumb'+(Q.src==='tt'?' tall':'');$q('qa-thumb').style.backgroundImage=Q.thumb?`url('${Q.thumb}')`:'';$q('qa-title').value=Q.title||'';cats()};
 const reset=()=>{Q=null;$q('qa-url').value='';$q('qa-card').hidden=true};

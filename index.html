@@ -112,6 +112,7 @@ html[data-theme=ube] mark{background:#E6DAF8}
 .topt b{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;display:block}.topt small{font-size:12.5px;color:#4A5060}
 .tdot{width:32px;height:32px;border-radius:50%;border:2px solid #1E2230;flex:none;position:relative;overflow:hidden}.tdot i{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%}
 .tcheck{margin-left:auto;font-weight:900;visibility:hidden}.topt[aria-checked=true] .tcheck{visibility:visible}
+.sent.bad{background:var(--note);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -318,7 +319,7 @@ html[data-theme=ube] mark{background:#E6DAF8}
 
 <div class="wrap"><div class="talk">
 <div><h2>LET'S TALK /<br>HIRE ME!</h2><p>Need a barista, app collaborator, or creative content? Let's brew something together!</p><div style="display:flex;gap:14px;flex-wrap:wrap;font-weight:700"><a href="https://www.tiktok.com/@jekijekiyow">TikTok</a><a href="https://www.youtube.com/@ItsMeJeki">YouTube</a><a href="https://brewscool.com">Brew's Cool</a></div></div>
-<form class="form" data-form><label>Name<input id="h-name" autocomplete="name"></label><label>Email<input id="h-email" type="email" autocomplete="email"></label><label>Message<textarea id="h-msg" rows="3"></textarea></label><label class="ok"><input type="checkbox" id="h-ok"><span>OK to use my email only to reply. See <a href="#privacy">Privacy</a>.</span></label><button class="btn red" type="submit">Send message</button><div class="sent" role="status">Looks good! This preview doesn't send yet — on the live site this goes straight to your inbox.</div></form>
+<form class="form" data-form><label>Name<input id="h-name" autocomplete="name"></label><label>Email<input id="h-email" type="email" autocomplete="email"></label><label>Message<textarea id="h-msg" rows="3"></textarea></label><label class="ok"><input type="checkbox" id="h-ok"><span>OK to use my email only to reply. See <a href="#privacy">Privacy</a>.</span></label><button class="btn red" type="submit">Send message</button><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="sent" role="status" aria-live="polite"></div></form>
 <div class="wave"><div class="bubble" data-say>Thanks for stopping by!</div><span class="so" data-sio="excited"></span></div>
 </div></div>
 </section>
@@ -476,7 +477,7 @@ html[data-theme=ube] mark{background:#E6DAF8}
 </div></div>
 <div class="wrap"><div class="talk" id="hireForm">
 <div><h2>LET'S TALK!</h2><p>Prefer email? <b>hello@itsmejeki.com</b> <span class="sample">(placeholder)</span></p><button class="btn" data-toast="Your résumé PDF goes here once you send it to me.">Download résumé (PDF)</button><p style="font-size:14px">Based in Westmont, IL · open to local &amp; remote work</p></div>
-<form class="form" data-form><label>Name<input id="f-name" autocomplete="name"></label><label>Email<input id="f-email" type="email" autocomplete="email"></label><label>What do you need?<select id="f-need"><option>Café / barista work</option><option>App or website prototype</option><option>Content or review</option><option>Just saying hi</option></select></label><label>Message<textarea id="f-msg" rows="4"></textarea></label><label class="ok"><input type="checkbox" id="f-ok"><span>OK to use my email only to reply. See <a href="#privacy">Privacy</a>.</span></label><button class="btn red" type="submit">Send message</button><div class="sent" role="status">Looks good! This preview doesn't send yet — on the live site this goes straight to your inbox.</div></form>
+<form class="form" data-form><label>Name<input id="f-name" autocomplete="name"></label><label>Email<input id="f-email" type="email" autocomplete="email"></label><label>What do you need?<select id="f-need"><option>Café / barista work</option><option>App or website prototype</option><option>Content or review</option><option>Just saying hi</option></select></label><label>Message<textarea id="f-msg" rows="4"></textarea></label><label class="ok"><input type="checkbox" id="f-ok"><span>OK to use my email only to reply. See <a href="#privacy">Privacy</a>.</span></label><button class="btn red" type="submit">Send message</button><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="sent" role="status" aria-live="polite"></div></form>
 <div class="wave"><div class="bubble" data-say>Thanks for stopping by!</div><span class="so" data-sio="excited"></span></div>
 </div></div>
 </section>
@@ -636,7 +637,20 @@ $$('[data-chips]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.cl
 if(k==='posts'){postFilter=f;drawPosts();fill()}
 if(k==='vids'){$$('#allVids .card').forEach(c=>c.hidden=f!=='all'&&c.dataset.k!==f);$('#allVids').scrollTop=0;capVids();$$('[data-tt].open').forEach(ttClose);$('#ttCoffeeSec').hidden=!['all','howto','gear'].includes(f);$('#ttSingSec').hidden=!['all','sing'].includes(f)||!S.tiktok.some(t=>t.category==='sing')}
 if(k==='gear')$$('#gearRows .grow').forEach(r=>r.hidden=f!=='all'&&r.dataset.k!==f)}));
-$$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=f.querySelector('.sent');const em=f.querySelector('[type=email]');if(!em.value||!em.checkValidity()){s.textContent='Add an email so Jeki can write back.';s.classList.add('on');em.focus();return}s.textContent="Looks good! This preview doesn't send yet — on the live site this goes straight to Jeki's inbox.";s.classList.add('on');const b=f.closest('.talk').querySelector('[data-say]');if(b)b.textContent='Yay! Talk soon ☕'}));
+const W3KEY='PASTE_WEB3FORMS_KEY';
+$$('[data-form]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const s=f.querySelector('.sent'),btn=f.querySelector('[type=submit]');const say=(t,bad)=>{s.textContent=t;s.classList.add('on');s.classList.toggle('bad',!!bad)};
+const v=sel=>(f.querySelector(sel)||{}).value||'';const name=v('[autocomplete=name]').trim(),em=f.querySelector('[type=email]'),msg=v('textarea').trim(),need=v('select'),ok=f.querySelector('.ok input');
+if(!em.value||!em.checkValidity()){say('Add an email so Jeki can write back.',true);em.focus();return}
+if(!msg){say('Add a short message first.',true);f.querySelector('textarea').focus();return}
+if(ok&&!ok.checked){say('Tick the box so Jeki can reply to your email.',true);ok.focus();return}
+if(v('[name=botcheck]'))return;
+if(W3KEY.startsWith('PASTE')){say('The message box isn’t connected yet. Please reach Jeki on TikTok or YouTube for now.',true);return}
+btn.disabled=true;const was=btn.textContent;btn.textContent='Sending…';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'New message from itsmejeki.com'+(need?' · '+need:''),from_name:'itsmejeki.com',name:name||'(no name)',email:em.value,replyto:em.value,topic:need||undefined,message:msg})});const d=await r.json().catch(()=>({}));
+if(!r.ok||d.success===false)throw new Error(d.message||'failed');
+say('Sent! ✓ Jeki will get back to you soon.');f.reset();const b=f.closest('.talk')?.querySelector('[data-say]');if(b)b.textContent='Yay! Talk soon ☕'}
+catch(err){say('Hmm, that didn’t send. Please try again in a minute, or reach Jeki on TikTok.',true)}
+btn.disabled=false;btn.textContent=was}));
 const puns=['Deja brew!','Espresso yourself!','Thanks a latte!','You mocha me happy!','Stay grounded.','Brew-tiful day!','Bean thinking of you!','Don\'t worry, be frappe!'];
 let tt2;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt2);tt2=setTimeout(()=>t.classList.remove('on'),2600)};
 const talk=s=>{s.classList.remove('now');void s.offsetWidth;s.classList.add('now');const b=s.parentElement.querySelector('[data-say]');const pl=b&&b.dataset.puns?b.dataset.puns.split('|'):puns;const p=pl[Math.floor(Math.random()*pl.length)];if(b)b.textContent=p;else toast('Siopao says: '+p)};

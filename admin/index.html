@@ -68,6 +68,18 @@ textarea{resize:vertical}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .rowttl{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;line-height:1.25;margin-bottom:6px;flex-basis:100%}.thumb.tall{aspect-ratio:9/16;width:72px;height:auto}
 .ed-row.busy{opacity:.55;pointer-events:none}
+.qa{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:4px 5px 0 var(--ink);margin:6px 0 18px}
+.qa-head{display:flex;gap:12px;align-items:center}
+#qa-url{width:100%;min-height:50px;font-size:16px;border:2px dashed var(--ink);border-radius:10px;padding:10px 14px;box-sizing:border-box;background:#FFFDF6}
+#qa-url:focus{outline:none;border-style:solid;border-color:var(--red)}
+.qa-prev{display:flex;gap:14px;align-items:flex-start}
+.qa-thumb{width:120px;aspect-ratio:16/9;flex:none;border-radius:8px;background:#2A2E3A center/cover;border:1.5px solid var(--edge)}.qa-thumb.tall{width:84px;aspect-ratio:9/16}
+.qa-src{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:#E1F5EE;color:#085041}.qa-src.yt{background:#FCE3E3;color:#8A1C1C}
+.qa-cats,.vfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qa-cats button,.vfilter button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.qa-cats button[aria-pressed=true],.vfilter button[aria-pressed=true]{background:var(--ink);color:#fff}
+.vfilter{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:6px;border-bottom:1.5px dashed var(--edge)}
+.vsep{width:1.5px;height:26px;background:var(--edge);margin:0 4px}
 </style>
 </head>
 <body>
@@ -117,9 +129,20 @@ textarea{resize:vertical}
 
 <!-- VIDEOS -->
 <section data-pane="videos" hidden>
-<h2 style="font-size:24px;margin-top:10px">YouTube <span class="hint">newest first · just paste the link</span></h2><div id="yt"></div><button class="btn ghost small" data-add="yt">+ Add YouTube video</button>
-<h2 style="font-size:24px;margin-top:24px">TikTok</h2><div id="tt"></div><button class="btn ghost small" data-add="tt">+ Add TikTok</button>
-<h2 style="font-size:24px;margin-top:24px">Cafés I've filmed at</h2><div id="cafes"></div><button class="btn ghost small" data-add="cafes">+ Add café</button>
+<div class="qa">
+<div class="qa-head"><span class="so" data-sio="excited" style="width:44px;height:44px"></span><div><h2 style="font-size:22px;margin:0">Add a video</h2><span class="hint">Paste a TikTok or YouTube link. I'll fill in the rest.</span></div></div>
+<input id="qa-url" type="url" placeholder="https://www.tiktok.com/…  or  https://youtu.be/…" autocomplete="off">
+<div id="qa-card" hidden>
+<div class="qa-prev"><div id="qa-thumb" class="qa-thumb"></div><div style="flex:1;min-width:0"><span id="qa-src" class="qa-src"></span><label style="margin-top:6px">Title<input id="qa-title" type="text"></label></div></div>
+<b style="font-size:14px">Where should it go?</b>
+<div class="qa-cats" id="qa-cats"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="qa-go">Add &amp; publish</button><button class="btn ghost" id="qa-cancel">Cancel</button></div>
+</div>
+</div>
+<div class="vfilter" id="vfilter"><button aria-pressed="true" data-vf="all">All</button><button data-vf="yt">YouTube</button><button data-vf="tt">TikTok</button><button data-vf="cafes">Cafés</button><span class="vsep"></span><span id="vcat"></span></div>
+<div class="vsec" data-vs="yt"><h2 style="font-size:24px;margin-top:10px">YouTube <span class="hint">newest first</span></h2><div id="yt"></div><button class="btn ghost small" data-add="yt">+ Add YouTube video</button></div>
+<div class="vsec" data-vs="tt"><h2 style="font-size:24px;margin-top:24px">TikTok <span class="hint">newest first</span></h2><div id="tt"></div><button class="btn ghost small" data-add="tt">+ Add TikTok</button></div>
+<div class="vsec" data-vs="cafes"><h2 style="font-size:24px;margin-top:24px">Cafés I've filmed at</h2><div id="cafes"></div><button class="btn ghost small" data-add="cafes">+ Add café</button></div>
 </section>
 
 <!-- GEAR -->
@@ -236,7 +259,7 @@ const SPEC={
  gear:{get:()=>D.gear.data,blank:{name:'',category:'espresso',kind:'',link:'',photo:'',home:false},fields:[['name','Product name'],['category','Section',{espresso:'Espresso',pour:'Pour-over',tools:'Tools & milk'}],['kind','Label on the card (e.g. Grinder)'],['link','Shop link (affiliate)','url'],['home','Show on the home page','check']],photo:'photo'},
  apps:{get:()=>D.apps.data,blank:{name:'',description:'',status:'web',link:'',screenshot:''},fields:[['name','App name'],['description','One-line description'],['status','Status',{android:'Android app',ios:'iPhone app',web:'Web prototype',progress:'In progress'}],['link','Link (optional — empty shows “Coming soon”)','url']],photo:'screenshot'}};
 const renderList=k=>{const S=SPEC[k],L=S.get();$('#'+k).innerHTML=L.map((r,i)=>{const th=S.photo?src(r[S.photo]):S.thumb?S.thumb(r):'';return `<div class="ed-row" data-k="${k}" data-i="${i}">${S.photo||S.thumb?`<div class="thumb${S.tall?' tall':''}" ${S.photo?'data-photo role="button" tabindex="0"':''} style="${th?`background-image:url('${esc(th)}')`:''}">${th?'':(S.photo?'Add photo':'')}</div>`:''}<div class="f">${(r.title||r.name)?`<b class="rowttl">${esc(r.title||r.name)}</b>`:''}${S.fields.map(([f,lab,t])=>t==='check'?`<label class="check"><input type="checkbox" data-f="${f}" ${r[f]?'checked':''}> ${esc(lab)}</label>`:typeof t==='object'?`<label>${esc(lab)}<select data-f="${f}">${Object.entries(t).map(([v,l])=>`<option value="${v}" ${r[f]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`:`<label>${esc(lab)}<input type="${t==='url'?'url':'text'}" data-f="${f}" value="${esc(r[f])}" ${t==='url'?'placeholder="https://"':''}></label>`).join('')}</div><div class="mv"><button data-mv="-1" title="Move up" aria-label="Move up">↑</button><button data-mv="1" title="Move down" aria-label="Move down">↓</button><button data-rm title="Remove" aria-label="Remove">✕</button></div></div>`}).join('')||'<p class="hint">Nothing here yet.</p>'};
-const renderAll=()=>{renderPosts();Object.keys(SPEC).forEach(renderList)};
+const renderAll=()=>{renderPosts();Object.keys(SPEC).forEach(renderList);window.vfilter&&vfilter()};
 document.addEventListener('input',e=>{const row=e.target.closest('.ed-row'),f=e.target.dataset.f;if(!row||!f)return;const r=SPEC[row.dataset.k].get()[+row.dataset.i];r[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(SPEC[row.dataset.k].thumb&&f==='url'){const th=SPEC[row.dataset.k].thumb(r),b=row.querySelector('.thumb');b.style.backgroundImage=th?`url('${th}')`:''}});
 document.addEventListener('change',e=>{const row=e.target.closest('.ed-row'),f=e.target.dataset.f;if(!row||!f)return;const r=SPEC[row.dataset.k].get()[+row.dataset.i];r[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;dirty=true});
 document.addEventListener('change',async e=>{const row=e.target.closest('.ed-row[data-k=tt]');if(!row||e.target.dataset.f!=='url'||!e.target.value.trim())return;const r=SPEC.tt.get()[+row.dataset.i];
@@ -257,6 +280,37 @@ busy(true);say('Publishing…');try{const r=await api('file',{method:'PUT',body:
 $('#bSave').onclick=()=>tab==='posts'?savePost(false):saveLists();
 load();
 }
+</script>
+
+<script>
+(()=>{const CATS={yt:{howto:'Barista how-to',gear:'Coffee gear',product:'Product review',diy:'Home & DIY',sing:'Singing'},tt:{coffee:'Behind the bar (coffee)',sing:'Singing'}};
+let Q=null;const $q=id=>document.getElementById(id);
+const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];
+const guessYt=t=>/cover|sing|song|karaoke|smule/i.test(t)?'sing':/espresso|coffee|latte|grinder|barista|mocha|brew/i.test(t)?(/unbox|review|grinder|machine/i.test(t)?'gear':'howto'):/how to|diy|install|clean/i.test(t)?'diy':'product';
+const cats=()=>{$q('qa-cats').innerHTML=Object.entries(CATS[Q.src]).map(([k,l])=>`<button type="button" data-qc="${k}" aria-pressed="${Q.cat===k}">${l}</button>`).join('')};
+const show=()=>{$q('qa-card').hidden=false;$q('qa-src').textContent=Q.src==='tt'?'TikTok':'YouTube';$q('qa-src').className='qa-src'+(Q.src==='yt'?' yt':'');$q('qa-thumb').className='qa-thumb'+(Q.src==='tt'?' tall':'');$q('qa-thumb').style.backgroundImage=Q.thumb?`url('${Q.thumb}')`:'';$q('qa-title').value=Q.title||'';cats()};
+const reset=()=>{Q=null;$q('qa-url').value='';$q('qa-card').hidden=true};
+async function look(){const u=$q('qa-url').value.trim();if(!u)return;
+ if(/tiktok\.com/.test(u)){say('Looking up that TikTok… one sec');try{const r=await fetch('/api/admin/tiktok?url='+encodeURIComponent(u));const d=await r.json();if(!r.ok)throw new Error(d.error||'Lookup failed');
+  Q={src:'tt',id:d.id,url:d.url,title:d.title,cat:d.category,thumb:d.preview||''};if(d.preview)TTPREV[d.id]=d.preview;show();
+  say(SPEC.tt.get().some(x=>String(x.url).includes(d.id))?'Heads up: that TikTok is already on your site.':'Found it! Check the title and where it goes, then tap Add & publish.')}catch(e){say(e.message,true)}return}
+ const id=ytId(u);if(!id){say('That doesn’t look like a TikTok or YouTube link.',true);return}
+ let title='';try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id));if(r.ok)title=(await r.json()).title||''}catch{}
+ Q={src:'yt',id,url:'https://www.youtube.com/watch?v='+id,title,cat:guessYt(title),thumb:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`};show();
+ say(SPEC.yt.get().some(x=>ytId(x.url)===id)?'Heads up: that video is already on your site.':'Found it! Check the title and where it goes, then tap Add & publish.')}
+$q('qa-url').addEventListener('change',look);$q('qa-url').addEventListener('paste',()=>setTimeout(look,50));
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-qc]');if(c&&Q){Q.cat=c.dataset.qc;cats();return}
+ if(e.target.closest('#qa-cancel')){reset();say('');return}
+ if(e.target.closest('#qa-go')&&Q){const L=SPEC[Q.src].get();const title=$q('qa-title').value.trim();
+  L.unshift(Q.src==='tt'?{url:Q.url,title,category:Q.cat}:{url:Q.url,category:Q.cat,title});renderList(Q.src);vfilter();reset();await saveLists();return}
+ const f=e.target.closest('[data-vf]');if(f){VF.sec=f.dataset.vf;VF.cat='all';vfilter();return}
+ const g=e.target.closest('[data-vc]');if(g){VF.cat=g.dataset.vc;vfilter()}});
+const VF={sec:'all',cat:'all'};
+window.vfilter=()=>{document.querySelectorAll('[data-vf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vf===VF.sec));
+ document.querySelectorAll('.vsec').forEach(x=>x.hidden=VF.sec!=='all'&&x.dataset.vs!==VF.sec);
+ const cs=VF.sec==='yt'?CATS.yt:VF.sec==='tt'?CATS.tt:null;$q('vcat').innerHTML=cs?['all',...Object.keys(cs)].map(k=>`<button type="button" data-vc="${k}" aria-pressed="${VF.cat===k}">${k==='all'?'Any category':cs[k]}</button>`).join(''):'';
+ ['yt','tt'].forEach(k=>document.querySelectorAll('#'+k+' .ed-row').forEach(r=>{const it=SPEC[k].get()[+r.dataset.i];r.hidden=VF.sec===k&&VF.cat!=='all'&&(it.category||(k==='tt'?'coffee':'howto'))!==VF.cat}))};
+})();
 </script>
 </body>
 </html>

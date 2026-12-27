@@ -89,6 +89,7 @@ textarea{resize:vertical}
 .pe-prev{background:#2A2E3A;border-radius:10px;display:grid;place-items:center;padding:6px;min-height:200px}.pe-prev canvas{max-width:100%;max-height:46vh;border-radius:6px}
 .pe-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pe-quick span{font-weight:800;font-size:13px}.pe-quick button{min-height:36px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .pe-row{display:grid;grid-template-columns:96px 1fr 48px;align-items:center;gap:10px;font-weight:800;font-size:14px}.pe-row input{width:100%;accent-color:var(--red)}.pe-row span{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.covbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 </style>
 </head>
 <body>
@@ -117,7 +118,7 @@ textarea{resize:vertical}
 <div class="row"><label style="flex:2 1 300px">Title<input type="text" id="p-title" maxlength="120"></label><label style="flex:1 1 150px">Date<input type="date" id="p-date"></label>
 <label style="flex:1 1 170px">Type of post<select id="p-tag"><option value="recipe">Recipe</option><option value="cafe">Café visit</option><option value="gear">Coffee gear review</option><option value="bar">Behind the bar</option><option value="app">App diary</option><option value="sing">Singing</option><option value="product">Product review (not coffee)</option><option value="diy">Home &amp; DIY</option></select></label></div>
 <div class="row" style="margin-top:12px;align-items:flex-start">
-<div style="flex:0 0 220px"><span style="font-weight:700;font-size:14px">Cover photo</span><div class="thumb big" id="p-cover" role="button" tabindex="0">Tap to add a photo</div><button class="btn ghost small" id="p-coverX" style="margin-top:6px" hidden>Remove photo</button></div>
+<div style="flex:0 0 220px"><span style="font-weight:700;font-size:14px">Cover photo</span><div class="thumb big" id="p-cover" role="button" tabindex="0">Tap to add a photo</div><div class="covbtns"><button class="btn ghost small" id="p-coverC" type="button" hidden>🔄 Replace</button><button class="btn ghost small" id="p-coverE" type="button" hidden>✏️ Edit</button><button class="btn ghost small" id="p-coverX" type="button" hidden>🗑 Remove</button></div></div>
 <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px">
 <label>Short summary <span class="hint">One or two sentences for the Brew Blog list</span><textarea id="p-summary" rows="2" maxlength="300"></textarea></label>
 <label>Video link (optional) <span class="hint">YouTube or TikTok — it plays inside the post</span><input type="url" id="p-video" placeholder="https://"></label>
@@ -176,7 +177,7 @@ textarea{resize:vertical}
 </div></div>
 <input type="file" id="file" accept="image/*" hidden>
 
-<div id="imgbar" class="imgbar" hidden><span>Photo layout:</span><button type="button" data-lay="ph-full">▭ Full width</button><button type="button" data-lay="ph-left">◧ Left + text</button><button type="button" data-lay="ph-right">◨ Right + text</button><button type="button" data-lay="ph-half">◫ Side by side</button><button type="button" data-lay="del">🗑 Remove</button></div>
+<div id="imgbar" class="imgbar" hidden><span>Photo layout:</span><button type="button" data-lay="ph-full">▭ Full width</button><button type="button" data-lay="ph-left">◧ Left + text</button><button type="button" data-lay="ph-right">◨ Right + text</button><button type="button" data-lay="ph-half">◫ Side by side</button><button type="button" data-lay="swap">🔄 Replace</button><button type="button" data-lay="edit">✏️ Edit</button><button type="button" data-lay="del">🗑 Remove</button></div>
 <div id="pe" class="pe" hidden role="dialog" aria-modal="true" aria-label="Edit photo"><div class="pebox">
 <b style="font-family:Fredoka,sans-serif;font-size:20px">Edit photo ✨</b>
 <div class="pe-prev"><canvas id="pe-c"></canvas></div>
@@ -225,12 +226,12 @@ const renderPosts=()=>{const L=postsData();$('#posts').innerHTML=L.length?L.map(
 $('#posts').onclick=e=>{const i=e.target.closest('[data-path]');if(!i)return;const p=postsData().find(x=>x.path===i.dataset.path);openPost(p)};
 $('#newPost').onclick=()=>openPost(null);
 $('#backPosts').onclick=()=>{if(dirty&&!confirmLeave())return;dirty=false;$('#postEd').hidden=true;$('#postList').hidden=false;cur=null;showTab('posts')};
-const setCover=p=>{const c=$('#p-cover');c.dataset.path=p||'';c.style.backgroundImage=p?`url("${src(p)}")`:'';c.textContent=p?'':'Tap to add a photo';$('#p-coverX').hidden=!p};
+const setCover=p=>{const c=$('#p-cover');c.dataset.path=p||'';c.style.backgroundImage=p?`url("${src(p)}")`:'';c.textContent=p?'':'Tap to add a photo';['#p-coverX','#p-coverC','#p-coverE'].forEach(s=>$(s).hidden=!p)};
 const openPost=p=>{cur=p?{path:p.path,sha:p.sha}:{path:null,sha:null};const m=p?p.meta:{};
 $('#p-title').value=m.title||'';$('#p-date').value=m.date||today();$('#p-tag').value=m.tag||'recipe';$('#p-summary').value=m.summary||'';$('#p-video').value=m.video||'';$('#p-featured').checked=m.featured===true;setCover(m.cover||'');
 $('#p-body').innerHTML=p?(window.marked?marked.parse(p.body):esc(p.body)):'';$('#prev').hidden=true;$('#bPrev').textContent='Preview';
 $('#postList').hidden=true;$('#postEd').hidden=false;dirty=false;showTab('posts');scrollTo({top:0})};
-$('#p-coverX').onclick=()=>{setCover('');dirty=true};
+$('#p-coverX').onclick=()=>{setCover('');dirty=true};$('#p-coverC').onclick=()=>choose(p=>{setCover(p);dirty=true});$('#p-coverE').onclick=()=>editExisting($('#p-cover').dataset.path,p=>setCover(p));
 
 // ---------- editor
 $$('.tools [data-cmd]').forEach(b=>b.onmousedown=e=>{e.preventDefault();document.execCommand(b.dataset.cmd)});
@@ -248,6 +249,10 @@ $('#file').onchange=async()=>{const f=$('#file').files[0];if(!f||!pick)return;co
 try{const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});say('');const c=await editPhoto(bmp);if(!c){say('Photo not added.');return}say('Uploading photo…');const url=c.toDataURL('image/jpeg',.85);
 const name=slugify(f.name.replace(/\.[^.]+$/,''))+'-'+Date.now().toString(36)+'.jpg';const path='img/uploads/'+name;
 await api('file',{method:'PUT',body:JSON.stringify({path,base64:url.split(',')[1],message:'Add photo '+name})});previews['/'+path]=url;cb('/'+path);dirty=true;say('Photo added ✓')}catch(e){say(e.message||'Photo upload failed',true)}};
+
+const editExisting=async(p,cb)=>{try{say('Opening photo…');const r=await fetch(src(p)||p);const bmp=await createImageBitmap(await r.blob());say('');const c=await editPhoto(bmp);if(!c){say('No changes.');return}say('Saving photo…');const url=c.toDataURL('image/jpeg',.85);
+ const base=(String(p).split('/').pop()||'photo').replace(/\.[^.]+$/,'').replace(/-ed[0-9a-z]+$/,'');const name=slugify(base)+'-ed'+Date.now().toString(36)+'.jpg';const path='img/uploads/'+name;
+ await api('file',{method:'PUT',body:JSON.stringify({path,base64:url.split(',')[1],message:'Edit photo '+name})});previews['/'+path]=url;cb('/'+path);dirty=true;say('Photo updated ✓ Remember to save or publish the post.')}catch(e){say(e.message||'Could not edit that photo',true)}};
 $('#p-cover').onclick=()=>choose(p=>setCover(p));$('#p-cover').onkeydown=e=>{if(e.key==='Enter')$('#p-cover').click()};
 $('#t-img').onmousedown=e=>{e.preventDefault();const sel=getSelection();const r=sel.rangeCount?sel.getRangeAt(0):null;choose(p=>{$('#p-body').focus();const s=getSelection();s.removeAllRanges();if(r)s.addRange(r);document.execCommand('insertHTML',false,`<img class="ph-full" src="${esc(previews[p]||p)}" data-src="${esc(p)}" alt="">`);say('Photo added ✓ Tap it to pick a layout.')})};
 const bodyHTML=()=>{const d=$('#p-body').cloneNode(true);d.querySelectorAll('img[data-src]').forEach(i=>{i.setAttribute('src',i.dataset.src);i.removeAttribute('data-src')});return clean(d.innerHTML)};
@@ -329,7 +334,7 @@ window.vfilter=()=>{document.querySelectorAll('[data-vf]').forEach(b=>b.setAttri
 
 {let selImg=null;const ib=$('#imgbar');const hide=()=>{ib.hidden=true;if(selImg)selImg.classList.remove('picked');selImg=null};
 document.addEventListener('click',e=>{const im=e.target.closest('#p-body img');if(im){if(selImg)selImg.classList.remove('picked');selImg=im;im.classList.add('picked');const r=im.getBoundingClientRect();ib.hidden=false;ib.style.top=Math.max(8,r.top-56)+'px';ib.style.left=Math.max(8,Math.min(innerWidth-ib.offsetWidth-8,r.left))+'px';ib.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',im.classList.contains(b.dataset.lay)));return}
- const b=e.target.closest('[data-lay]');if(b&&selImg){if(b.dataset.lay==='del'){selImg.remove();hide();dirty=true;return}['ph-full','ph-left','ph-right','ph-half'].forEach(c=>selImg.classList.remove(c));selImg.classList.add(b.dataset.lay);dirty=true;const r=selImg.getBoundingClientRect();ib.style.top=Math.max(8,r.top-56)+'px';ib.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',selImg.classList.contains(x.dataset.lay)));say(b.dataset.lay==='ph-half'?'Tip: put two “Side by side” photos next to each other.':'Layout set ✓');return}
+ const b=e.target.closest('[data-lay]');if(b&&selImg){const im=selImg;const put=p=>{im.setAttribute('src',previews[p]||p);im.dataset.src=p};if(b.dataset.lay==='swap'){hide();choose(p=>{put(p);dirty=true});return}if(b.dataset.lay==='edit'){hide();editExisting(im.dataset.src||im.getAttribute('src'),put);return}if(b.dataset.lay==='del'){selImg.remove();hide();dirty=true;return}['ph-full','ph-left','ph-right','ph-half'].forEach(c=>selImg.classList.remove(c));selImg.classList.add(b.dataset.lay);dirty=true;const r=selImg.getBoundingClientRect();ib.style.top=Math.max(8,r.top-56)+'px';ib.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',selImg.classList.contains(x.dataset.lay)));say(b.dataset.lay==='ph-half'?'Tip: put two “Side by side” photos next to each other.':'Layout set ✓');return}
  if(!e.target.closest('#imgbar'))hide()});addEventListener('scroll',hide,{passive:true})}
 
 const editPhoto=bmp=>new Promise(res=>{const M=$('#pe');const V={b:100,c:100,s:100,w:0,r:0};const pv=$('#pe-c');

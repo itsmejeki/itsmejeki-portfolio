@@ -278,11 +278,6 @@ const data=map[2]();const bad=(tab==='videos'?[...data.youtube,...data.tiktok].f
 if(bad){say('Some rows are missing a name or a link starting with https:// — fill them in or remove them.',true);return}
 busy(true);say('Publishing…');try{const r=await api('file',{method:'PUT',body:JSON.stringify({path:map[1],text:JSON.stringify(data,null,2)+'\n',sha:D[map[0]].sha,message:'Update '+map[0]+' from post builder'})});D[map[0]].sha=r.sha;dirty=false;say('Published ✓ — live on your site in about a minute.')}catch(e){say(e.message,true)}busy(false)};
 $('#bSave').onclick=()=>tab==='posts'?savePost(false):saveLists();
-load();
-}
-</script>
-
-<script>
 (()=>{const CATS={yt:{howto:'Barista how-to',gear:'Coffee gear',product:'Product review',diy:'Home & DIY',sing:'Singing'},tt:{coffee:'Behind the bar (coffee)',sing:'Singing'}};
 let Q=null;const $q=id=>document.getElementById(id);
 const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];
@@ -311,6 +306,9 @@ window.vfilter=()=>{document.querySelectorAll('[data-vf]').forEach(b=>b.setAttri
  const cs=VF.sec==='yt'?CATS.yt:VF.sec==='tt'?CATS.tt:null;$q('vcat').innerHTML=cs?['all',...Object.keys(cs)].map(k=>`<button type="button" data-vc="${k}" aria-pressed="${VF.cat===k}">${k==='all'?'Any category':cs[k]}</button>`).join(''):'';
  ['yt','tt'].forEach(k=>document.querySelectorAll('#'+k+' .ed-row').forEach(r=>{const it=SPEC[k].get()[+r.dataset.i];r.hidden=VF.sec===k&&VF.cat!=='all'&&(it.category||(k==='tt'?'coffee':'howto'))!==VF.cat}))};
 })();
+load();
+}
 </script>
+
 </body>
 </html>

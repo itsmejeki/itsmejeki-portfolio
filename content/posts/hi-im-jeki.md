@@ -11,7 +11,7 @@ draft: false
 <p>Hello! I'm <strong>Jesus Bacsal</strong>, but pretty much everyone calls me <strong>Jeki</strong>. 😊</p>
 <p>I grew up in the Philippines and now I'm based in <strong>Westmont, IL</strong>, just outside Chicago. If you found this site, you probably saw me on TikTok making coffee, on YouTube unboxing something, or singing a song I definitely shouldn't be hitting those high notes on. lol!</p>
 <h2>Coffee is my thing</h2>
-<img src="/img/uploads/hi-jeki-bar-edmy68cdmq.jpg" alt="Jeki in a denim apron holding up an iced coffee topped with whipped cream" class="ph-right">
+<img src="/img/uploads/1000020782-my693m4w.jpg" alt="Jeki in a denim apron holding up an iced coffee topped with whipped cream" class="ph-right">
 
 <p>I used to work at a bakery, then in <strong>2021</strong> I made the jump to coffee and never looked back. Yup, I followed my passion. ❤️</p>
 <p>Today I'm a <strong>Coffee &amp; Tea Manager</strong> leading a team of baristas. I make house syrups, dial in espresso, taste a LOT of coffee, and I love helping my team (and our regulars) find a cup they really enjoy.</p>

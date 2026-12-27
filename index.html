@@ -637,7 +637,7 @@ $$('[data-chips]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.cl
 if(k==='posts'){postFilter=f;drawPosts();fill()}
 if(k==='vids'){$$('#allVids .card').forEach(c=>c.hidden=f!=='all'&&c.dataset.k!==f);$('#allVids').scrollTop=0;capVids();$$('[data-tt].open').forEach(ttClose);$('#ttCoffeeSec').hidden=!['all','howto','gear'].includes(f);$('#ttSingSec').hidden=!['all','sing'].includes(f)||!S.tiktok.some(t=>t.category==='sing')}
 if(k==='gear')$$('#gearRows .grow').forEach(r=>r.hidden=f!=='all'&&r.dataset.k!==f)}));
-const W3KEY='PASTE_WEB3FORMS_KEY';
+const W3KEY='cb69025d-524f-4e05-890c-e879fb4ac27b';
 $$('[data-form]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const s=f.querySelector('.sent'),btn=f.querySelector('[type=submit]');const say=(t,bad)=>{s.textContent=t;s.classList.add('on');s.classList.toggle('bad',!!bad)};
 const v=sel=>(f.querySelector(sel)||{}).value||'';const name=v('[autocomplete=name]').trim(),em=f.querySelector('[type=email]'),msg=v('textarea').trim(),need=v('select'),ok=f.querySelector('.ok input');
 if(!em.value||!em.checkValidity()){say('Add an email so Jeki can write back.',true);em.focus();return}

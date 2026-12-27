@@ -62,7 +62,6 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 .burger:hover,.x:hover{background:var(--yel);border-radius:8px}
 @media (prefers-reduced-motion:reduce){.card,.vid{transition:box-shadow .2s}.card:hover,.vid:hover{transform:none}}
 #allVids{padding:10px 12px 10px 4px;margin:-10px -12px -10px -4px}
-#allVids.capped{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;border-bottom:2px dashed var(--edge)}
 #allVids::-webkit-scrollbar{width:8px}#allVids::-webkit-scrollbar-thumb{background:var(--ink);border-radius:8px}
 
 .singband{background:var(--singbg);border-top:2px dashed var(--lav);border-bottom:2px dashed var(--lav)}
@@ -123,8 +122,14 @@ html[data-theme=ube] mark{background:#E6DAF8}
 .jump button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px dashed var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .jump button:hover{animation:boing .45s ease-out forwards;border-style:solid}
 #ytSec,#ttCoffeeSec,#ttSingSec,#cafeSec{scroll-margin-top:84px}
-#cafeGrid.capped{overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 4px;margin:-8px -10px -8px -4px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;border-bottom:2px dashed var(--edge)}
 #cafeGrid::-webkit-scrollbar{width:8px}#cafeGrid::-webkit-scrollbar-thumb{background:var(--ink);border-radius:8px}
+
+#allVids>.over,#cafeGrid .over{display:none!important}
+.more{align-self:center;margin:6px auto 0;min-height:46px;padding:8px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.more small{font-weight:700;color:var(--soft)}.more:hover{animation:boing .45s ease-out forwards}
+.slist{overscroll-behavior:auto!important}
+@media(max-width:900px){.slist{height:auto!important;max-height:none;overflow:visible}.slist>.srow:nth-child(n+4){display:none}.slist.all>.srow{display:flex}.singR .tt{overscroll-behavior-x:contain}}
+.smore-btn{display:none}@media(max-width:900px){.smore-btn{display:inline-block}}
 </style>
 </head>
 <body>
@@ -321,7 +326,7 @@ html[data-theme=ube] mark{background:#E6DAF8}
 <h2 class="tape" style="background:var(--lav)">OFF THE CLOCK: I SING 🎤</h2>
 <p style="margin:-4px 0 4px;color:var(--soft);font-size:16px">When I'm not pulling shots, I'm writing and singing my own songs.</p>
 <div class="singgrid">
-<div class="singL"><div id="singFeat"></div><b class="smore">MORE SONGS ON YOUTUBE ↓</b><div class="slist" id="homeSing"></div></div>
+<div class="singL"><div id="singFeat"></div><b class="smore">MORE SONGS ON YOUTUBE ↓</b><div class="slist" id="homeSing"></div><button type="button" class="more smore-btn" data-slist>Show more songs ↓</button></div>
 <div class="singR"><h3 class="tape" style="background:var(--mint);align-self:flex-start;font-size:20px">SINGING ON TIKTOK</h3><div class="tt" id="singTT"></div><a class="go" href="#videos" data-singall style="align-self:flex-end">See all my singing →</a></div>
 </div></div></div>
 
@@ -630,16 +635,24 @@ $('#article').innerHTML=`<a href="#blog" style="font-weight:700;text-decoration:
 const others=S.posts.filter(x=>x!==p).slice(0,3);$('#moreBox').hidden=!others.length;
 $('#morePosts').innerHTML=others.map(x=>`<a class="card post" href="#post-${esc(x.slug)}">${pic(x.cover,'','Cover photo','aspect-ratio:16/10')}<b>${esc(x.title)}</b></a>`).join('');
 fill()};
-function capCafes(){const g=$('#cafeGrid');if(!g)return;g.style.maxHeight='';g.classList.remove('capped');const it=[...g.querySelectorAll('#cafeCards > *'),...g.querySelectorAll(':scope > .note')].filter(x=>x.offsetParent);
-const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;const n=Math.ceil(5/cols)*cols;const first=it[n];if(!first)return;g.style.maxHeight=(first.offsetTop-g.offsetTop+2)+'px';g.classList.add('capped')}
-function capVids(){capCafes();const g=$('#allVids');if(!g)return;g.style.maxHeight='';g.classList.remove('capped');const cs=[...g.querySelectorAll('.card')].filter(c=>!c.hidden&&c.offsetParent);
-const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;const first=cs[cols*3];if(!first)return;
-const pad=parseFloat(getComputedStyle(g).paddingTop)||0;g.style.maxHeight=(first.offsetTop-g.offsetTop-pad+4)+'px';g.classList.add('capped')}
+const LIM={allVids:{step:()=>3,unit:'rows'},cafeGrid:{step:c=>Math.ceil(5/c),unit:'rows'}};
+function limitGrid(id,reset){const g=document.getElementById(id);if(!g)return;const L=LIM[id];
+ const it=(id==='cafeGrid'?[...g.querySelectorAll('#cafeCards > *'),...g.querySelectorAll(':scope > .note')]:[...g.querySelectorAll(':scope > .card')]).filter(x=>!x.hidden);
+ it.forEach(x=>x.classList.remove('over'));if(!g.offsetParent&&!reset)return;
+ const cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(' ').length);if(reset||!g._rows)g._rows=L.step(cols);
+ const show=g._rows*cols;it.forEach((x,i)=>x.classList.toggle('over',i>=show));
+ let b=g.parentElement.querySelector(':scope > .more[data-more="'+id+'"]');if(!b){b=document.createElement('button');b.type='button';b.className='more';b.dataset.more=id;g.after(b)}
+ const left=it.length-show,what=id==='cafeGrid'?'cafés':'videos';b.hidden=it.length<=L.step(cols)*cols;
+ b.innerHTML=left>0?`Show more ${what} <small>(${left} more)</small> ↓`:`Show less ↑`}
+function capVids(reset){limitGrid('allVids',reset);limitGrid('cafeGrid',reset)}
+document.addEventListener('click',e=>{const b=e.target.closest('.more[data-more]');if(!b)return;const g=document.getElementById(b.dataset.more);const cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(' ').length);
+ const total=g.querySelectorAll('.over').length;if(total){g._rows+=LIM[b.dataset.more].step(cols)}else{g._rows=LIM[b.dataset.more].step(cols);limitGrid(b.dataset.more);g.scrollIntoView({behavior:'smooth',block:'start'});return}limitGrid(b.dataset.more)});
 addEventListener('resize',()=>{clearTimeout(capVids.t);capVids.t=setTimeout(capVids,150)});addEventListener('hashchange',()=>setTimeout(capVids,60));
 const TTH=new WeakMap();
 function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=TTH.get(k)||PLAY;k.focus({preventScroll:true})}
 document.addEventListener('click',e=>{const sa=e.target.closest('[data-singall]');if(sa){setTimeout(()=>{const b=document.querySelector('[data-chips=vids] [data-f=sing]');b&&b.click()},80)}
 const y=e.target.closest('[data-yt]');if(y){y.outerHTML=(y.classList.contains('srow')||y.classList.contains('sft'))?`<div class="syt">${ytFrame(y.dataset.yt)}</div>`:ytFrame(y.dataset.yt);return}
+const sl=e.target.closest('[data-slist]');if(sl){const l=$('#homeSing');const on=l.classList.toggle('all');sl.textContent=on?'Show fewer songs ↑':'Show more songs ↓';if(!on)l.scrollIntoView({behavior:'smooth',block:'start'});return}
 const jp=e.target.closest('[data-jump]');if(jp){const t=document.getElementById(jp.dataset.jump);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth',block:'start'});else{const a=document.querySelector('[data-chips=vids] [data-f=all]');a&&a.click();setTimeout(()=>{const t2=document.getElementById(jp.dataset.jump);t2&&t2.scrollIntoView({behavior:'smooth',block:'start'})},60)}return}
 const kx=e.target.closest('.ttx');if(kx){e.stopPropagation();ttClose(kx.closest('[data-tt]'));return}
 const k=e.target.closest('[data-tt]');if(k&&!k.classList.contains('open')){document.querySelectorAll('[data-tt].open').forEach(ttClose);TTH.set(k,k.innerHTML);k.classList.add('open');k.innerHTML=ttFrame(k.dataset.tt);return}
@@ -652,7 +665,7 @@ const pk=e.target.closest('[data-pick]');if(pk){$('#f-need').value=pk.dataset.pi
 const s=e.target.closest('.so');if(s)talk(s)});
 $$('[data-chips]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f,k=g.dataset.chips;
 if(k==='posts'){postFilter=f;drawPosts();fill()}
-if(k==='vids'){$$('#allVids .card').forEach(c=>c.hidden=f!=='all'&&c.dataset.k!==f);$('#allVids').scrollTop=0;capVids();$$('[data-tt].open').forEach(ttClose);$('#ttCoffeeSec').hidden=!['all','howto','gear'].includes(f);$('#ttSingSec').hidden=!['all','sing'].includes(f)||!S.tiktok.some(t=>t.category==='sing')}
+if(k==='vids'){$$('#allVids .card').forEach(c=>c.hidden=f!=='all'&&c.dataset.k!==f);capVids(true);$$('[data-tt].open').forEach(ttClose);$('#ttCoffeeSec').hidden=!['all','howto','gear'].includes(f);$('#ttSingSec').hidden=!['all','sing'].includes(f)||!S.tiktok.some(t=>t.category==='sing')}
 if(k==='gear')$$('#gearRows .grow').forEach(r=>r.hidden=f!=='all'&&r.dataset.k!==f)}));
 const W3KEY='cb69025d-524f-4e05-890c-e879fb4ac27b';
 $$('[data-form]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const s=f.querySelector('.sent'),btn=f.querySelector('[type=submit]');const say=(t,bad)=>{s.textContent=t;s.classList.add('on');s.classList.toggle('bad',!!bad)};

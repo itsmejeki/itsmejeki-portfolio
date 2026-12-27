@@ -44,6 +44,11 @@ img{max-width:100%;display:block}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes boing{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-4px) scale(1.06,.96)}55%{transform:translateY(0) scale(.97,1.03)}75%{transform:translateY(-1.5px) scale(1.02)}100%{transform:translateY(-2px) scale(1.03)}}
+.btn,nav a.pill,.mhire,.ttbar button,.ttfol,.ttx,button.chip,.chip{transition:transform .15s}
+.btn:hover,nav a.pill:hover,.mhire:hover,.ttbar button:hover,.ttfol:hover,.ttx:hover,.chip:hover{animation:boing .45s ease-out forwards}
+.btn:active,nav a.pill:active,.mhire:active,.ttbar button:active,.ttfol:active,.ttx:active,.chip:active{animation:none;transform:scale(.92)}
+@media (prefers-reduced-motion:reduce){.btn:hover,nav a.pill:hover,.mhire:hover,.ttbar button:hover,.ttfol:hover,.ttx:hover,.chip:hover{animation:none}}
 </style>
 </head>
 <body>
@@ -566,7 +571,7 @@ if(location.hash!==lastH){closeD();scrollTo({top:0})}lastH=location.hash;fill()}
 const D=$('#drawer'),closeD=()=>{D.classList.remove('on');$('#burger').setAttribute('aria-expanded','false')};
 $('#burger').onclick=()=>{D.classList.add('on');$('#burger').setAttribute('aria-expanded','true');fill();$('#close').focus()};
 $('#close').onclick=closeD;D.onclick=e=>{if(e.target===D)closeD()};
-addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.tt){e.target.click();return}if(e.key==='Escape')closeD();if(e.key==='Enter'&&e.target.classList?.contains('so'))talk(e.target)});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.tt){e.target.click();return}if(e.key==='Escape'){document.querySelectorAll('[data-tt].open').forEach(ttClose);closeD()}if(e.key==='Enter'&&e.target.classList?.contains('so'))talk(e.target)});
 {const L=$('.logo .so');let t=0,long=false,x0=0,y0=0;const stop=()=>{clearTimeout(t);t=0;L.classList.remove('hold')};
 const go=()=>{long=true;L.classList.remove('hold');L.classList.add('opened');setTimeout(()=>location.href='/admin/',250)};
 L.addEventListener('pointerdown',e=>{long=false;x0=e.clientX;y0=e.clientY;stop();L.classList.add('hold');t=setTimeout(go,1100)});

@@ -90,6 +90,11 @@ textarea{resize:vertical}
 .pe-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pe-quick span{font-weight:800;font-size:13px}.pe-quick button{min-height:36px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .pe-row{display:grid;grid-template-columns:96px 1fr 48px;align-items:center;gap:10px;font-weight:800;font-size:14px}.pe-row input{width:100%;accent-color:var(--red)}.pe-row span{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
 .covbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pe-stage{position:relative;display:inline-block;overflow:hidden;border-radius:6px;line-height:0}.pe-stage canvas{display:block}
+.pe-crop{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(10,12,18,.55);cursor:move;touch-action:none;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:33.33% 33.33%;background-position:-1px -1px}
+.pe-crop i{position:absolute;width:22px;height:22px;background:#F5D65E;border:2px solid var(--ink);border-radius:50%;touch-action:none}
+.pe-crop i[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}.pe-crop i[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}.pe-crop i[data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}.pe-crop i[data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}
+.pe-quick button[aria-pressed=true]{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -180,7 +185,8 @@ textarea{resize:vertical}
 <div id="imgbar" class="imgbar" hidden><span>Photo layout:</span><button type="button" data-lay="ph-full">▭ Full width</button><button type="button" data-lay="ph-left">◧ Left + text</button><button type="button" data-lay="ph-right">◨ Right + text</button><button type="button" data-lay="ph-half">◫ Side by side</button><button type="button" data-lay="swap">🔄 Replace</button><button type="button" data-lay="edit">✏️ Edit</button><button type="button" data-lay="del">🗑 Remove</button></div>
 <div id="pe" class="pe" hidden role="dialog" aria-modal="true" aria-label="Edit photo"><div class="pebox">
 <b style="font-family:Fredoka,sans-serif;font-size:20px">Edit photo ✨</b>
-<div class="pe-prev"><canvas id="pe-c"></canvas></div>
+<div class="pe-prev"><div class="pe-stage" id="pe-st"><canvas id="pe-c"></canvas><div class="pe-crop" id="pe-crop" hidden><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div>
+<div class="pe-quick"><span>Crop:</span><button type="button" data-ratio="0" aria-pressed="true">Original</button><button type="button" data-ratio="free">Free</button><button type="button" data-ratio="1">1:1 Square</button><button type="button" data-ratio="0.8">4:5 Portrait</button><button type="button" data-ratio="1.7778">16:9 Landscape</button><button type="button" data-ratio="0.5625">9:16 Story</button></div>
 <div class="pe-quick"><span>Quick looks:</span><button type="button" data-pa="pop">✨ Pop</button><button type="button" data-pa="warm">☀️ Warm</button><button type="button" data-pa="bw">🖤 B&amp;W</button><button type="button" data-pa="rot">↻ Rotate</button><button type="button" data-pa="reset">Reset</button></div>
 <label class="pe-row">Brightness<input type="range" min="50" max="150" data-pe="b"><span></span></label>
 <label class="pe-row">Contrast<input type="range" min="50" max="150" data-pe="c"><span></span></label>
@@ -337,16 +343,34 @@ document.addEventListener('click',e=>{const im=e.target.closest('#p-body img');i
  const b=e.target.closest('[data-lay]');if(b&&selImg){const im=selImg;const put=p=>{im.setAttribute('src',previews[p]||p);im.dataset.src=p};if(b.dataset.lay==='swap'){hide();choose(p=>{put(p);dirty=true});return}if(b.dataset.lay==='edit'){hide();editExisting(im.dataset.src||im.getAttribute('src'),put);return}if(b.dataset.lay==='del'){selImg.remove();hide();dirty=true;return}['ph-full','ph-left','ph-right','ph-half'].forEach(c=>selImg.classList.remove(c));selImg.classList.add(b.dataset.lay);dirty=true;const r=selImg.getBoundingClientRect();ib.style.top=Math.max(8,r.top-56)+'px';ib.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',selImg.classList.contains(x.dataset.lay)));say(b.dataset.lay==='ph-half'?'Tip: put two “Side by side” photos next to each other.':'Layout set ✓');return}
  if(!e.target.closest('#imgbar'))hide()});addEventListener('scroll',hide,{passive:true})}
 
-const editPhoto=bmp=>new Promise(res=>{const M=$('#pe');const V={b:100,c:100,s:100,w:0,r:0};const pv=$('#pe-c');
+const editPhoto=bmp=>new Promise(res=>{const M=$('#pe');const V={b:100,c:100,s:100,w:0,r:0};const pv=$('#pe-c'),st=$('#pe-st'),cb=$('#pe-crop');let C=null,ratio=0;
+ const dims=()=>{const rot=V.r%180!==0;return rot?[bmp.height,bmp.width]:[bmp.width,bmp.height]};
  const draw=(cv,max)=>{const rot=V.r%180!==0;const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const w=Math.round(bmp.width*k),h=Math.round(bmp.height*k);cv.width=rot?h:w;cv.height=rot?w:h;const x=cv.getContext('2d');x.save();x.translate(cv.width/2,cv.height/2);x.rotate(V.r*Math.PI/180);x.filter=`brightness(${V.b}%) contrast(${V.c}%) saturate(${V.s}%)`;x.drawImage(bmp,-w/2,-h/2,w,h);x.restore();x.filter='none';
   if(V.w){x.globalCompositeOperation='soft-light';x.fillStyle=V.w>0?`rgba(255,150,40,${V.w/100})`:`rgba(60,130,255,${-V.w/100})`;x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='source-over'}return cv};
- const sync=()=>{M.querySelectorAll('[data-pe]').forEach(i=>{i.value=V[i.dataset.pe];i.nextElementSibling.textContent=i.dataset.pe==='w'?(V.w>0?'+':'')+V.w:V[i.dataset.pe]+'%'});draw(pv,700)};
- const done=r=>{M.hidden=true;M.oninput=M.onclick=null;document.body.style.overflow='';res(r)};
+ const place=()=>{if(!C){cb.hidden=true;return}cb.hidden=false;const W=pv.clientWidth,H=pv.clientHeight;cb.style.left=(pv.offsetLeft+C.x*W)+'px';cb.style.top=(pv.offsetTop+C.y*H)+'px';cb.style.width=(C.w*W)+'px';cb.style.height=(C.h*H)+'px'};
+ const setRatio=r=>{ratio=r;M.querySelectorAll('[data-ratio]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ratio)===String(r)));if(r===0){C=null;place();return}
+  const [W,H]=dims(),A=W/H;if(r==='free'){C={x:.08,y:.08,w:.84,h:.84};place();return}let w=1,h=A/r;if(h>1){h=1;w=r/A}C={x:(1-w)/2,y:(1-h)/2,w,h};place()};
+ const sync=()=>{M.querySelectorAll('[data-pe]').forEach(i=>{i.value=V[i.dataset.pe];i.nextElementSibling.textContent=i.dataset.pe==='w'?(V.w>0?'+':'')+V.w:V[i.dataset.pe]+'%'});draw(pv,700);requestAnimationFrame(place)};
+ let drag=null;
+ const down=e=>{if(!C)return;const h=e.target.dataset.h||'move';drag={h,x:e.clientX,y:e.clientY,c:{...C},W:pv.clientWidth,H:pv.clientHeight};cb.setPointerCapture(e.pointerId);e.preventDefault()};
+ const move=e=>{if(!drag)return;const dx=(e.clientX-drag.x)/drag.W,dy=(e.clientY-drag.y)/drag.H,o=drag.c;let {x,y,w,h}=o;const [Wd,Hd]=dims(),A=Wd/Hd,MIN=.08;
+  if(drag.h==='move'){x=Math.min(1-w,Math.max(0,o.x+dx));y=Math.min(1-h,Math.max(0,o.y+dy))}
+  else{const L=drag.h.includes('w'),T=drag.h.includes('n');let nw=Math.max(MIN,L?o.w-dx:o.w+dx),nh=Math.max(MIN,T?o.h-dy:o.h+dy);
+   if(ratio!=='free'&&ratio){nh=nw*A/ratio}
+   const maxW=L?o.x+o.w:1-o.x,maxH=T?o.y+o.h:1-o.y;if(nw>maxW){nw=maxW;if(ratio&&ratio!=='free')nh=nw*A/ratio}if(nh>maxH){nh=maxH;if(ratio&&ratio!=='free')nw=nh*ratio/A}
+   w=nw;h=nh;x=L?o.x+o.w-w:o.x;y=T?o.y+o.h-h:o.y}
+  C={x,y,w,h};place()};
+ const up=()=>{drag=null};
+ cb.onpointerdown=down;cb.onpointermove=move;cb.onpointerup=up;cb.onpointercancel=up;addEventListener('resize',place);
+ const done=r=>{M.hidden=true;M.oninput=M.onclick=null;document.body.style.overflow='';removeEventListener('resize',place);res(r)};
  M.oninput=e=>{const i=e.target.closest('[data-pe]');if(i){V[i.dataset.pe]=+i.value;sync()}};
- M.onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;const a=b.dataset.pa;
-  if(a==='rot')V.r=(V.r+90)%360;else if(a==='reset')Object.assign(V,{b:100,c:100,s:100,w:0,r:0});else if(a==='pop')Object.assign(V,{b:105,c:112,s:125,w:8});else if(a==='warm')Object.assign(V,{b:104,c:104,s:110,w:22});else if(a==='bw')Object.assign(V,{s:0,c:115,w:0});
-  else if(a==='use')return done(draw(document.createElement('canvas'),1600));else if(a==='cancel')return done(null);sync()};
- M.hidden=false;document.body.style.overflow='hidden';sync()});
+ M.onclick=e=>{const rb=e.target.closest('[data-ratio]');if(rb){const v=rb.dataset.ratio;setRatio(v==='free'?'free':+v);return}
+  const b=e.target.closest('[data-pa]');if(!b)return;const a=b.dataset.pa;
+  if(a==='rot'){V.r=(V.r+90)%360;sync();setRatio(ratio);return}else if(a==='reset'){Object.assign(V,{b:100,c:100,s:100,w:0,r:0});sync();setRatio(0);return}else if(a==='pop')Object.assign(V,{b:105,c:112,s:125,w:8});else if(a==='warm')Object.assign(V,{b:104,c:104,s:110,w:22});else if(a==='bw')Object.assign(V,{s:0,c:115,w:0});
+  else if(a==='use'){const full=draw(document.createElement('canvas'),2400);let out=full;if(C){const sx=Math.round(C.x*full.width),sy=Math.round(C.y*full.height),sw=Math.round(C.w*full.width),sh=Math.round(C.h*full.height);out=document.createElement('canvas');out.width=sw;out.height=sh;out.getContext('2d').drawImage(full,sx,sy,sw,sh,0,0,sw,sh)}
+   const k=Math.min(1,1600/Math.max(out.width,out.height));if(k<1){const s=document.createElement('canvas');s.width=Math.round(out.width*k);s.height=Math.round(out.height*k);s.getContext('2d').drawImage(out,0,0,s.width,s.height);out=s}return done(out)}
+  else if(a==='cancel')return done(null);sync()};
+ M.hidden=false;document.body.style.overflow='hidden';setRatio(0);sync()});
 load();
 }
 </script>

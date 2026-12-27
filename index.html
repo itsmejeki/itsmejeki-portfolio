@@ -113,6 +113,18 @@ html[data-theme=ube] mark{background:#E6DAF8}
 .tdot{width:32px;height:32px;border-radius:50%;border:2px solid #1E2230;flex:none;position:relative;overflow:hidden}.tdot i{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%}
 .tcheck{margin-left:auto;font-weight:900;visibility:hidden}.topt[aria-checked=true] .tcheck{visibility:visible}
 .sent.bad{background:var(--note);color:var(--ink)}
+
+.mhire{white-space:nowrap}
+.dthm{margin-top:10px;padding:12px 2px 4px;border-top:1.5px dashed var(--edge)}.dthm b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dopt{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-align:left}
+.dopt .tdot{width:26px;height:26px}.dopt[aria-checked=true]{box-shadow:3px 3px 0 var(--ink);background:#F5D65E;color:#1E2230}
+.jump{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}.jump b{font-size:14px;color:var(--soft)}
+.jump button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px dashed var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.jump button:hover{animation:boing .45s ease-out forwards;border-style:solid}
+#ytSec,#ttCoffeeSec,#ttSingSec,#cafeSec{scroll-margin-top:84px}
+#cafeGrid.capped{overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px 4px;margin:-8px -10px -8px -4px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;border-bottom:2px dashed var(--edge)}
+#cafeGrid::-webkit-scrollbar{width:8px}#cafeGrid::-webkit-scrollbar-thumb{background:var(--ink);border-radius:8px}
 </style>
 </head>
 <body>
@@ -149,13 +161,14 @@ html[data-theme=ube] mark{background:#E6DAF8}
 <nav class="nav" aria-label="Main">
 <a href="#home" data-r="home">HOME</a><a href="#blog" data-r="blog">BREW BLOG</a><a href="#apps" data-r="apps">APPS</a><a href="#videos" data-r="videos">VIDEOS</a><a href="#gear" data-r="gear">GEAR</a><span class="thm"><button class="thmb" type="button" aria-label="Change color theme" aria-haspopup="true" aria-expanded="false"></button></span><a class="pill" href="#hire" data-r="hire">HIRE ME</a>
 </nav>
-<div class="mbar"><span class="thm"><button class="thmb" type="button" aria-label="Change color theme" aria-haspopup="true" aria-expanded="false"></button></span><a class="mhire" href="#hire">HIRE ME</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div class="mbar"><a class="mhire" href="#hire">HIRE ME</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2"/></svg></button></div>
 </div>
 </header>
 <div class="drawer" id="drawer">
 <nav aria-label="Menu">
 <button class="x" id="close" aria-label="Close menu">×</button>
 <a href="#home" data-r="home">Home</a><a href="#blog" data-r="blog">Brew Blog</a><a href="#apps" data-r="apps">Apps</a><a href="#videos" data-r="videos">Videos</a><a href="#gear" data-r="gear">Gear</a><a href="#hire" data-r="hire">Hire me</a>
+<div class="dthm"><b>Pick a flavor 🎨</b><div class="dgrid" role="radiogroup" aria-label="Color theme"><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="latte"><span class="tdot" style="background:#F6F4EE"><i style="background:#D33A40"></i></span>Latte</button><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="matcha"><span class="tdot" style="background:#EEF4E6"><i style="background:#3E8E5A"></i></span>Matcha</button><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="ube"><span class="tdot" style="background:#F3EEFA"><i style="background:#7A4FC9"></i></span>Ube</button><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="night"><span class="tdot" style="background:#1B1D25"><i style="background:#F06B70"></i></span>Night shift</button></div></div>
 <div class="sobox"><span class="so" data-sio="excited"></span><span class="bubble" data-say style="font-size:15px;line-height:1.35;max-width:170px;margin-bottom:12px">Grab a coffee and look around!</span></div>
 </nav>
 </div>
@@ -431,12 +444,13 @@ html[data-theme=ube] mark{background:#E6DAF8}
 </style>
 <div class="wrap ph1 bh" style="padding-bottom:14px"><h1 style="background:var(--mint)">VIDEOS</h1><p>Barista how-tos, coffee gear, product reviews, DIY how-tos and singing from YouTube, plus café visits on TikTok.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="https://www.youtube.com/@ItsMeJeki">Subscribe on YouTube</a><a class="btn" href="https://www.tiktok.com/@jekijekiyow">Follow on TikTok</a></div>
-<div class="chips" data-chips="vids"><button aria-pressed="true" data-f="all">All</button><button data-f="howto">Barista how-tos</button><button data-f="gear">Coffee gear</button><button data-f="product">Product reviews</button><button data-f="diy">Home &amp; DIY how-tos</button><button data-f="sing" style="--c:var(--lav)">Singing 🎤</button></div></div>
-<div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--pink);align-self:flex-start;padding-right:14px">ON YOUTUBE</h2><div class="g3" id="allVids"></div><span style="font-size:14px;font-weight:700;color:var(--soft)">videos only load from YouTube when you tap play</span></div></div>
+<div class="chips" data-chips="vids"><button aria-pressed="true" data-f="all">All</button><button data-f="howto">Barista how-tos</button><button data-f="gear">Coffee gear</button><button data-f="product">Product reviews</button><button data-f="diy">Home &amp; DIY how-tos</button><button data-f="sing" style="--c:var(--lav)">Singing 🎤</button></div>
+<div class="jump" aria-label="Jump to a section"><b>Jump to:</b><button type="button" data-jump="ytSec">▶ YouTube</button><button type="button" data-jump="ttCoffeeSec">☕ Coffee TikToks</button><button type="button" data-jump="ttSingSec">🎤 Singing TikToks</button><button type="button" data-jump="cafeSec">📍 Cafés</button></div></div>
+<div class="band" id="ytSec"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--pink);align-self:flex-start;padding-right:14px">ON YOUTUBE</h2><div class="g3" id="allVids"></div><span style="font-size:14px;font-weight:700;color:var(--soft)">videos only load from YouTube when you tap play</span></div></div>
 <div class="wrap sec" style="padding-top:22px" id="ttCoffeeSec"><h2 class="tape" style="background:var(--mint);align-self:flex-start;padding-right:14px">BEHIND THE BAR ON TIKTOK</h2><div class="tt" id="allTT"></div></div>
 <div class="wrap sec" style="padding-top:6px" id="ttSingSec"><h2 class="tape" style="background:var(--lav);align-self:flex-start;padding-right:14px">SINGING ON TIKTOK 🎤</h2><div class="tt" id="allSingTT"></div></div>
-<div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">CAFÉS I'VE FILMED AT</h2>
-<div class="g4 cafes" style="align-items:start"><div id="cafeCards" style="display:contents"></div>
+<div class="band" id="cafeSec"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">CAFÉS I'VE FILMED AT</h2>
+<div class="g4 cafes" id="cafeGrid" style="align-items:start"><div id="cafeCards" style="display:contents"></div>
 <div class="note" style="--t:var(--blue);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;transform:rotate(1deg)"><span class="so" data-sio="happy" style="width:80px"></span><b style="margin-bottom:-11px">Café owner? Want a visit?</b><span style="font-size:14px">I film honest café features and product reviews.</span><a class="btn red" href="#hire">Get in touch</a></div></div>
 </div></div>
 </section>
@@ -616,7 +630,9 @@ $('#article').innerHTML=`<a href="#blog" style="font-weight:700;text-decoration:
 const others=S.posts.filter(x=>x!==p).slice(0,3);$('#moreBox').hidden=!others.length;
 $('#morePosts').innerHTML=others.map(x=>`<a class="card post" href="#post-${esc(x.slug)}">${pic(x.cover,'','Cover photo','aspect-ratio:16/10')}<b>${esc(x.title)}</b></a>`).join('');
 fill()};
-function capVids(){const g=$('#allVids');if(!g)return;g.style.maxHeight='';g.classList.remove('capped');const cs=[...g.querySelectorAll('.card')].filter(c=>!c.hidden&&c.offsetParent);
+function capCafes(){const g=$('#cafeGrid');if(!g)return;g.style.maxHeight='';g.classList.remove('capped');const it=[...g.querySelectorAll('#cafeCards > *'),...g.querySelectorAll(':scope > .note')].filter(x=>x.offsetParent);
+const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;const n=Math.ceil(5/cols)*cols;const first=it[n];if(!first)return;g.style.maxHeight=(first.offsetTop-g.offsetTop+2)+'px';g.classList.add('capped')}
+function capVids(){capCafes();const g=$('#allVids');if(!g)return;g.style.maxHeight='';g.classList.remove('capped');const cs=[...g.querySelectorAll('.card')].filter(c=>!c.hidden&&c.offsetParent);
 const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;const first=cs[cols*3];if(!first)return;
 const pad=parseFloat(getComputedStyle(g).paddingTop)||0;g.style.maxHeight=(first.offsetTop-g.offsetTop-pad+4)+'px';g.classList.add('capped')}
 addEventListener('resize',()=>{clearTimeout(capVids.t);capVids.t=setTimeout(capVids,150)});addEventListener('hashchange',()=>setTimeout(capVids,60));
@@ -624,6 +640,7 @@ const TTH=new WeakMap();
 function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=TTH.get(k)||PLAY;k.focus({preventScroll:true})}
 document.addEventListener('click',e=>{const sa=e.target.closest('[data-singall]');if(sa){setTimeout(()=>{const b=document.querySelector('[data-chips=vids] [data-f=sing]');b&&b.click()},80)}
 const y=e.target.closest('[data-yt]');if(y){y.outerHTML=(y.classList.contains('srow')||y.classList.contains('sft'))?`<div class="syt">${ytFrame(y.dataset.yt)}</div>`:ytFrame(y.dataset.yt);return}
+const jp=e.target.closest('[data-jump]');if(jp){const t=document.getElementById(jp.dataset.jump);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth',block:'start'});else{const a=document.querySelector('[data-chips=vids] [data-f=all]');a&&a.click();setTimeout(()=>{const t2=document.getElementById(jp.dataset.jump);t2&&t2.scrollIntoView({behavior:'smooth',block:'start'})},60)}return}
 const kx=e.target.closest('.ttx');if(kx){e.stopPropagation();ttClose(kx.closest('[data-tt]'));return}
 const k=e.target.closest('[data-tt]');if(k&&!k.classList.contains('open')){document.querySelectorAll('[data-tt].open').forEach(ttClose);TTH.set(k,k.innerHTML);k.classList.add('open');k.innerHTML=ttFrame(k.dataset.tt);return}
 if(k&&e.target.closest('.ttfol'))return;
@@ -689,7 +706,8 @@ const btns=[...document.querySelectorAll('.thmb')];const cur=()=>document.docume
 const face=on=>btns.forEach(b=>{b.innerHTML=on?(S.happy||signSvg):signSvg;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
 let panel=null,from=null;
 const close=()=>{if(!panel)return;panel.remove();panel=null;face(false);from&&from.focus({preventScroll:true})};
-const set=t=>{if(t==='latte')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{localStorage.setItem('jeki-theme',t)}catch(e){}};
+const mark=()=>document.querySelectorAll('.dopt').forEach(o=>o.setAttribute('aria-checked',o.dataset.themePick===cur()));
+const set=t=>{if(t==='latte')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{localStorage.setItem('jeki-theme',t)}catch(e){}mark()};
 const open=b=>{from=b;face(true);panel=document.createElement('div');panel.className='tpanel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Pick a color theme');
 panel.innerHTML='<h4>Pick a flavor! 🎨</h4><div role="radiogroup">'+T.map(t=>`<button type="button" class="topt" role="radio" aria-checked="${cur()===t[0]}" data-theme-pick="${t[0]}"><span class="tdot" style="background:${t[3]}"><i style="background:${t[4]}"></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="tcheck">✓</span></button>`).join('')+'</div><small style="display:block;margin-top:8px;color:#4A5060">Your pick is remembered next time.</small>';
 document.body.appendChild(panel);const r=b.getBoundingClientRect();panel.style.top=(r.bottom+10)+'px';panel.style.left=Math.max(10,Math.min(innerWidth-300,r.left+r.width/2-150))+'px';
@@ -698,7 +716,7 @@ btns.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();panel?close()
 document.addEventListener('click',e=>{const o=e.target.closest('[data-theme-pick]');if(o){set(o.dataset.themePick);close();return}if(panel&&!e.target.closest('.tpanel'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)close()});
 addEventListener('scroll',()=>panel&&close(),{passive:true});addEventListener('resize',()=>panel&&close());
-face(false)})();
+face(false);mark()})();
 </script>
 </body>
 </html>

@@ -141,7 +141,15 @@ img{max-width:100%;display:block}
 .tt>div[data-tt]{position:relative;transition:width .35s ease,transform .35s cubic-bezier(.34,1.8,.64,1),box-shadow .35s}
 .tt>div[data-tt]:not(.open):hover,.tt>div[data-tt]:not(.open):focus-visible{transform:translateY(-10px) rotate(-2deg);box-shadow:0 12px 22px rgba(0,0,0,.18)}
 .tt>div[data-tt]:not(.open):active{transform:translateY(-4px) scale(.97)}
-.tt>div[data-tt].open{width:min(340px,80vw);cursor:default}
+.tt>div[data-tt].open{width:clamp(170px,20vw,220px);cursor:default}
+.tt>div>svg{width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));transition:transform .2s}
+.tt>div[data-tt]:hover>svg{transform:scale(1.12)}
+.ttshield{position:absolute;inset:0 0 52px 0;cursor:pointer}
+.ttbar{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:6px;align-items:center}
+.ttbar button{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:rgba(42,46,58,.85);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.ttbar button svg{width:18px;height:18px}
+.ttfol{flex:1;min-width:0;height:34px;display:grid;place-items:center;border-radius:17px;background:#D33A40;color:#fff!important;font:700 12px/1 Nunito,sans-serif;text-decoration:none;white-space:nowrap}
+.ttbar button:hover,.ttfol:hover{filter:brightness(1.12)}
 .ttx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:#2A2E3A;color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:2}
 .ttx:hover{background:#E8735A}
 @media (prefers-reduced-motion:reduce){.tt>div[data-tt]{transition:none}.tt>div[data-tt]:not(.open):hover{transform:none}}
@@ -484,7 +492,10 @@ const nice=d=>{const t=new Date(String(d)+'T12:00:00');return isNaN(t)?'':t.toLo
 const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1]||'';
 const ttId=u=>(String(u).match(/video\/(\d+)/)||[])[1]||'';
 const ytFrame=id=>`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&description=0&music_info=0&loop=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0;aspect-ratio:16/9;width:100%;border-radius:6px"></iframe>`;
-const ttFrame=id=>`<iframe src="https://www.tiktok.com/player/v1/${esc(id)}?autoplay=1&rel=0" title="TikTok video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;width:100%;height:100%;border-radius:8px"></iframe>`;
+const ttFrame=id=>`<iframe src="https://www.tiktok.com/player/v1/${esc(id)}?autoplay=1&loop=1&rel=0&controls=0&description=0&music_info=0&native_context_menu=0&closed_caption_button=0" title="TikTok video" allow="autoplay; encrypted-media" style="border:0;width:100%;height:100%;border-radius:8px;pointer-events:none"></iframe><div class="ttshield" aria-hidden="true"></div><div class="ttbar"><button class="ttpp" data-on="1" aria-label="Pause">${PAUSE_I}</button><button class="ttsnd" data-on="0" aria-label="Turn sound on">${MUTE_I}</button><a class="ttfol" href="https://www.tiktok.com/@jekijekiyow" target="_blank" rel="noopener">Follow for more</a></div><button class="ttx" aria-label="Close video">×</button>`;
+const PLAY_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',PAUSE_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',MUTE_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>',SND_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+const ttSend=(k,type)=>{const f=k.querySelector('iframe');f&&f.contentWindow.postMessage({type,'x-tiktok-player':true},'*')};
+const ttPP=k=>{const b=k.querySelector('.ttpp'),on=b.dataset.on==='1';ttSend(k,on?'pause':'play');b.dataset.on=on?'0':'1';b.innerHTML=on?PLAY_I:PAUSE_I;b.setAttribute('aria-label',on?'Play':'Pause')};
 const appCard=a=>{const st=STAT[a.status]||STAT.web;return `<div class="card ac">${pic(a.screenshot,a.name+' screenshot',a.name+' screenshot')}<div style="display:flex;flex-direction:column;gap:6px"><b>${esc(a.name)}</b><span style="font-size:14px;color:var(--soft)">${esc(a.description)}</span><span class="tag" style="background:${st[1]}">${st[0]}</span>${safe(a.link)?`<a class="go" href="${esc(safe(a.link))}">Try it →</a>`:'<span style="font-weight:800;font-size:14px;color:#777">Coming soon</span>'}</div></div>`};
 const vidCard=v=>`<div class="card" data-k="${esc(v.category)}"><button class="vid" data-yt="${esc(v.id)}" aria-label="Play ${esc(v.title)}" style="background:#2A2E3A url('${esc(v.thumb)}') center/cover">${PLAY}</button><b style="font-size:16px">${esc(v.title)}</b></div>`;
 const noVids=`<div class="card" style="grid-column:1/-1;align-items:center;text-align:center;padding:24px"><span class="so" data-sio="excited" style="width:80px"></span><b>New videos are brewing!</b><a class="btn red" href="https://www.youtube.com/@ItsMeJeki">Watch on YouTube</a></div>`;
@@ -524,11 +535,12 @@ const others=S.posts.filter(x=>x!==p).slice(0,3);$('#moreBox').hidden=!others.le
 $('#morePosts').innerHTML=others.map(x=>`<a class="card post" href="#post-${esc(x.slug)}">${pic(x.cover,'','Cover photo','aspect-ratio:16/10')}<b>${esc(x.title)}</b></a>`).join('');
 fill()};
 function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=PLAY;k.focus({preventScroll:true})}
-addEventListener('message',e=>{if(!/tiktok\.com$/.test(new URL(e.origin).hostname))return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
-if(d&&d.type==='onStateChange'&&d.value===0){document.querySelectorAll('[data-tt].open iframe').forEach(f=>{if(f.contentWindow===e.source)ttClose(f.closest('[data-tt]'))})}});
 document.addEventListener('click',e=>{const y=e.target.closest('[data-yt]');if(y){y.outerHTML=ytFrame(y.dataset.yt);return}
 const kx=e.target.closest('.ttx');if(kx){e.stopPropagation();ttClose(kx.closest('[data-tt]'));return}
-const k=e.target.closest('[data-tt]');if(k&&!k.classList.contains('open')){document.querySelectorAll('[data-tt].open').forEach(ttClose);k.classList.add('open');k.innerHTML=ttFrame(k.dataset.tt)+'<button class="ttx" aria-label="Close video">×</button>';return}
+const k=e.target.closest('[data-tt]');if(k&&!k.classList.contains('open')){document.querySelectorAll('[data-tt].open').forEach(ttClose);k.classList.add('open');k.innerHTML=ttFrame(k.dataset.tt);return}
+if(k&&e.target.closest('.ttfol'))return;
+if(k&&e.target.closest('.ttsnd')){const b=e.target.closest('.ttsnd'),on=b.dataset.on==='1';ttSend(k,on?'mute':'unMute');b.dataset.on=on?'0':'1';b.innerHTML=on?MUTE_I:SND_I;b.setAttribute('aria-label',on?'Turn sound on':'Turn sound off');return}
+if(k&&(e.target.closest('.ttpp')||e.target.closest('.ttshield'))){ttPP(k);return}
 const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}
 const li=e.target.closest('.rec ul li');if(li)li.classList.toggle('done');
 const pk=e.target.closest('[data-pick]');if(pk){$('#f-need').value=pk.dataset.pick;$('#hireForm').scrollIntoView({behavior:'smooth'});$('#f-name').focus({preventScroll:true})}

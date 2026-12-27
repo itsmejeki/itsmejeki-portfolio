@@ -147,6 +147,28 @@ html[data-theme=ube] mark{background:#E6DAF8}
 .sxr b{display:block;font-size:15px;line-height:1.25}.sxr small{color:var(--soft);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sxr mark{padding:0 2px}.sxplay{margin-bottom:10px;border-radius:12px;overflow:hidden;border:2px solid var(--ink)}.sxplay.y{aspect-ratio:16/9}.sxplay.t{width:min(260px,70vw);aspect-ratio:9/16;margin-inline:auto}.sxplay iframe{width:100%;height:100%;border:0;display:block}
 .sxempty{text-align:center;padding:18px;color:var(--soft)}
+
+.top .wrap{min-height:72px}
+.logo.wm{font-size:clamp(24px,2.6vw,32px);letter-spacing:.01em}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.hdr-r .hire{background:var(--red);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;text-decoration:none;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.hdr-r .hire:hover{animation:boing .45s ease-out forwards}
+.msio{width:64px;padding:0;border:0;background:none;cursor:pointer;display:block;-webkit-touch-callout:none;user-select:none;touch-action:manipulation;transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+.msio svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.msio:hover{transform:translateY(-3px) rotate(-4deg)}
+.msio.hold{transform:scale(1.3) rotate(-8deg);transition:transform 1.1s ease-in}.msio.opened{transform:scale(1.45) rotate(8deg)}
+.msio[aria-expanded=true]{transform:scale(1.06)}
+@media(max-width:900px){.msio{width:56px}.top .wrap{min-height:64px}.hdr-r{gap:10px}.hdr-r .hire{font-size:14px;padding:9px 14px}}
+.drawer{background:rgba(30,34,48,.25)}
+.drawer nav.roll{top:68px;right:max(10px,calc(50% - 590px));bottom:auto;left:auto;width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 84px);overflow:auto;border:2.5px solid var(--ink);border-radius:16px;box-shadow:6px 7px 0 var(--ink);padding:14px 16px;gap:4px;transform-origin:top center;animation:roll .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes roll{from{clip-path:inset(0 0 100% 0 round 16px);transform:translateY(-6px)}to{clip-path:inset(0 0 0 0 round 16px)}}
+.rtop{display:flex;align-items:center;justify-content:space-between}.rtop b{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px}
+.drawer .x{align-self:auto}
+.dsearch{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:8px 0 4px;padding:8px 14px;border:2px dashed var(--ink);border-radius:12px;background:var(--card);color:var(--soft);font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+.dsearch svg{color:var(--ink);flex:none}.dsearch:hover{border-style:solid;color:var(--ink)}
+.dlinks{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.drawer .dlinks a{font-size:19px;padding:10px 4px}
+@media (prefers-reduced-motion:reduce){.drawer nav.roll{animation:none}}
 </style>
 </head>
 <body>
@@ -179,19 +201,16 @@ html[data-theme=ube] mark{background:#E6DAF8}
 </style>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="#home"><span class="so" data-sio="smile"></span>itsmejeki</a>
-<nav class="nav" aria-label="Main">
-<a href="#home" data-r="home">HOME</a><a href="#blog" data-r="blog">BREW BLOG</a><a href="#apps" data-r="apps">APPS</a><a href="#videos" data-r="videos">VIDEOS</a><a href="#gear" data-r="gear">GEAR</a><button class="srch" type="button" data-search aria-label="Search the site"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span class="thm"><button class="thmb" type="button" aria-label="Change color theme" aria-haspopup="true" aria-expanded="false"></button></span><a class="pill" href="#hire" data-r="hire">HIRE ME</a>
-</nav>
-<div class="mbar"><a class="mhire" href="#hire">HIRE ME</a><button class="srch m" type="button" data-search aria-label="Search the site"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<a class="logo wm" href="#home">itsmejeki</a>
+<div class="hdr-r"><a class="pill hire" href="#hire" data-r="hire">HIRE ME</a><button class="msio" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"></button></div>
 </div>
 </header>
 <div class="drawer" id="drawer">
-<nav aria-label="Menu">
-<button class="x" id="close" aria-label="Close menu">×</button>
-<a href="#home" data-r="home">Home</a><a href="#blog" data-r="blog">Brew Blog</a><a href="#apps" data-r="apps">Apps</a><a href="#videos" data-r="videos">Videos</a><a href="#gear" data-r="gear">Gear</a><a href="#hire" data-r="hire">Hire me</a>
+<nav aria-label="Menu" class="roll">
+<div class="rtop"><b>Where to? ☕</b><button class="x" id="close" aria-label="Close menu">×</button></div>
+<button type="button" class="dsearch" data-search><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Search videos, posts, cafés…</span></button>
+<div class="dlinks"><a href="#home" data-r="home">Home</a><a href="#blog" data-r="blog">Brew Blog</a><a href="#apps" data-r="apps">Apps</a><a href="#videos" data-r="videos">Videos</a><a href="#gear" data-r="gear">Gear</a><a href="#hire" data-r="hire">Hire me</a></div>
 <div class="dthm"><b>Pick a flavor 🎨</b><div class="dgrid" role="radiogroup" aria-label="Color theme"><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="latte"><span class="tdot" style="background:#F6F4EE"><i style="background:#D33A40"></i></span>Latte</button><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="matcha"><span class="tdot" style="background:#EEF4E6"><i style="background:#3E8E5A"></i></span>Matcha</button><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="ube"><span class="tdot" style="background:#F3EEFA"><i style="background:#7A4FC9"></i></span>Ube</button><button type="button" class="dopt" role="radio" aria-checked="false" data-theme-pick="night"><span class="tdot" style="background:#1B1D25"><i style="background:#F06B70"></i></span>Night shift</button></div></div>
-<div class="sobox"><span class="so" data-sio="excited"></span><span class="bubble" data-say style="font-size:15px;line-height:1.35;max-width:170px;margin-bottom:12px">Grab a coffee and look around!</span></div>
 </nav>
 </div>
 
@@ -714,17 +733,20 @@ const nav=h==='post'?'blog':h;$$('[data-r]').forEach(a=>a.classList.toggle('on',
 document.title=(h==='home'?'itsmejeki':h[0].toUpperCase()+h.slice(1)+' · itsmejeki');
 if(h==='post')drawPost(slug);
 if(location.hash!==lastH){closeD();scrollTo({top:0})}lastH=location.hash;fill()};
-const D=$('#drawer'),closeD=()=>{D.classList.remove('on');$('#burger').setAttribute('aria-expanded','false')};
-$('#burger').onclick=()=>{D.classList.add('on');$('#burger').setAttribute('aria-expanded','true');fill();$('#close').focus()};
+const MS=(()=>{const S=window.SIO||{},p=S.paper||'';const sign='<g class="pr"><g stroke="#1E2230" stroke-width="7" stroke-linejoin="round"><rect x="34" y="210" width="252" height="98" rx="16" fill="#F5D65E"/></g><text x="160" y="281" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="66" letter-spacing="4" fill="#1E2230">MENU</text><g fill="#fff" stroke="#1E2230" stroke-width="7"><ellipse cx="31" cy="259" rx="14" ry="19"/><ellipse cx="289" cy="259" rx="14" ry="19"/></g></g>';
+ const fix=x=>x.replace('class="sio"','class="siologo"');return{shut:p?fix(p.slice(0,p.indexOf('<g class="pr">'))+sign+'</g></svg>'):'☰',open:fix(S.happy||'')}})();
+const face=o=>{$('#burger').innerHTML=o?MS.open:MS.shut};face(false);
+const D=$('#drawer'),closeD=()=>{D.classList.remove('on');$('#burger').setAttribute('aria-expanded','false');$('#burger').setAttribute('aria-label','Open menu');face(false)};
+$('#burger').onclick=()=>{if(D.classList.contains('on')){closeD();return}D.classList.add('on');$('#burger').setAttribute('aria-expanded','true');$('#burger').setAttribute('aria-label','Close menu');face(true);fill();$('#close').focus()};
 $('#close').onclick=closeD;D.onclick=e=>{if(e.target===D)closeD()};
 addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.tt){e.target.click();return}if(e.key==='Escape'){document.querySelectorAll('[data-tt].open').forEach(ttClose);closeD()}if(e.key==='Enter'&&e.target.classList?.contains('so'))talk(e.target)});
-{const L=$('.logo .so');let t=0,long=false,x0=0,y0=0;const stop=()=>{clearTimeout(t);t=0;L.classList.remove('hold')};
+{const L=$('#burger');let t=0,long=false,x0=0,y0=0;const stop=()=>{clearTimeout(t);t=0;L.classList.remove('hold')};
 const go=()=>{long=true;L.classList.remove('hold');L.classList.add('opened');setTimeout(()=>location.href='/admin/',250)};
 L.addEventListener('pointerdown',e=>{long=false;x0=e.clientX;y0=e.clientY;stop();L.classList.add('hold');t=setTimeout(go,1100)});
 L.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>14)stop()});
-['pointerup','pointercancel'].forEach(x=>L.addEventListener(x,stop));
+['pointerup','pointercancel','pointerleave'].forEach(x=>L.addEventListener(x,stop));
 L.addEventListener('contextmenu',e=>e.preventDefault());L.addEventListener('dragstart',e=>e.preventDefault());
-L.closest('a').addEventListener('click',e=>{if(long){e.preventDefault();e.stopPropagation()}},true)}
+L.addEventListener('click',e=>{if(long){e.preventDefault();e.stopImmediatePropagation();long=false}},true)}
 addEventListener('hashchange',route);route();
 fetch('content/site.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{Object.assign(S,d);renderAll();route()}).catch(()=>{renderAll()});
 if(window.BC&&BC.sio){const free=()=>!D.classList.contains('on');BC.sio.side(free);BC.sio.lift(free)}
@@ -773,7 +795,7 @@ function run(){const q=norm(Q.value).trim(),ws=q.split(/\s+/).filter(Boolean);C.
  R.innerHTML=Object.entries(by).map(([k,L])=>`<h5>${NAME[k]} <small style="color:var(--soft)">(${L.length})</small></h5>`+L.slice(0,kind==='all'?6:60).map(([x,i])=>`<${x.go.href&&!x.go.ext?'a href="'+e(x.go.href)+'"':x.go.ext?'a target="_blank" rel="noopener" href="'+e(x.go.href)+'"':'button type="button"'} class="sxr" data-sxi="${i}"><span class="th${k==='tt'?' t':''}" style="${x.th?`background-image:url('${e(x.th)}')`:''}"></span><span style="min-width:0"><b>${hi(x.t,ws)}</b><small>${e(x.tag)}${x.d&&x.d!==x.tag?' · '+hi(x.d,ws):''}</small></span></${x.go.href?'a':'button'}>`).join('')+(kind==='all'&&L.length>6?`<button type="button" class="more" data-sxk="${k}" style="margin:0 0 6px">See all ${L.length} ${NAME[k].toLowerCase()} →</button>`:'')).join('')}
 const open=b=>{from=b;X.hidden=false;document.body.style.overflow='hidden';run();setTimeout(()=>Q.focus(),30)};
 const close=()=>{X.hidden=true;document.body.style.overflow='';R.querySelectorAll('iframe').forEach(f=>f.remove());from&&from.focus({preventScroll:true})};
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-search]');if(b){const d=document.getElementById('drawer');d&&d.classList.remove('on');open(b);return}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-search]');if(b){const d=document.getElementById('drawer');if(d&&d.classList.contains('on'))document.getElementById('burger').click();open(b);return}
  if(X.hidden)return;if(ev.target===X||ev.target.closest('[data-sxclose]')){close();return}
  const k=ev.target.closest('[data-sxk]');if(k){kind=k.dataset.sxk;run();R.scrollTop=0;return}
  const r=ev.target.closest('[data-sxi]');if(!r)return;const x=(window.__SX||[])[+r.dataset.sxi];if(!x)return;

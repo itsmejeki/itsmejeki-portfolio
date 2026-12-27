@@ -1,0 +1,184 @@
+# Pages CMS (app.pagescms.org): the forms Jeki uses to edit the site.
+media:
+  input: img/uploads
+  output: img/uploads
+
+content:
+  - name: posts
+    label: Brew Blog
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, tag, draft]
+      primary: title
+      sort: [date]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: tag
+        label: Type of post
+        type: select
+        required: true
+        options:
+          values:
+            - { value: recipe, label: Recipe }
+            - { value: cafe, label: Café visit }
+            - { value: gear, label: Gear review }
+            - { value: bar, label: Behind the bar }
+            - { value: app, label: App diary }
+      - name: cover
+        label: Cover photo
+        type: image
+      - name: summary
+        label: Short summary
+        description: One or two sentences shown on the Brew Blog page.
+        type: text
+      - name: video
+        label: Video link (optional)
+        description: Paste a YouTube or TikTok link to show the video inside the post.
+        type: string
+      - name: featured
+        label: Feature at the top of Brew Blog
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft (hidden from visitors)
+        description: Turn this off when the post is ready to go live.
+        type: boolean
+        default: true
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: videos
+    label: Videos & cafés
+    type: file
+    path: content/videos.json
+    fields:
+      - name: youtube
+        label: YouTube videos (most watched first)
+        type: object
+        list: true
+        fields:
+          - name: url
+            label: YouTube link
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            options:
+              values:
+                - { value: howto, label: Barista how-to }
+                - { value: gear, label: Gear review }
+                - { value: cafe, label: Café visit }
+          - name: title
+            label: Title (optional)
+            description: Leave empty to use the title from YouTube.
+            type: string
+      - name: tiktok
+        label: TikTok videos
+        type: object
+        list: true
+        fields:
+          - name: url
+            label: TikTok link
+            type: string
+            required: true
+          - name: title
+            label: Title (optional)
+            type: string
+      - name: cafes
+        label: Cafés I've filmed at
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Café name
+            type: string
+            required: true
+          - name: town
+            label: Town
+            type: string
+          - name: photo
+            label: Photo
+            type: image
+          - name: video
+            label: Video link (optional)
+            type: string
+          - name: post
+            label: Blog post link (optional)
+            description: For example https://itsmejeki.com/#post-corner-cup
+            type: string
+
+  - name: gear
+    label: Gear & affiliate links
+    type: file
+    path: content/gear.json
+    list: true
+    fields:
+      - name: name
+        label: Product name
+        type: string
+        required: true
+      - name: category
+        label: Section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: espresso, label: Espresso }
+            - { value: pour, label: Pour-over }
+            - { value: tools, label: Tools & milk }
+      - name: kind
+        label: Label on the card
+        description: For example Grinder, Espresso machine, Scale.
+        type: string
+      - name: link
+        label: Shop link (affiliate)
+        type: string
+        required: true
+      - name: photo
+        label: Your photo
+        type: image
+      - name: home
+        label: Show on the home page
+        type: boolean
+        default: false
+
+  - name: apps
+    label: Apps
+    type: file
+    path: content/apps.json
+    list: true
+    fields:
+      - name: name
+        label: App name
+        type: string
+        required: true
+      - name: description
+        label: One-line description
+        type: text
+      - name: status
+        label: Status
+        type: select
+        options:
+          values:
+            - { value: android, label: Android app }
+            - { value: ios, label: iPhone app }
+            - { value: web, label: Web prototype }
+            - { value: progress, label: In progress }
+      - name: link
+        label: Link (optional)
+        description: Leave empty to show "Coming soon".
+        type: string
+      - name: screenshot
+        label: Screenshot
+        type: image

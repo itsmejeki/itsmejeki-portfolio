@@ -39,6 +39,9 @@ img{max-width:100%;display:block}
 .page{display:none}.page.on{display:block;animation:pg .35s ease-out}
 @keyframes pg{from{opacity:0;transform:translateY(8px)}}
 .sample{font-size:13px;color:var(--soft);font-style:italic}
+.slot.pic{display:block;object-fit:cover;padding:0;width:100%;height:auto}
+.prose{display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.7}.prose>*{margin:0}.prose img{max-width:100%;height:auto;border-radius:8px}.prose h2,.prose h3{margin-top:10px}.prose blockquote{border-left:4px solid var(--pink);padding-left:14px;margin:0}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -213,9 +216,8 @@ img{max-width:100%;display:block}
 <h3 class="tape" style="background:var(--mint);margin-top:10px;align-self:flex-start">BEHIND THE BAR ON TIKTOK</h3>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start" class="ttrow">
 <div class="tt" id="homeTT"></div>
-<div class="note" style="--t:var(--blue);max-width:290px;transform:rotate(1deg)"><b style="font-family:Fredoka,sans-serif;font-size:18px">Cafés I've filmed at</b><ul style="margin:8px 0;padding-left:18px;font-size:14px;line-height:1.8"><li>Corner Cup — Westmont</li><li>Little Lamp Coffee — Chicago</li><li>Field &amp; Fern — Downers Grove</li></ul><a href="#videos" class="hand">more on the Videos page →</a></div>
+<div class="note" id="homeCafeNote" hidden style="--t:var(--blue);max-width:290px;transform:rotate(1deg)"><b style="font-family:Fredoka,sans-serif;font-size:18px">Cafés I've filmed at</b><ul id="homeCafes" style="margin:8px 0;padding-left:18px;font-size:14px;line-height:1.8"></ul><a href="#videos" class="hand">more on the Videos page →</a></div>
 </div>
-<span class="sample">Sample titles and cafés — swap in your own.</span>
 </div></div>
 
 <div class="wrap sec" style="padding-top:22px">
@@ -264,13 +266,12 @@ img{max-width:100%;display:block}
 <div class="band"><div class="wrap blog">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="chips" data-chips="posts"><button aria-pressed="true" data-f="all">All</button><button data-f="recipe" style="--c:var(--note)">Recipes</button><button data-f="cafe" style="--c:var(--mint)">Café visits</button><button data-f="gear" style="--c:var(--pink)">Gear reviews</button><button data-f="bar">Behind the bar</button><button data-f="app" style="--c:#C9DAF5">App diaries</button></div>
-<div class="posts" id="posts"><p class="empty hand">No posts here yet — Siopao is still writing!</p></div>
+<div class="posts" id="posts"></div>
 <button class="btn ghost" id="more" style="align-self:center">Load more posts</button>
-<span class="sample">Sample posts — swap in your own.</span>
 </div>
 <aside class="side">
 <div class="note"><b style="font-size:18px">Hi, I'm Jeki!</b><p style="margin:6px 0;font-size:14.5px">Barista, coffee buyer and app tinkerer from Westmont, IL. I write about what I brew and what I build.</p><a href="#hire" style="color:var(--red);font-weight:800">Work with me →</a></div>
-<div class="card"><b style="letter-spacing:.04em;font-size:14px">MOST READ</b><ol style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.8" id="mostRead"></ol></div>
+<div class="card" id="mostReadBox" hidden><b style="letter-spacing:.04em;font-size:14px">LATEST POSTS</b><ol style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.8" id="mostRead"></ol></div>
 <p style="margin:0;font-size:13px;border:1.5px dashed #B9BFCB;border-radius:7px;padding:10px 12px;background:#fff">Some posts include affiliate links, always marked. Gifted products are labelled <b>Gifted</b>.</p>
 </aside>
 </div></div>
@@ -288,7 +289,7 @@ img{max-width:100%;display:block}
 @media(max-width:600px){.rec{grid-template-columns:1fr}}
 </style>
 <div class="band"><div class="wrap"><article class="art" id="article"></article></div></div>
-<div class="wrap sec"><h2 style="font-size:22px">MORE FROM THE BLOG</h2><div class="g3" id="morePosts"></div></div>
+<div class="wrap sec" id="moreBox"><h2 style="font-size:22px">MORE FROM THE BLOG</h2><div class="g3" id="morePosts"></div></div>
 </section>
 
 <!-- ================= APPS ================= -->
@@ -342,9 +343,8 @@ img{max-width:100%;display:block}
 <div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--pink);align-self:flex-start;padding-right:14px">MOST WATCHED</h2><div class="g3" id="allVids"></div><span style="font-size:14px;font-weight:700;color:var(--soft)">videos only load from YouTube when you tap play</span></div></div>
 <div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--mint);align-self:flex-start;padding-right:14px">BEHIND THE BAR ON TIKTOK</h2><div class="tt" id="allTT"></div></div>
 <div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">CAFÉS I'VE FILMED AT</h2>
-<div class="g4 cafes" style="align-items:start"><div class="card cafe"><div class="slot">Café photo</div><div><b>Corner Cup</b><div style="font-size:13.5px">Westmont · <a href="#">watch</a> · <a href="#post">read</a></div></div></div><div class="card cafe"><div class="slot">Café photo</div><div><b>Little Lamp Coffee</b><div style="font-size:13.5px">Chicago · <a href="#">watch</a> · <a href="#post">read</a></div></div></div><div class="card cafe"><div class="slot">Café photo</div><div><b>Field &amp; Fern</b><div style="font-size:13.5px">Downers Grove · <a href="#">watch</a> · <a href="#post">read</a></div></div></div>
+<div class="g4 cafes" style="align-items:start"><div id="cafeCards" style="display:contents"></div>
 <div class="note" style="--t:var(--blue);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;transform:rotate(1deg)"><span class="so" data-sio="happy" style="width:80px"></span><b style="margin-bottom:-11px">Café owner? Want a visit?</b><span style="font-size:14px">I film honest café features and product reviews.</span><a class="btn red" href="#hire">Get in touch</a></div></div>
-<span class="sample">Sample cafés — swap in your own.</span>
 </div></div>
 </section>
 
@@ -463,54 +463,58 @@ img{max-width:100%;display:block}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PLAY='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#D33A40"/><path d="M12 9l9 6-9 6z" fill="#fff"/></svg>';
-const SF='https://highflyerva.my.canva.site/itsmejekistorefront/';
-const apps=[
-['CluckYeah','Desk clock with stretch, study & breathing modes and a chick buddy.','ANDROID APP','var(--mint)','Try it →'],
-['Breathe Lift','Workout breathing pacer with a body map of where to feel each move.','WEB PROTOTYPE','var(--note)','Try it →'],
-['My Little Siopao','Couples & friends share feelings and raise a bun pet together.','IN PROGRESS','var(--pink)','Coming soon'],
-['3D Coffee Lessons','Build-a-shot, milk steaming, French press and an origin map in 3D.','WEB PROTOTYPE','var(--note)','Try it →'],
-['Recipe Box','Save the recipes that actually worked, sorted like index cards.','WEB PROTOTYPE','var(--note)','Try it →']];
-const posts=[
-['recipe','FEATURED · RECIPE','My go-to cold foam, step by step','The ratio, the froth time and the one trick that keeps it from melting into your cold brew.',5,'var(--note)'],
-['cafe','CAFÉ VISIT','Corner Cup in Westmont','A cozy neighborhood spot with a surprisingly bright natural Ethiopian.',3,'var(--mint)'],
-['gear','GEAR REVIEW','The Turrin DF64 after 3 months of use','Single dosing, retention and whether it is worth the hype for home espresso.',6,'var(--pink)'],
-['bar','BEHIND THE BAR','What a busy morning shift taught me','Tickets stacking up, milk running low, and the system that saved the rush.',4,'#fff'],
-['app','APP DIARY',"Building the Brew's Cool passport",'How a stamp book on my counter turned into the app feature people love most.',5,'#C9DAF5'],
-['recipe','RECIPE','Honey oat latte at home','No syrup needed — just honey, oat milk and a pinch of cinnamon.',4,'var(--note)'],
-['cafe','CAFÉ VISIT','Little Lamp Coffee in Chicago','Pour-over flight, tiny space, big flavors.',3,'var(--mint)'],
-['app','APP DIARY','Teaching Siopao to wave','Animating the mascot that now lives in all my apps.',4,'#C9DAF5']];
-const vids=[['howto','How I steam silky milk for latte art','12K views · 3 weeks ago'],['gear','Rancilio Silvia Pro X — 1 year later','8.4K views · 2 months ago'],['cafe','5 cafés worth the drive in Chicagoland','6.1K views · 1 month ago'],['howto','Dialing in espresso in 4 shots','4.9K views · 5 months ago'],['gear','Chemex vs Hario: which pour-over?','3.2K views · 4 months ago'],['cafe','A morning at Corner Cup','2.7K views · 6 months ago']];
-const gear=[
-['espresso','ESPRESSO',[['Rancilio Silvia Pro X','ESPRESSO MACHINE','https://amzn.to/3iBWKwN'],['Breville Bambino','ESPRESSO MACHINE','https://amzn.to/3iH1ilD'],['Turrin DF64 Flat Burr Grinder','GRINDER',SF],['Normcore 53.3 mm Tamper','TOOL','https://amzn.to/3iLHBJa']],'var(--pink)',1],
-['pour','POUR-OVER',[['Chemex Pour-Over','POUR-OVER','https://amzn.to/3iGfTOi'],['Hario Pour-Over Starter Set','POUR-OVER',SF],['Baratza Encore Grinder','GRINDER','https://amzn.to/3uv4HGY'],['1Zpresso JX-Pro Hand Grinder','GRINDER',SF]],'var(--mint)',0],
-['tools','TOOLS & MILK',[['Greater Goods Pocket Scale','SCALE',SF],['X-Chef Milk Frother','MILK','https://amzn.to/3F4DDDb'],['Airscape Coffee Canister','STORAGE','https://amzn.to/3whnYfK']],'var(--yel)',1]];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const appCard=a=>`<div class="card ac"><div class="slot">${esc(a[0])} screenshot</div><div style="display:flex;flex-direction:column;gap:6px"><b>${esc(a[0])}</b><span style="font-size:14px;color:var(--soft)">${esc(a[1])}</span><span class="tag" style="background:${a[3]}">${a[2]}</span>${a[4]==='Coming soon'?'<span style="font-weight:800;font-size:14px;color:#777">Coming soon</span>':`<a class="go" href="#" data-toast="On the live site this opens ${esc(a[0])}.">${a[4]}</a>`}</div></div>`;
-$('#homeApps').innerHTML=apps.slice(0,4).map(appCard).join('');
-$('#allApps').innerHTML=apps.map(appCard).join('')+`<div class="idea"><span class="so" data-sio="think"></span><b style="font-size:17px">Your app could be here</b><a class="btn red" href="#hire">Tell me your idea</a></div>`;
-const vidCard=v=>`<div class="card" data-k="${v[0]}"><button class="vid" data-toast="On the live site, this plays the YouTube video right here.">${PLAY}</button><b style="font-size:16px">${esc(v[1])}</b><span style="font-size:12.5px;color:var(--soft)">${esc(v[2])}</span></div>`;
-$('#homeVids').innerHTML=vids.slice(0,3).map(vidCard).join('');
-$('#allVids').innerHTML=vids.map(vidCard).join('');
-const tt=n=>Array.from({length:n},(_,i)=>`<div>TikTok ${i+1}</div>`).join('');
-$('#homeTT').innerHTML=tt(5);$('#allTT').innerHTML=tt(8);
-const gCard=g=>`<div class="card gc"><div class="slot">Your photo of the ${esc(g[0])}</div><span class="tag">${g[1]}</span><b>${esc(g[0])}</b><a class="btn red" href="${g[2]}">Shop Link →</a></div>`;
-$('#homeGear').innerHTML=[gear[0][2][0],gear[0][2][2],gear[1][2][0],gear[0][2][1]].map(gCard).join('');
-$('#gearRows').innerHTML=gear.map(r=>{const inner=`<div class="wrap sec"><h2 class="tape" style="background:${r[3]}">${esc(r[1])}</h2><div class="g4">${r[2].map(gCard).join('')}${r[0]==='tools'?'<div class="howr"><span class="so" data-sio="lens"></span><b>How I review</b><span style="font-size:13.5px">I use everything for at least a few weeks before it goes on this page.</span></div>':''}</div></div>`;return `<div class="grow ${r[4]?'band':''}" data-k="${r[0]}">${inner}</div>`}).join('');
-let shown=5;
-const pCard=(p,i,big)=>`<a class="card post${big?' big':''}" href="#post" data-i="${i}" data-k="${p[0]}"><div class="slot">Cover photo</div><div style="display:flex;flex-direction:column;gap:6px"><span class="tag" style="background:${p[5]};${p[5]==='#fff'?'border:1px solid #1E2230':''}">${p[1]}</span><b>${esc(p[2])}</b>${big?`<span>${esc(p[3])}</span>`:''}<span class="meta">Dec ${20-i} · ${p[4]} min read</span>${big?'<span style="color:var(--red);font-weight:800">Read the post →</span>':''}</div></a>`;
-let postFilter='all';
-const drawPosts=()=>{const list=posts.slice(0,shown).map((p,i)=>[p,i]).filter(([p])=>postFilter==='all'||p[0]===postFilter);
-$('#posts').innerHTML=list.map(([p,i],n)=>pCard(p,i,postFilter==='all'&&n===0)).join('')+'<p class="empty hand"'+(list.length?'':' style="display:block"')+'>No posts here yet — Siopao is still writing!</p>';
-$('#more').style.display=shown>=posts.length?'none':''};
+const TAGS={recipe:['RECIPE','var(--note)'],cafe:['CAFÉ VISIT','var(--mint)'],gear:['GEAR REVIEW','var(--pink)'],bar:['BEHIND THE BAR','#fff'],app:['APP DIARY','#C9DAF5']};
+const STAT={android:['ANDROID APP','var(--mint)'],ios:['IPHONE APP','var(--blue)'],web:['WEB PROTOTYPE','var(--note)'],progress:['IN PROGRESS','var(--pink)']};
+const GROUPS=[['espresso','ESPRESSO','var(--pink)',1],['pour','POUR-OVER','var(--mint)',0],['tools','TOOLS & MILK','var(--yel)',1]];
+let S={posts:[],gear:[],apps:[],youtube:[],tiktok:[],cafes:[]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^(https?:\/\/|img\/|\/img\/|#)/.test(String(u||''))?String(u):'';
+const pic=(src,alt,txt,st='')=>safe(src)?`<img class="slot pic" src="${esc(safe(src))}" alt="${esc(alt)}" loading="lazy" style="${st}">`:`<div class="slot" style="${st}">${esc(txt)}</div>`;
+const nice=d=>{const t=new Date(String(d)+'T12:00:00');return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1]||'';
+const ttId=u=>(String(u).match(/video\/(\d+)/)||[])[1]||'';
+const ytFrame=id=>`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0;aspect-ratio:16/9;width:100%;border-radius:6px"></iframe>`;
+const ttFrame=id=>`<iframe src="https://www.tiktok.com/player/v1/${esc(id)}?autoplay=1&rel=0" title="TikTok video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;width:100%;height:100%;border-radius:8px"></iframe>`;
+const appCard=a=>{const st=STAT[a.status]||STAT.web;return `<div class="card ac">${pic(a.screenshot,a.name+' screenshot',a.name+' screenshot')}<div style="display:flex;flex-direction:column;gap:6px"><b>${esc(a.name)}</b><span style="font-size:14px;color:var(--soft)">${esc(a.description)}</span><span class="tag" style="background:${st[1]}">${st[0]}</span>${safe(a.link)?`<a class="go" href="${esc(safe(a.link))}">Try it →</a>`:'<span style="font-weight:800;font-size:14px;color:#777">Coming soon</span>'}</div></div>`};
+const vidCard=v=>`<div class="card" data-k="${esc(v.category)}"><button class="vid" data-yt="${esc(v.id)}" aria-label="Play ${esc(v.title)}" style="background:#2A2E3A url('${esc(v.thumb)}') center/cover">${PLAY}</button><b style="font-size:16px">${esc(v.title)}</b></div>`;
+const noVids=`<div class="card" style="grid-column:1/-1;align-items:center;text-align:center;padding:24px"><span class="so" data-sio="excited" style="width:80px"></span><b>New videos are brewing!</b><a class="btn red" href="https://www.youtube.com/@ItsMeJeki">Watch on YouTube</a></div>`;
+const ttCard=t=>`<div data-tt="${esc(t.id)}" role="button" tabindex="0" aria-label="Play TikTok ${esc(t.title)}" style="cursor:pointer;${t.thumb?`background:#2A2E3A url('${esc(t.thumb)}') center/cover`:''}">${PLAY}</div>`;
+const noTT=`<a href="https://www.tiktok.com/@jekijekiyow" style="text-decoration:none;flex:none;width:clamp(130px,16vw,170px);aspect-ratio:9/16;background:#2A2E3A;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:10px">Follow @jekijekiyow on TikTok →</a>`;
+const cafeCard=c=>{const v=safe(c.video),p=safe(c.post);return `<div class="card cafe">${pic(c.photo,c.name,'Café photo')}<div><b>${esc(c.name)}</b><div style="font-size:13.5px">${esc(c.town)}${v?` · <a href="${esc(v)}">watch</a>`:''}${p?` · <a href="${esc(p)}">read</a>`:''}</div></div></div>`};
+const gCard=g=>`<div class="card gc">${pic(g.photo,g.name,'Your photo of the '+(g.name||''))}<span class="tag">${esc(String(g.kind||'').toUpperCase())}</span><b>${esc(g.name)}</b><a class="btn red" href="${esc(safe(g.link)||'#gear')}" rel="sponsored noopener">Shop Link →</a></div>`;
+const pCard=(p,big)=>{const t=TAGS[p.tag]||TAGS.bar;return `<a class="card post${big?' big':''}" href="#post-${esc(p.slug)}" data-k="${esc(p.tag)}">${pic(p.cover,'','Cover photo')}<div style="display:flex;flex-direction:column;gap:6px"><span class="tag" style="background:${t[1]};${t[1]==='#fff'?'border:1px solid #1E2230':''}">${big&&p.featured?'FEATURED · ':''}${t[0]}</span><b>${esc(p.title)}</b>${big&&p.summary?`<span>${esc(p.summary)}</span>`:''}<span class="meta">${nice(p.date)} · ${p.minutes} min read</span>${big?'<span style="color:var(--red);font-weight:800">Read the post →</span>':''}</div></a>`};
+let shown=6,postFilter='all';
+const ordered=()=>{const f=S.posts.find(p=>p.featured);return f?[f,...S.posts.filter(p=>p!==f)]:S.posts};
+const drawPosts=()=>{const all=ordered().filter(p=>postFilter==='all'||p.tag===postFilter),list=all.slice(0,shown);
+$('#posts').innerHTML=list.map((p,n)=>pCard(p,postFilter==='all'&&n===0)).join('')+(list.length?'':`<div class="empty" style="display:flex;flex-direction:column;align-items:center;gap:10px"><span class="so" data-sio="paper" style="width:90px"></span><b class="hand">${S.posts.length?'No posts of this kind yet.':'My first post is brewing — check back soon!'}</b></div>`);
+$('#more').style.display=all.length>shown?'':'none';fill()};
+const renderAll=()=>{
+$('#homeApps').innerHTML=S.apps.slice(0,4).map(appCard).join('');
+$('#allApps').innerHTML=S.apps.map(appCard).join('')+`<div class="idea"><span class="so" data-sio="think"></span><b style="font-size:17px">Your app could be here</b><a class="btn red" href="#hire">Tell me your idea</a></div>`;
+$('#homeVids').innerHTML=S.youtube.length?S.youtube.slice(0,3).map(vidCard).join(''):noVids;
+$('#allVids').innerHTML=S.youtube.length?S.youtube.map(vidCard).join(''):noVids;
+$('#homeTT').innerHTML=S.tiktok.length?S.tiktok.slice(0,8).map(ttCard).join(''):noTT;
+$('#allTT').innerHTML=S.tiktok.length?S.tiktok.map(ttCard).join(''):noTT;
+$('#homeCafes').innerHTML=S.cafes.slice(0,5).map(c=>`<li>${esc(c.name)}${c.town?' — '+esc(c.town):''}</li>`).join('');
+$('#homeCafeNote').hidden=!S.cafes.length;
+$('#cafeCards').innerHTML=S.cafes.map(cafeCard).join('');
+const hg=S.gear.filter(g=>g.home);$('#homeGear').innerHTML=(hg.length?hg:S.gear).slice(0,4).map(gCard).join('');
+$('#gearRows').innerHTML=GROUPS.map(([k,label,col,band])=>{const items=S.gear.filter(g=>g.category===k);if(!items.length&&k!=='tools')return '';return `<div class="grow ${band?'band':''}" data-k="${k}"><div class="wrap sec"><h2 class="tape" style="background:${col}">${label}</h2><div class="g4">${items.map(gCard).join('')}${k==='tools'?'<div class="howr"><span class="so" data-sio="lens"></span><b>How I review</b><span style="font-size:13.5px">I use everything for at least a few weeks before it goes on this page.</span></div>':''}</div></div></div>`}).join('');
 drawPosts();
-$('#mostRead').innerHTML=[2,0,4].map(i=>`<li><a href="#post" data-i="${i}">${esc(posts[i][2])}</a></li>`).join('');
-$('#more').onclick=()=>{shown=posts.length;drawPosts();toast('More posts loaded!')};
-let cur=0;
-const drawPost=i=>{const p=posts[i]||posts[0];cur=posts.indexOf(p);
-$('#article').innerHTML=`<a href="#blog" style="font-weight:700;text-decoration:none">← Brew Blog</a><span class="tag" style="background:${p[5]}">${p[1].replace('FEATURED · ','')}</span><h1>${esc(p[2])}</h1><div style="display:flex;align-items:center;gap:8px;font-size:14px"><span class="so" data-sio="smile" style="width:30px"></span><b>Jeki</b> · Dec 20 · ${p[4]} min read</div><div class="slot" style="aspect-ratio:16/9;border:1.5px solid var(--ink)">Cover photo</div><p>${esc(p[3])} This is where the opening paragraph goes: why you made this, what makes it work and who it is for.</p>${p[0]==='recipe'?`<div class="rec"><div><b>YOU'LL NEED</b> <span class="sample">tap to check off</span><ul><li>60 ml heavy cream</li><li>30 ml 2% milk</li><li>10 ml vanilla syrup</li><li>Pinch of sea salt</li></ul></div><div><b>STEPS</b><ol><li>Add everything to a frothing pitcher.</li><li>Froth 20–30 seconds until thick but pourable.</li><li>Pour slowly over iced cold brew.</li></ol></div><div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-toast="On the live site this opens a print-friendly recipe card.">Print recipe</button><a class="btn ghost" href="https://brewscool.com">Log it in Brew's Cool</a></div></div>`:''}<p>Body text: tips, what went wrong the first time, and variations to try next.</p><button class="vid" style="aspect-ratio:16/9" data-toast="On the live site, the YouTube video plays here.">${PLAY}<span>Watch me make it · loads from YouTube when tapped</span></button><p style="font-size:13.5px;border:1.5px dashed #B9BFCB;border-radius:7px;padding:10px 12px;background:#fff">Gear in this post: <a href="#gear">Turrin DF64</a>, <a href="#gear">X-Chef Milk Frother</a> — affiliate links, I may earn a small commission.</p><div class="note" style="display:flex;gap:14px;align-items:center;padding:16px"><span class="so" data-sio="yum" style="width:70px;flex:none"></span><div><b>Made this? Tag me @jekijekiyow on TikTok</b><br><span style="font-size:14px">Questions about the recipe? <a href="#hire">Send me a note</a>.</span></div></div><span class="sample">Sample post text.</span>`;
-$('#morePosts').innerHTML=posts.map((p,j)=>[p,j]).filter(([,j])=>j!==cur).slice(0,3).map(([p,j])=>`<a class="card post" href="#post" data-i="${j}"><div class="slot" style="aspect-ratio:16/10">Cover photo</div><b>${esc(p[2])}</b></a>`).join('');
+$('#mostRead').innerHTML=S.posts.slice(0,3).map(p=>`<li><a href="#post-${esc(p.slug)}">${esc(p.title)}</a></li>`).join('');
+$('#mostReadBox').hidden=!S.posts.length;
 fill()};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-i]');if(a)drawPost(+a.dataset.i);
+$('#more').onclick=()=>{shown+=6;drawPosts()};
+const drawPost=slug=>{const p=S.posts.find(x=>x.slug===slug);
+if(!p){$('#article').innerHTML=`<a href="#blog" style="font-weight:700;text-decoration:none">← Brew Blog</a><h1>Post not found</h1><p>It may have moved. <a href="#blog">See all posts</a>.</p>`;$('#moreBox').hidden=true;return}
+const t=TAGS[p.tag]||TAGS.bar,yt=ytId(p.video),tk=ttId(p.video);
+document.title=p.title+' · itsmejeki';
+$('#article').innerHTML=`<a href="#blog" style="font-weight:700;text-decoration:none">← Brew Blog</a><span class="tag" style="background:${t[1]}">${t[0]}</span><h1>${esc(p.title)}</h1><div style="display:flex;align-items:center;gap:8px;font-size:14px"><span class="so" data-sio="smile" style="width:30px"></span><b>Jeki</b> · ${nice(p.date)} · ${p.minutes} min read</div>${safe(p.cover)?`<img src="${esc(safe(p.cover))}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1.5px solid var(--ink);border-radius:8px">`:''}<div class="prose">${p.html}</div>${yt?ytFrame(yt).replace('autoplay=1&',''):''}${tk?`<div style="width:min(340px,100%);aspect-ratio:9/16;align-self:center">${ttFrame(tk).replace('autoplay=1&','')}</div>`:''}<div class="note" style="display:flex;gap:14px;align-items:center;padding:16px"><span class="so" data-sio="yum" style="width:70px;flex:none"></span><div><b>Made this? Tag me @jekijekiyow on TikTok</b><br><span style="font-size:14px">Questions? <a href="#hire">Send me a note</a>.</span></div></div>`;
+const others=S.posts.filter(x=>x!==p).slice(0,3);$('#moreBox').hidden=!others.length;
+$('#morePosts').innerHTML=others.map(x=>`<a class="card post" href="#post-${esc(x.slug)}">${pic(x.cover,'','Cover photo','aspect-ratio:16/10')}<b>${esc(x.title)}</b></a>`).join('');
+fill()};
+document.addEventListener('click',e=>{const y=e.target.closest('[data-yt]');if(y){y.outerHTML=ytFrame(y.dataset.yt);return}
+const k=e.target.closest('[data-tt]');if(k&&!k.querySelector('iframe')){k.style.width='min(340px,80vw)';k.innerHTML=ttFrame(k.dataset.tt);return}
 const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}
 const li=e.target.closest('.rec ul li');if(li)li.classList.toggle('done');
 const pk=e.target.closest('[data-pick]');if(pk){$('#f-need').value=pk.dataset.pick;$('#hireForm').scrollIntoView({behavior:'smooth'});$('#f-name').focus({preventScroll:true})}
@@ -526,16 +530,19 @@ const talk=s=>{s.classList.remove('now');void s.offsetWidth;s.classList.add('now
 $$('[data-puns]').forEach(b=>{const l=b.dataset.puns.split('|');b.textContent=l[Math.floor(Math.random()*l.length)]});
 const fill=()=>$$('[data-sio]').forEach(el=>{if(!el.dataset.done){el.innerHTML=(window.SIO||{})[el.dataset.sio]||'';if(el.closest('.logo')){const g=el.querySelector('svg');g&&g.classList.replace('sio','siologo')}el.dataset.done=1;el.setAttribute('role','img');el.setAttribute('aria-label','Siopao, the steamed bun mascot');el.tabIndex=0}});
 const pages=['home','blog','post','apps','videos','gear','hire','privacy'];
-const route=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='home';
+let lastH='';
+const route=()=>{let h=location.hash.slice(1),slug='';if(h.startsWith('post-')){slug=h.slice(5);h='post'}if(!pages.includes(h)||(h==='post'&&!slug))h=h==='post'?'blog':'home';
 $$('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===h));
 const nav=h==='post'?'blog':h;$$('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===nav));
-if(h==='post'&&!$('#article').innerHTML)drawPost(0);
-closeD();scrollTo({top:0});fill();document.title=(h==='home'?'itsmejeki':h[0].toUpperCase()+h.slice(1)+' · itsmejeki')+''};
+document.title=(h==='home'?'itsmejeki':h[0].toUpperCase()+h.slice(1)+' · itsmejeki');
+if(h==='post')drawPost(slug);
+if(location.hash!==lastH){closeD();scrollTo({top:0})}lastH=location.hash;fill()};
 const D=$('#drawer'),closeD=()=>{D.classList.remove('on');$('#burger').setAttribute('aria-expanded','false')};
 $('#burger').onclick=()=>{D.classList.add('on');$('#burger').setAttribute('aria-expanded','true');fill();$('#close').focus()};
 $('#close').onclick=closeD;D.onclick=e=>{if(e.target===D)closeD()};
-addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if(e.key==='Enter'&&e.target.classList?.contains('so'))talk(e.target)});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.tt){e.target.click();return}if(e.key==='Escape')closeD();if(e.key==='Enter'&&e.target.classList?.contains('so'))talk(e.target)});
 addEventListener('hashchange',route);route();
+fetch('content/site.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{Object.assign(S,d);renderAll();route()}).catch(()=>{renderAll()});
 if(window.BC&&BC.sio){const free=()=>!D.classList.contains('on');BC.sio.side(free);BC.sio.lift(free)}
 }
 </script>

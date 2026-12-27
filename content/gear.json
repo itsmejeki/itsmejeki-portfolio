@@ -1,0 +1,13 @@
+[
+  {"name": "Rancilio Silvia Pro X", "category": "espresso", "kind": "Espresso machine", "link": "https://amzn.to/3iBWKwN", "photo": "", "home": true},
+  {"name": "Breville Bambino", "category": "espresso", "kind": "Espresso machine", "link": "https://amzn.to/3iH1ilD", "photo": "", "home": true},
+  {"name": "Turrin DF64 Flat Burr Grinder", "category": "espresso", "kind": "Grinder", "link": "https://highflyerva.my.canva.site/itsmejekistorefront/", "photo": "", "home": true},
+  {"name": "Normcore 53.3 mm Tamper", "category": "espresso", "kind": "Tool", "link": "https://amzn.to/3iLHBJa", "photo": "", "home": false},
+  {"name": "Chemex Pour-Over", "category": "pour", "kind": "Pour-over", "link": "https://amzn.to/3iGfTOi", "photo": "", "home": true},
+  {"name": "Hario Pour-Over Starter Set", "category": "pour", "kind": "Pour-over", "link": "https://highflyerva.my.canva.site/itsmejekistorefront/", "photo": "", "home": false},
+  {"name": "Baratza Encore Grinder", "category": "pour", "kind": "Grinder", "link": "https://amzn.to/3uv4HGY", "photo": "", "home": false},
+  {"name": "1Zpresso JX-Pro Hand Grinder", "category": "pour", "kind": "Grinder", "link": "https://highflyerva.my.canva.site/itsmejekistorefront/", "photo": "", "home": false},
+  {"name": "Greater Goods Pocket Scale", "category": "tools", "kind": "Scale", "link": "https://highflyerva.my.canva.site/itsmejekistorefront/", "photo": "", "home": false},
+  {"name": "X-Chef Milk Frother", "category": "tools", "kind": "Milk", "link": "https://amzn.to/3F4DDDb", "photo": "", "home": false},
+  {"name": "Airscape Coffee Canister", "category": "tools", "kind": "Storage", "link": "https://amzn.to/3whnYfK", "photo": "", "home": false}
+]

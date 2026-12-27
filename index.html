@@ -85,6 +85,8 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 @media(max-width:600px){.sfeat{flex-direction:column}.sft,.sfeat .syt{width:100%}}
 @media(max-width:900px){.singgrid{grid-template-columns:1fr;height:auto}.slist{flex:none;height:340px}.singR .tt>div[data-tt],.singR .tt>div[data-tt].open{height:380px}}
 .cafeline{margin:16px 0 0;padding-top:12px;border-top:2px dashed var(--edge);font-size:14.5px}
+.ttcap{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 8px;border-radius:0 0 8px 8px;background:linear-gradient(transparent,rgba(20,22,30,.85));color:#fff;font-size:12.5px;font-weight:700;line-height:1.3;text-align:left;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none}
+.tt>div[data-tt]{overflow:hidden}
 </style>
 </head>
 <body>
@@ -546,7 +548,7 @@ const ttPP=k=>{const b=k.querySelector('.ttpp'),on=b.dataset.on==='1';ttSend(k,o
 const appCard=a=>{const st=STAT[a.status]||STAT.web;return `<div class="card ac">${pic(a.screenshot,a.name+' screenshot',a.name+' screenshot')}<div style="display:flex;flex-direction:column;gap:6px"><b>${esc(a.name)}</b><span style="font-size:14px;color:var(--soft)">${esc(a.description)}</span><span class="tag" style="background:${st[1]}">${st[0]}</span>${safe(a.link)?`<a class="go" href="${esc(safe(a.link))}">Try it →</a>`:'<span style="font-weight:800;font-size:14px;color:#777">Coming soon</span>'}</div></div>`};
 const vidCard=v=>`<div class="card" data-k="${esc(v.category)}"><button class="vid" data-yt="${esc(v.id)}" aria-label="Play ${esc(v.title)}" style="background:#2A2E3A url('${esc(v.thumb)}') center/cover">${PLAY}</button><b style="font-size:16px">${esc(v.title)}</b>${v.desc?`<span class="sdesc d2">${esc(v.desc)}</span>`:''}</div>`;
 const noVids=`<div class="card" style="grid-column:1/-1;align-items:center;text-align:center;padding:24px"><span class="so" data-sio="excited" style="width:80px"></span><b>New videos are brewing!</b><a class="btn red" href="https://www.youtube.com/@ItsMeJeki">Watch on YouTube</a></div>`;
-const ttCard=t=>`<div data-tt="${esc(t.id)}" role="button" tabindex="0" aria-label="Play TikTok ${esc(t.title)}" style="cursor:pointer;${t.thumb?`background:#2A2E3A url('${esc(t.thumb)}') center/cover`:''}">${PLAY}</div>`;
+const ttCard=t=>`<div data-tt="${esc(t.id)}" role="button" tabindex="0" aria-label="Play TikTok ${esc(t.title)}" style="cursor:pointer;${t.thumb?`background:#2A2E3A url('${esc(t.thumb)}') center/cover`:''}">${PLAY}${t.title?`<span class="ttcap">${esc(t.title)}</span>`:''}</div>`;
 const noTT=`<a href="https://www.tiktok.com/@jekijekiyow" style="text-decoration:none;flex:none;width:clamp(130px,16vw,170px);aspect-ratio:9/16;background:#2A2E3A;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:10px">Follow @jekijekiyow on TikTok →</a>`;
 const cafeCard=c=>{const v=safe(c.video),p=safe(c.post);return `<div class="card cafe">${pic(c.photo,c.name,'Café photo')}<div><b>${esc(c.name)}</b><div style="font-size:13.5px">${esc(c.town)}${v?` · <a href="${esc(v)}">watch</a>`:''}${p?` · <a href="${esc(p)}">read</a>`:''}</div></div></div>`};
 const gCard=g=>`<div class="card gc">${pic(g.photo,g.name,'Your photo of the '+(g.name||''))}<span class="tag">${esc(String(g.kind||'').toUpperCase())}</span><b>${esc(g.name)}</b><a class="btn red" href="${esc(safe(g.link)||'#gear')}" rel="sponsored noopener">Shop Link →</a></div>`;

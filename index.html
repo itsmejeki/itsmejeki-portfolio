@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Jeki Bacsal — specialty coffee barista, coffee buyer, app prototyper and content creator in Westmont, IL. Brew blog, Brew's Cool and more apps, videos and gear.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>itsmejeki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="sio.css">
+<style>
+:root{color-scheme:light;--bg:#F6F4EE;--line:#DCE1EA;--band:#F8F6F1;--edge:#D9DEE7;--ink:#1E2230;--soft:#4A5060;--red:#D33A40;--pink:#F2A7A0;--yel:#F5D65E;--note:#FCF0B8;--mint:#A8DCCB;--lav:#CDBBEA;--blue:#8FB4E3;--card:#fff;--margin:max(14px,calc(50% - 600px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip;background:var(--bg) repeating-linear-gradient(var(--bg) 0 31px,var(--line) 31px 32px);position:relative}
+body::before{content:'';position:absolute;top:0;bottom:0;left:var(--margin);width:1.5px;background:#EFA9A9;z-index:0;pointer-events:none}
+h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,32px);position:relative;z-index:1}
+.band{background:var(--band);border-block:1.5px solid var(--edge);position:relative;z-index:1}
+.grid-paper{background:var(--bg) linear-gradient(#DDE3EC 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#DDE3EC 1px,transparent 1px) 0 0/22px 22px;background-color:var(--bg);border-block:1px solid #C9D2E0;position:relative;z-index:1}
+.tape{display:inline-block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,28px);padding:7px 14px 7px 30px;margin-left:-30px;clip-path:polygon(0 8%,3% 0,97% 4%,100% 0,98% 50%,100% 100%,96% 94%,3% 100%,0 92%,2% 50%)}
+.sec>.tape{align-self:flex-start}
+.kick{color:var(--red);font-weight:800;font-size:16px}
+.hand{font-family:'Patrick Hand',cursive;font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:9px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:#fff;color:var(--ink)}.btn.red{background:var(--red);border-color:var(--red)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.tag{align-self:flex-start;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:4px;background:var(--note)}
+.slot{background:#F3EDE2;border-radius:6px;display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:700;color:#7d7566;padding:8px}
+.note{background:var(--note);border:1px solid #E5D89A;box-shadow:2px 4px 8px rgba(0,0,0,.1);position:relative;padding:26px 18px 18px}
+.note::before{content:'';position:absolute;top:-9px;left:50%;width:58px;height:17px;margin-left:-29px;background:var(--t,var(--pink));opacity:.95}
+.note.w{background:#fff;border-color:#D4D4D4}
+.so{cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
+.chips button{flex:none;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--c,#fff);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.page{display:none}.page.on{display:block;animation:pg .35s ease-out}
+@keyframes pg{from{opacity:0;transform:translateY(8px)}}
+.sample{font-size:13px;color:var(--soft);font-style:italic}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--band);border-bottom:1.5px solid var(--edge);box-shadow:0 1px 0 #EFEBE2}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,30px);text-decoration:none}
+.logo .so{width:46px}.siologo{display:block;width:100%;height:auto;overflow:visible}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.nav a{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;text-decoration:none;padding:6px 0;border-bottom:2.5px solid transparent;letter-spacing:.02em}
+.nav a.on{border-color:var(--ink)}
+.nav a.pill,.mhire{background:var(--red);color:#fff;border:0;padding:10px 18px;border-radius:999px}
+.mbar{display:none;align-items:center;gap:10px}
+.mhire{font-family:'Fredoka',sans-serif;font-weight:600;text-decoration:none;font-size:15px}
+.burger{width:46px;height:46px;border:1.5px solid var(--ink);border-radius:9px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(30,34,48,.35);display:none}
+.drawer.on{display:block}
+.drawer nav{position:absolute;right:0;top:0;bottom:0;width:min(320px,86vw);background:var(--band);border-left:2px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:6px;animation:dr .25s ease-out}
+@keyframes dr{from{transform:translateX(100%)}}
+.drawer a{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;text-decoration:none;padding:12px 4px;border-bottom:1.5px dashed var(--edge)}
+.drawer a.on{color:var(--red)}
+.drawer .x{align-self:flex-end;width:46px;height:46px;border-radius:9px;border:1.5px solid var(--ink);background:#fff;font-size:22px;cursor:pointer}
+.drawer .sobox{margin-top:auto;display:flex;align-items:flex-end;gap:10px}
+.drawer .sobox .so{width:80px;flex:none}
+.drawer .sobox .bubble::after{left:-6px;right:auto;bottom:auto;top:50%;margin:-5px 0 0;transform:rotate(135deg)}
+@media(max-width:900px){.nav{display:none}.mbar{display:flex}.top .wrap{min-height:66px}.logo .so{width:38px}}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#home"><span class="so" data-sio="smile"></span>itsmejeki</a>
+<nav class="nav" aria-label="Main">
+<a href="#home" data-r="home">HOME</a><a href="#blog" data-r="blog">BREW BLOG</a><a href="#apps" data-r="apps">APPS</a><a href="#videos" data-r="videos">VIDEOS</a><a href="#gear" data-r="gear">GEAR</a><a class="pill" href="#hire" data-r="hire">HIRE ME</a>
+</nav>
+<div class="mbar"><a class="mhire" href="#hire">HIRE ME</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#1E2230" stroke-width="2"/></svg></button></div>
+</div>
+</header>
+<div class="drawer" id="drawer">
+<nav aria-label="Menu">
+<button class="x" id="close" aria-label="Close menu">×</button>
+<a href="#home" data-r="home">Home</a><a href="#blog" data-r="blog">Brew Blog</a><a href="#apps" data-r="apps">Apps</a><a href="#videos" data-r="videos">Videos</a><a href="#gear" data-r="gear">Gear</a><a href="#hire" data-r="hire">Hire me</a>
+<div class="sobox"><span class="so" data-sio="excited"></span><span class="bubble" data-say style="font-size:15px;line-height:1.35;max-width:170px;margin-bottom:12px">Grab a coffee and look around!</span></div>
+</nav>
+</div>
+
+<main id="view">
+<!-- ================= HOME ================= -->
+<section class="page" data-page="home">
+<style>
+.hero{display:grid;grid-template-columns:.82fr 1.18fr;align-items:end;gap:20px;padding-top:clamp(12px,1.8vw,28px)}
+.hero h1{font-family:'Nunito',sans-serif;font-weight:900;letter-spacing:-.02em;line-height:.95;margin-bottom:8px}
+.hero h1{white-space:nowrap;margin-top:16px}
+.hero h1 span{display:inline;font-size:clamp(30px,4.4vw,58px);position:relative;z-index:1}
+.hero h1 b{display:inline-block;font-size:clamp(30px,4.4vw,58px);font-weight:900;background:var(--pink);color:var(--ink);transform:rotate(-2deg);letter-spacing:.01em;padding:4px 22px 10px;margin:0 0 0 -6px;clip-path:polygon(0 8%,3% 0,97% 4%,100% 0,98% 50%,100% 100%,96% 94%,3% 100%,0 92%,2% 50%)}
+.hl{font-size:clamp(17px,1.6vw,20px);line-height:1.55;margin:0 0 2px}
+.hl mark{background:#FCEFA6;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:inherit}
+.heroL{align-self:center;padding-bottom:40px}
+.heroL .row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.heroImg{justify-self:end;width:100%;max-width:690px;height:auto}
+.wid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:34px 0 10px}
+.wid .note{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:30px;min-height:210px}
+.wid .note:nth-child(1){transform:rotate(-1.2deg)}.wid .note:nth-child(2){transform:rotate(1deg)}.wid .note:nth-child(3){transform:rotate(.6deg)}.wid .note:nth-child(4){transform:rotate(-.8deg)}
+.wid svg{height:64px;width:auto}
+.wid b{font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600}
+.wid p{margin:0;font-size:14px;color:var(--soft);line-height:1.5}
+.wid b br{display:none}
+.gbr{display:none}
+.buns{display:flex;align-items:flex-end;gap:2px;height:64px}
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;padding-block:22px 48px}
+.feat h2.tape{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(21px,2.6vw,28px)}
+.feat h2{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,40px)}
+.star{display:inline-block;width:.85em;height:.85em;vertical-align:-.08em;transform:rotate(-10deg);overflow:visible}
+.ticks{list-style:none;padding:12px 16px;margin:14px 0;background:var(--note);display:inline-flex;flex-direction:column;gap:4px;box-shadow:2px 3px 6px rgba(0,0,0,.08);font-size:15px}
+.ticks li::before{content:'✓ ';color:#2E8B6E;font-weight:900}
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.trow{display:flex;align-items:flex-end;gap:14px}
+.fpun{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0;flex:none}
+.fpun .so{width:74px}
+.fpun .bubble{font-size:14px;padding:7px 12px;max-width:128px;text-align:center}
+.bubble.side::after{left:auto;right:-6px;bottom:auto;top:50%;margin:-5px 0 0;transform:rotate(-45deg)}
+.ph{width:clamp(96px,12vw,150px);padding:3px;background:#0B0D12;border:2px solid #9A9CA3;border-radius:14px;box-shadow:4px 5px 0 rgba(30,34,48,.18);transition:transform .25s}
+.ph img{border-radius:10px;width:100%;height:auto}
+.ph:nth-child(2){transform:rotate(-5deg)}.ph:nth-child(3){transform:translateY(-14px)}.ph:nth-child(4){transform:rotate(5deg)}
+.ph:hover{transform:translateY(-20px) rotate(0)}
+.phones .so{width:clamp(50px,6vw,72px)}
+.sec{padding-block:46px;display:flex;flex-direction:column;gap:22px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vid{aspect-ratio:16/9;background:#2A2E3A;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer;border:0;width:100%;font-family:inherit}
+.vid svg{width:46px;height:46px}
+.tt{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.tt>div{flex:none;width:clamp(130px,16vw,170px);aspect-ratio:9/16;background:#2A2E3A;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;scroll-snap-align:start}
+.talk{background:var(--yel);clip-path:polygon(0 2%,4% 0,8% 2%,92% 0,96% 2%,100% 0,99% 50%,100% 100%,94% 98%,6% 100%,0 98%,1% 50%);padding:clamp(30px,4vw,54px);display:grid;grid-template-columns:1fr 1.15fr auto;gap:30px;align-items:center;margin:20px 0 50px}
+.talk h2{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,42px)}
+.form{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.form input,.form textarea,.form select{font:inherit;font-size:16px;border:1.5px solid var(--ink);border-radius:7px;padding:11px;background:#fff;color:var(--ink)}
+.form .ok{flex-direction:row;align-items:flex-start;gap:8px;font-weight:600;font-size:13px}
+.form .ok input{width:18px;height:18px;margin-top:2px}
+.sent{display:none;background:var(--mint);border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;font-weight:700;font-size:14px}
+.sent.on{display:block}
+.bubble{position:relative;background:#FFFDF6;border:1.5px solid #2B2B2B;border-radius:14px;box-shadow:2px 3px 0 rgba(43,43,43,.22);padding:9px 14px;font-weight:700;font-size:14.5px;line-height:1.3;width:max-content;max-width:220px}
+.bubble::after{content:'';position:absolute;left:50%;margin-left:-5px;bottom:-6px;width:10px;height:10px;background:#FFFDF6;border:solid #2B2B2B;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.wave{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wave .so{width:140px}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding-top:4px;gap:0}
+.hero h1{margin-top:4px}
+.hero h1 span,.hero h1 b{font-size:clamp(30px,10.4vw,64px)}
+.heroL{padding-bottom:10px;text-align:left}
+.heroImg{justify-self:center;order:2}
+.heroL .row{order:3}
+.wid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wid p{display:none}.wid .note{min-height:0}
+.feat{grid-template-columns:1fr}
+.feat .phones{margin-top:28px}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:1fr}
+.talk{grid-template-columns:1fr}
+.wave{flex-direction:row;justify-content:center}
+.wave .so{width:110px}
+.wave .bubble::after{left:auto;right:-6px;bottom:auto;top:50%;margin:-5px 0 0;transform:rotate(-45deg)}
+}
+@media(max-width:600px){.heroL .row .btn{flex:1}.g4.proto{grid-template-columns:1fr}.g4.proto{margin-left:12px}}
+</style>
+<div class="wrap hero">
+<div class="heroL">
+<h1><span>It's Me,</span><b>Jeki!</b></h1>
+<p class="hl"><mark>Specialty Coffee Barista, Coffee Buyer, App Prototyper &amp; Content Creator</mark></p>
+<p class="hl">Westmont, IL</p>
+<div class="row"><a class="btn" href="#blog">Let's Brew ☕</a><a class="btn ghost" href="#apps">View Apps</a></div>
+</div>
+<img class="heroImg" src="img/jeki.webp" width="763" height="537" alt="Illustration of Jeki in a cap and pink hoodie holding an iced coffee, with Siopao on his shoulder and notes saying Open to Work, Fresh Cold Foam and Chicagoland">
+</div>
+
+<div class="band" style="margin-top:calc(-1 * clamp(10px,2.2vw,20px))"><div class="wrap" style="padding-top:22px;padding-bottom:40px">
+<h2 class="tape" style="background:var(--mint)">WHAT I DO</h2>
+<div class="wid">
+<div class="note w"><svg viewBox="0 0 160 112" aria-hidden="true" style="height:56px;width:auto" fill="none" stroke="#1E2230" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 48Q4 50 6 62Q8 70 16 70"></path><path d="M54 66Q68 66 68 52Q68 42 76 38" stroke-width="4"></path><path d="M14 76L18 46Q19 40 25 40L45 40Q51 40 52 46L56 76Z" fill="#F2A7A0"></path><path d="M25 40Q35 30 45 40Z" fill="#F2A7A0"></path><path d="M8 80H62"></path><path d="M78 42Q86 48 91 58" stroke="#7A4A2E" stroke-width="3" stroke-dasharray="3 4"></path><path d="M104 52C95 46 97 37 104 42C111 37 113 46 104 52Z" fill="#D33A40" stroke-width="2.5"></path><path d="M118 67Q127 67 125 75Q123 80 116 79"></path><path d="M90 61H118L115 81Q114 85 109 85H99Q94 85 93 81Z" fill="#fff"></path><ellipse cx="104" cy="63" rx="13" ry="2.5" fill="#7A4A2E" stroke="none"></ellipse><ellipse cx="104" cy="87" rx="20" ry="3" fill="#fff"></ellipse><rect x="74" y="91" width="76" height="6" rx="3" fill="#F5D65E"></rect><path d="M116 97Q116 105 124 105L142 105Q148 105 148 99" fill="#fff"></path><rect x="146" y="95" width="10" height="13" rx="2" fill="#A8DCCB" stroke-width="3"></rect></svg><b>Coffee &amp;<br>Hospitality</b><p>Specialty recipe development, cold foam, coffee buying, sensory tasting &amp; café pop-ups.</p></div>
+<div class="note" style="--t:#EFCB4E"><svg viewBox="0 0 140 112" aria-hidden="true" style="height:56px;width:auto;overflow:visible"><g transform="rotate(-28 24 60)" stroke="#1E2230" stroke-width="2.4" stroke-linejoin="round"><rect x="19" y="24" width="10" height="8" rx="2" fill="#F2A7A0"></rect><rect x="19" y="32" width="10" height="46" fill="#F5D65E"></rect><path d="M19 78h10l-5 13z" fill="#F3EDE2"></path></g><rect x="40" y="4" width="56" height="100" rx="11" fill="#fff" stroke="#1E2230" stroke-width="3"></rect><rect x="46" y="15" width="44" height="78" rx="5" fill="#A8DCCB" stroke="#1E2230" stroke-width="2.2"></rect><path d="M58 40h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#fff" stroke="#1E2230" stroke-width="2.2" stroke-linejoin="round"></path><path d="M76 43h2.5a3.5 3.5 0 0 1 0 7H76" fill="none" stroke="#1E2230" stroke-width="2.2"></path><rect x="50" y="63" width="36" height="9" rx="2.5" fill="#FCF0B8" stroke="#1E2230" stroke-width="2"></rect><rect x="50" y="76" width="24" height="9" rx="2.5" fill="#fff" stroke="#1E2230" stroke-width="2"></rect><path d="M118 12l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="none" stroke="#1E2230" stroke-width="2" stroke-linejoin="round"></path><path d="M114 62l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" fill="#F5C842" stroke="#1E2230" stroke-width="1.6" stroke-linejoin="round"></path></svg><b>App &amp; Web<br>Prototypes</b><p>Clickable prototypes for apps &amp; websites — like the Brew's Cool tasting journal &amp; bean passport.</p></div>
+<div class="note w" style="--t:var(--mint)"><div class="buns"><span class="so" data-sio="happy" style="width:42px"></span><span class="so" data-sio="love" style="width:62px"></span><span class="so" data-sio="excited" style="width:36px"></span></div><b>Kawaii Design<br>&amp; GIFs</b><p>Custom stickers, kawaii doodles, animated SVGs &amp; content creation.</p></div>
+<div class="note" style="--t:var(--blue)"><svg width="71" height="56" viewBox="0 0 142 112" aria-hidden="true" fill="none" stroke="#1E2230" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 24c-4-5 4-8 0-14M62 24c-4-5 4-8 0-14" stroke-width="3"></path><path d="M36 30h40l-5 36H41z" fill="#F2A7A0"></path><path d="M38.4 43h35.2l-1.4 11H39.8z" fill="#FCF0B8"></path><path d="M76 38c9 0 9 15-3 15"></path><rect x="10" y="66" width="94" height="8" rx="4" fill="#fff"></rect><rect x="14" y="74" width="86" height="26" rx="8" fill="#fff"></rect><rect x="26" y="81" width="40" height="12" rx="3" fill="#A8DCCB"></rect><circle cx="84" cy="87" r="4" fill="#F5D65E"></circle><rect x="118" y="35" width="8" height="6" rx="2" fill="#fff"></rect><circle cx="122" cy="58" r="17" fill="#fff"></circle><path d="M122 58V47M122 58l7 4"></path><path d="M16 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" stroke-width="2.5" fill="#F5D65E"></path></svg><b>Product<br>Testing</b><p>Hands-on coffee gear testing, app beta testing &amp; brewing reviews.</p></div>
+</div>
+</div></div>
+
+<div class="grid-paper"><div class="wrap feat">
+<div>
+<div style="position:relative;width:fit-content;max-width:100%"><h2 class="tape" style="background:var(--lav)">FEATURED WORK: BREWSCOOL</h2><svg class="star" style="position:absolute;top:-14px;right:-12px;width:34px;height:34px;transform:rotate(12deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5C842" stroke="#1E2230" stroke-width="2" stroke-linejoin="round"/></svg></div>
+<p style="margin:12px 0 0;font-size:16.5px"><b>Taste it. Log it. Collect it.</b> My coffee &amp; tea journal app — log every drink, earn passport stamps, and get a coffee picked for your taste.</p>
+<div class="trow"><ul class="ticks"><li>Coffee &amp; Tea Guide</li><li>Tasting Journal</li><li>Stamp Passport</li><li>Built for Coffee Lovers</li></ul><div class="fpun"><div class="bubble" data-say data-puns="Jeki-licious!|Brew-tiful!|Sip happens!|Latte love!|Jeki brews it!|Bean there!|Grounds-up app!">Jeki-licious!</div><span class="so" data-sio="happy"></span></div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://brewscool.com">Visit brewscool.com</a><span class="btn ghost" style="cursor:default">Google Play — coming soon</span></div>
+</div>
+<div class="phones">
+<span class="so" data-sio="happy"></span>
+<div class="ph"><img src="img/log.webp" width="360" height="640" alt="Brew's Cool: log any drink in seconds"></div>
+<div class="ph"><img src="img/journal.webp" width="360" height="640" alt="Brew's Cool: your coffee journal"></div>
+<div class="ph"><img src="img/month.webp" width="360" height="640" alt="Brew's Cool: every cup, day by day"></div>
+<span class="so" data-sio="happy" style="transform:scaleX(-1)"></span>
+</div>
+</div></div>
+
+<div class="wrap sec">
+<h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">MORE PROTOTYPES</h2>
+<div class="g4 proto" id="homeApps"></div>
+</div>
+
+<div class="band"><div class="wrap sec">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><h2 class="tape" style="background:var(--pink)">MOST WATCHED ON YOUTUBE</h2><span style="font-size:14px;font-weight:700;color:var(--soft)">videos load only when you tap play ↓</span></div>
+<div class="g3" id="homeVids"></div>
+<h3 class="tape" style="background:var(--mint);margin-top:10px;align-self:flex-start">BEHIND THE BAR ON TIKTOK</h3>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start" class="ttrow">
+<div class="tt" id="homeTT"></div>
+<div class="note" style="--t:var(--blue);max-width:290px;transform:rotate(1deg)"><b style="font-family:Fredoka,sans-serif;font-size:18px">Cafés I've filmed at</b><ul style="margin:8px 0;padding-left:18px;font-size:14px;line-height:1.8"><li>Corner Cup — Westmont</li><li>Little Lamp Coffee — Chicago</li><li>Field &amp; Fern — Downers Grove</li></ul><a href="#videos" class="hand">more on the Videos page →</a></div>
+</div>
+<span class="sample">Sample titles and cafés — swap in your own.</span>
+</div></div>
+
+<div class="wrap sec" style="padding-top:22px">
+<div style="text-align:center"><div style="position:relative;display:block;width:fit-content;max-width:100%"><h2 class="tape" style="background:var(--blue);margin-left:0;text-align:left;padding-left:14px;padding-right:14px">FAVORITE GEAR &amp;<br class="gbr"> AFFILIATE&nbsp;LINKS</h2><svg class="star" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;top:-14px;right:-12px;width:34px;height:34px;transform:rotate(12deg)"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5C842" stroke="#1E2230" stroke-width="2" stroke-linejoin="round"/></svg></div><p style="margin:8px 0 0">Curated gear I use daily behind the bar &amp; at the desk · <a href="#gear"><b>See all gear →</b></a></p><p style="margin:4px 0 0;font-size:13px;color:var(--soft)">Some links are affiliate links — if you buy through them I may earn a small commission at no extra cost to you.</p></div>
+<div class="g4" id="homeGear"></div>
+</div>
+
+<div class="wrap"><div class="talk">
+<div><h2>LET'S TALK /<br>HIRE ME!</h2><p>Need a barista, app collaborator, or creative content? Let's brew something together!</p><div style="display:flex;gap:14px;flex-wrap:wrap;font-weight:700"><a href="https://www.tiktok.com/@jekijekiyow">TikTok</a><a href="https://www.youtube.com/@ItsMeJeki">YouTube</a><a href="https://brewscool.com">Brew's Cool</a></div></div>
+<form class="form" data-form><label>Name<input id="h-name" autocomplete="name"></label><label>Email<input id="h-email" type="email" autocomplete="email"></label><label>Message<textarea id="h-msg" rows="3"></textarea></label><label class="ok"><input type="checkbox" id="h-ok"><span>OK to use my email only to reply. See <a href="#privacy">Privacy</a>.</span></label><button class="btn red" type="submit">Send message</button><div class="sent" role="status">Looks good! This preview doesn't send yet — on the live site this goes straight to your inbox.</div></form>
+<div class="wave"><div class="bubble" data-say>Thanks for stopping by!</div><span class="so" data-sio="excited"></span></div>
+</div></div>
+</section>
+
+<!-- ================= BREW BLOG ================= -->
+<section class="page" data-page="blog">
+<style>
+.ph1{padding-block:clamp(30px,5vw,60px) 26px;position:relative;display:flex;flex-direction:column;gap:12px}
+.ph1 h1{display:inline-block;align-self:flex-start;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(38px,5vw,60px);background:var(--pink);padding:8px 26px 8px 32px;margin-left:-32px;clip-path:polygon(0 8%,3% 0,97% 4%,100% 0,98% 50%,100% 100%,96% 94%,3% 100%,0 92%,2% 50%)}
+.ph1 p{margin:0;max-width:560px;font-size:17px}
+.ph1 .so.big{position:absolute;right:4%;top:30px;width:clamp(76px,10vw,130px)}
+.blog{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-block:28px 40px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.post{text-decoration:none;cursor:pointer}
+.post .slot{aspect-ratio:16/10}
+.post b{font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;line-height:1.25}
+.post .meta{font-size:12.5px;color:var(--soft)}
+.post.big{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center}
+.post.big b{font-size:clamp(22px,2.4vw,28px)}
+.post:hover{box-shadow:4px 5px 0 rgba(30,34,48,.15);transform:translateY(-2px)}
+.post{transition:transform .2s,box-shadow .2s}
+.side{display:flex;flex-direction:column;gap:20px}
+.empty{grid-column:1/-1;text-align:center;padding:30px;display:none}
+.ph1.bh{padding-top:clamp(12px,2.5vw,30px)}
+.ph1.bh .so.big{top:calc(clamp(12px,2.5vw,30px) + 4px)!important}
+@media(max-width:900px){
+.blog{grid-template-columns:1fr}
+.posts{grid-template-columns:1fr}
+.post:not(.big){flex-direction:row;align-items:center;gap:12px}
+.post:not(.big) .slot{width:96px;height:96px;aspect-ratio:auto;flex:none}
+.post.big{grid-template-columns:1fr}
+.ph1 .so.big{top:auto;bottom:20px;width:70px}
+}
+</style>
+<div class="wrap ph1 bh"><h1>BREW BLOG</h1><p>Recipes I'm testing, cafés I visit, gear I review, and diaries from the apps I'm building.</p><span class="so big" data-sio="paper"></span></div>
+<div class="band"><div class="wrap blog">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="chips" data-chips="posts"><button aria-pressed="true" data-f="all">All</button><button data-f="recipe" style="--c:var(--note)">Recipes</button><button data-f="cafe" style="--c:var(--mint)">Café visits</button><button data-f="gear" style="--c:var(--pink)">Gear reviews</button><button data-f="bar">Behind the bar</button><button data-f="app" style="--c:#C9DAF5">App diaries</button></div>
+<div class="posts" id="posts"><p class="empty hand">No posts here yet — Siopao is still writing!</p></div>
+<button class="btn ghost" id="more" style="align-self:center">Load more posts</button>
+<span class="sample">Sample posts — swap in your own.</span>
+</div>
+<aside class="side">
+<div class="note"><b style="font-size:18px">Hi, I'm Jeki!</b><p style="margin:6px 0;font-size:14.5px">Barista, coffee buyer and app tinkerer from Westmont, IL. I write about what I brew and what I build.</p><a href="#hire" style="color:var(--red);font-weight:800">Work with me →</a></div>
+<div class="card"><b style="letter-spacing:.04em;font-size:14px">MOST READ</b><ol style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.8" id="mostRead"></ol></div>
+<p style="margin:0;font-size:13px;border:1.5px dashed #B9BFCB;border-radius:7px;padding:10px 12px;background:#fff">Some posts include affiliate links, always marked. Gifted products are labelled <b>Gifted</b>.</p>
+</aside>
+</div></div>
+</section>
+
+<!-- ================= POST ================= -->
+<section class="page" data-page="post">
+<style>
+.art{max-width:720px;margin:0 auto;padding-block:30px 40px;display:flex;flex-direction:column;gap:16px}
+.art h1{font-size:clamp(30px,4vw,44px);font-weight:700}
+.art p{margin:0;font-size:17px;line-height:1.7}
+.rec{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rec ul,.rec ol{margin:6px 0 0;padding-left:20px;line-height:1.85}
+.rec ul li{cursor:pointer}.rec li.done{text-decoration:line-through;color:#888}
+@media(max-width:600px){.rec{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="wrap"><article class="art" id="article"></article></div></div>
+<div class="wrap sec"><h2 style="font-size:22px">MORE FROM THE BLOG</h2><div class="g3" id="morePosts"></div></div>
+</section>
+
+<!-- ================= APPS ================= -->
+<section class="page" data-page="apps">
+<style>
+.bc{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding-block:18px 40px}
+.pill{display:inline-block;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.facts span{background:#fff;border:1.5px solid var(--ink);border-radius:5px;padding:6px 10px;font-size:14px}
+.ac .slot{aspect-ratio:4/3}
+.ac b{font-size:18px;font-family:'Fredoka',sans-serif;font-weight:600}
+.ac .go{color:var(--red);font-weight:800;font-size:14.5px;text-decoration:none;margin-top:auto}
+.idea{background:var(--note);border:2px dashed var(--ink);border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:24px}
+.idea .so{width:96px;margin-bottom:-6px}.idea b{line-height:1.2}.idea b+.btn{margin-top:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:8px}
+.steps .note:nth-child(odd){background:#fff;border-color:#D4D4D4}
+.steps em{font-family:'Fredoka',sans-serif;font-style:normal;color:var(--red);font-size:26px;font-weight:700;display:block}
+@media(max-width:900px){.bc{grid-template-columns:1fr}.bc .phones{margin-top:28px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.apg .ac{flex-direction:row;align-items:flex-start;gap:12px}.apg .ac .slot{width:90px;aspect-ratio:3/4;flex:none}}
+</style>
+<div class="wrap ph1 bh"><h1 style="background:var(--yel);padding-right:20px">APPS &amp;<br class="gbr"> PROTOTYPES</h1><p>I turn ideas into clickable prototypes fast — for my own coffee projects, and for people who want to see their app before they build it.</p></div>
+<div class="grid-paper"><div class="wrap bc">
+<div><span class="pill">FEATURED</span><h2 style="font-size:clamp(30px,3.6vw,42px);margin:10px 0 6px;font-weight:700">Brew's Cool</h2><b>Taste it. Log it. Collect it.</b><p style="margin:10px 0 0">A coffee &amp; tea journal: log every drink with photos, collect passport stamps, find your coffee, and get one picked for your taste each week.</p>
+<div class="facts"><span><b>Role:</b> idea, design, build, testing</span><span><b>Status:</b> web app · Play Store soon</span></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://brewscool.com">Visit brewscool.com</a><button class="btn ghost" data-toast="The case study page is next on the build list!">Read the case study</button></div></div>
+<div class="phones"><div class="ph"><img src="img/learn.webp" width="360" height="640" alt="Brew's Cool: a whole coffee school inside"></div><div class="ph"><img src="img/journal.webp" width="360" height="640" alt="Brew's Cool: your coffee journal"></div><div class="ph"><img src="img/month.webp" width="360" height="640" alt="Brew's Cool: every cup, day by day"></div></div>
+</div></div>
+<div class="band"><div class="wrap sec">
+<h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">ALL PROJECTS</h2>
+<div class="g3 apg" id="allApps"></div>
+</div></div>
+<div class="wrap sec">
+<h2 class="tape" style="background:var(--mint);align-self:flex-start;padding-right:14px">HOW I BUILD</h2>
+<div class="steps">
+<div class="note"><em>1</em><b>Checklist</b><p style="margin:4px 0 0;font-size:14px">Name, colors, fonts, screens — answered before anything is built.</p></div>
+<div class="note" style="--t:#EFCB4E"><em>2</em><b>Design board</b><p style="margin:4px 0 0;font-size:14px">Palette, fonts, mascot and screen layouts to approve.</p></div>
+<div class="note" style="--t:var(--mint)"><em>3</em><b>Prototype</b><p style="margin:4px 0 0;font-size:14px">A working version you can tap on your own phone.</p></div>
+<div class="note" style="--t:var(--blue)"><em>4</em><b>Test &amp; fix</b><p style="margin:4px 0 0;font-size:14px">Checked on real screen sizes, then polished in rounds.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ================= VIDEOS ================= -->
+<section class="page" data-page="videos">
+<style>
+.cafe{flex-direction:row;align-items:center;gap:12px}.cafe .slot{width:96px;height:96px;flex:none}
+</style>
+<div class="wrap ph1 bh" style="padding-bottom:14px"><h1 style="background:var(--mint)">VIDEOS</h1><p>Barista how-tos, gear reviews and café visits from YouTube and TikTok.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="https://www.youtube.com/@ItsMeJeki">Subscribe on YouTube</a><a class="btn" href="https://www.tiktok.com/@jekijekiyow">Follow on TikTok</a></div>
+<div class="chips" data-chips="vids"><button aria-pressed="true" data-f="all">All</button><button data-f="howto">Barista how-tos</button><button data-f="gear">Gear reviews</button><button data-f="cafe">Café visits</button></div></div>
+<div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--pink);align-self:flex-start;padding-right:14px">MOST WATCHED</h2><div class="g3" id="allVids"></div><span style="font-size:14px;font-weight:700;color:var(--soft)">videos only load from YouTube when you tap play</span></div></div>
+<div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--mint);align-self:flex-start;padding-right:14px">BEHIND THE BAR ON TIKTOK</h2><div class="tt" id="allTT"></div></div>
+<div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">CAFÉS I'VE FILMED AT</h2>
+<div class="g4 cafes" style="align-items:start"><div class="card cafe"><div class="slot">Café photo</div><div><b>Corner Cup</b><div style="font-size:13.5px">Westmont · <a href="#">watch</a> · <a href="#post">read</a></div></div></div><div class="card cafe"><div class="slot">Café photo</div><div><b>Little Lamp Coffee</b><div style="font-size:13.5px">Chicago · <a href="#">watch</a> · <a href="#post">read</a></div></div></div><div class="card cafe"><div class="slot">Café photo</div><div><b>Field &amp; Fern</b><div style="font-size:13.5px">Downers Grove · <a href="#">watch</a> · <a href="#post">read</a></div></div></div>
+<div class="note" style="--t:var(--blue);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;transform:rotate(1deg)"><span class="so" data-sio="happy" style="width:80px"></span><b style="margin-bottom:-11px">Café owner? Want a visit?</b><span style="font-size:14px">I film honest café features and product reviews.</span><a class="btn red" href="#hire">Get in touch</a></div></div>
+<span class="sample">Sample cafés — swap in your own.</span>
+</div></div>
+</section>
+
+<!-- ================= GEAR ================= -->
+<section class="page" data-page="gear">
+<style>
+.gc .slot{aspect-ratio:1}
+.gc b{font-size:15.5px;line-height:1.3}
+.gc .btn{min-height:42px;padding:9px;margin-top:auto;font-size:15px}
+.howr{background:var(--note);border:1px solid #E5D89A;box-shadow:2px 4px 8px rgba(0,0,0,.1);transform:rotate(1deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px}
+.howr .so{width:86px}
+.grow[hidden]{display:none}
+</style>
+<div class="wrap ph1 bh" style="align-items:center;text-align:center;padding-bottom:14px"><h1 style="align-self:center;margin-left:0;background:var(--blue)">FAVORITE GEAR</h1><p>Curated gear I use daily behind the bar &amp; at the desk.</p>
+<p style="font-size:13.5px;border:1.5px dashed #B9BFCB;border-radius:7px;padding:10px 14px;background:#fff;max-width:640px"><b>Heads up:</b> links on this page are affiliate links. If you buy through them I may earn a small commission at no extra cost to you. Gifted items are marked <b>Gifted</b>; paid partnerships are marked <b>Sponsored</b>.</p>
+<div class="chips" data-chips="gear" style="justify-content:center;max-width:100%"><button aria-pressed="true" data-f="all">All</button><button data-f="espresso">Espresso</button><button data-f="pour">Pour-over</button><button data-f="tools">Tools &amp; milk</button></div></div>
+<div id="gearRows"></div>
+<div class="wrap" style="text-align:center;padding-block:34px 46px"><a class="btn" href="https://highflyerva.my.canva.site/itsmejekistorefront/">See my full storefront →</a></div>
+</section>
+
+<!-- ================= HIRE ================= -->
+<section class="page" data-page="hire">
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding-block:40px 44px}
+.svc .note{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-top:30px}
+.svc .note:nth-child(odd){background:#fff;border-color:#D4D4D4}
+.svc svg{height:60px;width:auto}
+.svc ul{text-align:left;margin:4px 0 0;padding-left:18px;font-size:14.5px;line-height:1.7}
+.svc .pick{margin-top:8px}
+@media(max-width:900px){.svc{grid-template-columns:1fr}.svc .note{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center}.svc .note>div{flex:1}}
+</style>
+<div class="wrap ph1 bh" style="padding-bottom:14px"><h1 style="background:var(--red);color:#fff">HIRE ME</h1><p>Pick what you need, send a note, and I'll get back to you within 2–3 days.</p></div>
+<div class="band"><div class="wrap svc">
+<div class="note"><svg viewBox="0 0 160 112" aria-hidden="true" style="height:56px;width:auto" fill="none" stroke="#1E2230" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 48Q4 50 6 62Q8 70 16 70"></path><path d="M54 66Q68 66 68 52Q68 42 76 38" stroke-width="4"></path><path d="M14 76L18 46Q19 40 25 40L45 40Q51 40 52 46L56 76Z" fill="#F2A7A0"></path><path d="M25 40Q35 30 45 40Z" fill="#F2A7A0"></path><path d="M8 80H62"></path><path d="M78 42Q86 48 91 58" stroke="#7A4A2E" stroke-width="3" stroke-dasharray="3 4"></path><path d="M104 52C95 46 97 37 104 42C111 37 113 46 104 52Z" fill="#D33A40" stroke-width="2.5"></path><path d="M118 67Q127 67 125 75Q123 80 116 79"></path><path d="M90 61H118L115 81Q114 85 109 85H99Q94 85 93 81Z" fill="#fff"></path><ellipse cx="104" cy="63" rx="13" ry="2.5" fill="#7A4A2E" stroke="none"></ellipse><ellipse cx="104" cy="87" rx="20" ry="3" fill="#fff"></ellipse><rect x="74" y="91" width="76" height="6" rx="3" fill="#F5D65E"></rect><path d="M116 97Q116 105 124 105L142 105Q148 105 148 99" fill="#fff"></path><rect x="146" y="95" width="10" height="13" rx="2" fill="#A8DCCB" stroke-width="3"></rect></svg><div><b style="font-family:Fredoka,sans-serif;font-size:19px">Café &amp; barista work</b><ul><li>Café roles &amp; pop-ups</li><li>Menu &amp; recipe development</li><li>Barista training</li></ul><button class="btn ghost pick" data-pick="Café / barista work">Pick this</button></div></div>
+<div class="note" style="--t:#EFCB4E"><svg viewBox="0 0 140 112" aria-hidden="true" style="height:56px;width:auto;overflow:visible"><g transform="rotate(-28 24 60)" stroke="#1E2230" stroke-width="2.4" stroke-linejoin="round"><rect x="19" y="24" width="10" height="8" rx="2" fill="#F2A7A0"></rect><rect x="19" y="32" width="10" height="46" fill="#F5D65E"></rect><path d="M19 78h10l-5 13z" fill="#F3EDE2"></path></g><rect x="40" y="4" width="56" height="100" rx="11" fill="#fff" stroke="#1E2230" stroke-width="3"></rect><rect x="46" y="15" width="44" height="78" rx="5" fill="#A8DCCB" stroke="#1E2230" stroke-width="2.2"></rect><path d="M58 40h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#fff" stroke="#1E2230" stroke-width="2.2" stroke-linejoin="round"></path><path d="M76 43h2.5a3.5 3.5 0 0 1 0 7H76" fill="none" stroke="#1E2230" stroke-width="2.2"></path><rect x="50" y="63" width="36" height="9" rx="2.5" fill="#FCF0B8" stroke="#1E2230" stroke-width="2"></rect><rect x="50" y="76" width="24" height="9" rx="2.5" fill="#fff" stroke="#1E2230" stroke-width="2"></rect><path d="M118 12l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="none" stroke="#1E2230" stroke-width="2" stroke-linejoin="round"></path><path d="M114 62l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" fill="#F5C842" stroke="#1E2230" stroke-width="1.6" stroke-linejoin="round"></path></svg><div><b style="font-family:Fredoka,sans-serif;font-size:19px">App &amp; website prototypes</b><ul><li>Clickable app prototypes</li><li>Small sites &amp; landing pages</li><li>Café menus &amp; tools</li></ul><button class="btn ghost pick" data-pick="App or website prototype">Pick this</button></div></div>
+<div class="note" style="--t:var(--mint)"><svg width="71" height="56" viewBox="0 0 142 112" aria-hidden="true" fill="none" stroke="#1E2230" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 24c-4-5 4-8 0-14M62 24c-4-5 4-8 0-14" stroke-width="3"></path><path d="M36 30h40l-5 36H41z" fill="#F2A7A0"></path><path d="M38.4 43h35.2l-1.4 11H39.8z" fill="#FCF0B8"></path><path d="M76 38c9 0 9 15-3 15"></path><rect x="10" y="66" width="94" height="8" rx="4" fill="#fff"></rect><rect x="14" y="74" width="86" height="26" rx="8" fill="#fff"></rect><rect x="26" y="81" width="40" height="12" rx="3" fill="#A8DCCB"></rect><circle cx="84" cy="87" r="4" fill="#F5D65E"></circle><rect x="118" y="35" width="8" height="6" rx="2" fill="#fff"></rect><circle cx="122" cy="58" r="17" fill="#fff"></circle><path d="M122 58V47M122 58l7 4"></path><path d="M16 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" stroke-width="2.5" fill="#F5D65E"></path></svg><div><b style="font-family:Fredoka,sans-serif;font-size:19px">Content &amp; reviews</b><ul><li>Product reviews (always labelled)</li><li>Café features</li><li>Short-form video</li></ul><button class="btn ghost pick" data-pick="Content or review">Pick this</button></div></div>
+</div></div>
+<div class="wrap"><div class="talk" id="hireForm">
+<div><h2>LET'S TALK!</h2><p>Prefer email? <b>hello@itsmejeki.com</b> <span class="sample">(placeholder)</span></p><button class="btn" data-toast="Your résumé PDF goes here once you send it to me.">Download résumé (PDF)</button><p style="font-size:14px">Based in Westmont, IL · open to local &amp; remote work</p></div>
+<form class="form" data-form><label>Name<input id="f-name" autocomplete="name"></label><label>Email<input id="f-email" type="email" autocomplete="email"></label><label>What do you need?<select id="f-need"><option>Café / barista work</option><option>App or website prototype</option><option>Content or review</option><option>Just saying hi</option></select></label><label>Message<textarea id="f-msg" rows="4"></textarea></label><label class="ok"><input type="checkbox" id="f-ok"><span>OK to use my email only to reply. See <a href="#privacy">Privacy</a>.</span></label><button class="btn red" type="submit">Send message</button><div class="sent" role="status">Looks good! This preview doesn't send yet — on the live site this goes straight to your inbox.</div></form>
+<div class="wave"><div class="bubble" data-say>Thanks for stopping by!</div><span class="so" data-sio="excited"></span></div>
+</div></div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section class="page" data-page="privacy">
+<div class="band" style="margin-top:30px"><div class="wrap art" style="padding-block:34px">
+<h1>Privacy &amp; disclosures</h1>
+<h3 style="font-size:20px">What this site collects</h3><p>Only what you type into the contact form — your name, email and message — and only to reply to you. No ads, no selling your info.</p>
+<h3 style="font-size:20px">Videos</h3><p>YouTube and TikTok videos load only when you tap play, so those sites don't track you just for visiting.</p>
+<h3 style="font-size:20px">Affiliate links</h3><p>Some gear links are affiliate links. If you buy through them I may earn a small commission at no extra cost to you. Gifted items are marked Gifted; paid partnerships are marked Sponsored.</p>
+<h3 style="font-size:20px">Accessibility</h3><p>Big tap targets, readable text, and animations turn off if your device asks for reduced motion. Something hard to use? Tell me on the Hire Me page.</p>
+</div></div>
+</section>
+
+<style>
+.foot{padding:30px 0 40px;text-align:center;font-size:13.5px;color:var(--soft);display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.foot .l{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-weight:700;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;max-width:min(92vw,420px);text-align:center;display:none}
+.toast.on{display:block;animation:pg .25s}
+.solift,.sobub,.sosay{--card:#FFFDF6;--edge:#2B2B2B;--sh:rgba(43,43,43,.22);--fs:1;--ink:#1E2230}
+.sobub,.sosay{font-family:'Nunito',system-ui,sans-serif!important}
+.solift{right:max(14px,calc(50vw - 580px))!important}
+.sec:has(.tape){padding-top:22px}
+
+@media(max-width:900px){
+.ac{flex-direction:row!important;align-items:flex-start;gap:12px}.ac .slot{width:90px;aspect-ratio:3/4!important;flex:none}
+.ttrow{grid-template-columns:1fr!important}.ttrow .note{max-width:none!important;transform:none!important}
+.g4.cafes{grid-template-columns:1fr}
+.chips{justify-content:flex-start!important;margin-right:calc(-1 * clamp(20px,4vw,32px));padding-right:20px}
+.ph1 .so.big{top:34px!important;bottom:auto!important;right:clamp(20px,4vw,32px)!important;width:62px!important}
+.svc .note svg{height:48px}
+}
+@media(max-width:600px){
+.tape{margin-left:-12px;padding-left:18px;font-size:21px}
+.ph1 h1{margin-left:-12px!important;padding-left:18px;font-size:clamp(32px,9vw,40px)}
+.ph1 h1[style*="align-self:center"]{margin-left:0!important}
+.ph1 .row2{display:flex}
+.ph1 .btn,.feat .btn,.bc .btn{flex:1 1 auto}
+.sec{padding-block:34px;gap:18px}
+.phones .ph{width:30%}
+.phones .so{display:none}
+.feat h2{font-size:28px}
+.wid{padding-top:26px}
+.wid .note{padding:24px 10px 14px;justify-content:center}
+.wid b{font-size:15.5px;line-height:1.15}
+.wid svg{height:66px!important}
+.wid .buns{position:relative;display:block;width:104px;height:80px;flex:none}
+.wid .buns .so{position:absolute;width:52px!important}
+.wid .buns svg{height:auto!important}
+.wid .buns .so:nth-child(1){left:0;bottom:0;z-index:2}
+.wid .buns .so:nth-child(2){left:26px;top:0;z-index:1}
+.wid .buns .so:nth-child(3){right:0;bottom:0;z-index:2}
+.wid b br{display:inline}
+.gbr{display:inline}
+.talk{padding:28px 20px;gap:22px;margin-bottom:36px}
+.hero h1 b{padding:2px 16px 8px;margin-left:-6px}
+.g3 .vid svg{width:40px;height:40px}
+.svc{gap:22px}
+.svc .note{gap:12px;padding:26px 16px 16px}
+.svc .note>svg{flex:none}
+.post.big .slot{aspect-ratio:16/10}
+}
+</style>
+<footer class="foot wrap">
+<div class="l"><a href="https://www.tiktok.com/@jekijekiyow">TikTok</a><a href="https://www.youtube.com/@ItsMeJeki">YouTube</a><a href="https://brewscool.com">Brew's Cool</a><a href="https://github.com/itsmejeki">GitHub</a></div>
+<span>© itsmejeki · Jesus Bacsal • Westmont, IL • Made with coffee &amp; doodles (and a little AI help)</span>
+<div class="l" style="font-weight:600"><a href="#privacy">Privacy</a><a href="#privacy">Affiliate disclosure</a><a href="#privacy">Accessibility</a></div>
+</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="sio.js"></script>
+<script src="siopao.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PLAY='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#D33A40"/><path d="M12 9l9 6-9 6z" fill="#fff"/></svg>';
+const SF='https://highflyerva.my.canva.site/itsmejekistorefront/';
+const apps=[
+['CluckYeah','Desk clock with stretch, study & breathing modes and a chick buddy.','ANDROID APP','var(--mint)','Try it →'],
+['Breathe Lift','Workout breathing pacer with a body map of where to feel each move.','WEB PROTOTYPE','var(--note)','Try it →'],
+['My Little Siopao','Couples & friends share feelings and raise a bun pet together.','IN PROGRESS','var(--pink)','Coming soon'],
+['3D Coffee Lessons','Build-a-shot, milk steaming, French press and an origin map in 3D.','WEB PROTOTYPE','var(--note)','Try it →'],
+['Recipe Box','Save the recipes that actually worked, sorted like index cards.','WEB PROTOTYPE','var(--note)','Try it →']];
+const posts=[
+['recipe','FEATURED · RECIPE','My go-to cold foam, step by step','The ratio, the froth time and the one trick that keeps it from melting into your cold brew.',5,'var(--note)'],
+['cafe','CAFÉ VISIT','Corner Cup in Westmont','A cozy neighborhood spot with a surprisingly bright natural Ethiopian.',3,'var(--mint)'],
+['gear','GEAR REVIEW','The Turrin DF64 after 3 months of use','Single dosing, retention and whether it is worth the hype for home espresso.',6,'var(--pink)'],
+['bar','BEHIND THE BAR','What a busy morning shift taught me','Tickets stacking up, milk running low, and the system that saved the rush.',4,'#fff'],
+['app','APP DIARY',"Building the Brew's Cool passport",'How a stamp book on my counter turned into the app feature people love most.',5,'#C9DAF5'],
+['recipe','RECIPE','Honey oat latte at home','No syrup needed — just honey, oat milk and a pinch of cinnamon.',4,'var(--note)'],
+['cafe','CAFÉ VISIT','Little Lamp Coffee in Chicago','Pour-over flight, tiny space, big flavors.',3,'var(--mint)'],
+['app','APP DIARY','Teaching Siopao to wave','Animating the mascot that now lives in all my apps.',4,'#C9DAF5']];
+const vids=[['howto','How I steam silky milk for latte art','12K views · 3 weeks ago'],['gear','Rancilio Silvia Pro X — 1 year later','8.4K views · 2 months ago'],['cafe','5 cafés worth the drive in Chicagoland','6.1K views · 1 month ago'],['howto','Dialing in espresso in 4 shots','4.9K views · 5 months ago'],['gear','Chemex vs Hario: which pour-over?','3.2K views · 4 months ago'],['cafe','A morning at Corner Cup','2.7K views · 6 months ago']];
+const gear=[
+['espresso','ESPRESSO',[['Rancilio Silvia Pro X','ESPRESSO MACHINE','https://amzn.to/3iBWKwN'],['Breville Bambino','ESPRESSO MACHINE','https://amzn.to/3iH1ilD'],['Turrin DF64 Flat Burr Grinder','GRINDER',SF],['Normcore 53.3 mm Tamper','TOOL','https://amzn.to/3iLHBJa']],'var(--pink)',1],
+['pour','POUR-OVER',[['Chemex Pour-Over','POUR-OVER','https://amzn.to/3iGfTOi'],['Hario Pour-Over Starter Set','POUR-OVER',SF],['Baratza Encore Grinder','GRINDER','https://amzn.to/3uv4HGY'],['1Zpresso JX-Pro Hand Grinder','GRINDER',SF]],'var(--mint)',0],
+['tools','TOOLS & MILK',[['Greater Goods Pocket Scale','SCALE',SF],['X-Chef Milk Frother','MILK','https://amzn.to/3F4DDDb'],['Airscape Coffee Canister','STORAGE','https://amzn.to/3whnYfK']],'var(--yel)',1]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const appCard=a=>`<div class="card ac"><div class="slot">${esc(a[0])} screenshot</div><div style="display:flex;flex-direction:column;gap:6px"><b>${esc(a[0])}</b><span style="font-size:14px;color:var(--soft)">${esc(a[1])}</span><span class="tag" style="background:${a[3]}">${a[2]}</span>${a[4]==='Coming soon'?'<span style="font-weight:800;font-size:14px;color:#777">Coming soon</span>':`<a class="go" href="#" data-toast="On the live site this opens ${esc(a[0])}.">${a[4]}</a>`}</div></div>`;
+$('#homeApps').innerHTML=apps.slice(0,4).map(appCard).join('');
+$('#allApps').innerHTML=apps.map(appCard).join('')+`<div class="idea"><span class="so" data-sio="think"></span><b style="font-size:17px">Your app could be here</b><a class="btn red" href="#hire">Tell me your idea</a></div>`;
+const vidCard=v=>`<div class="card" data-k="${v[0]}"><button class="vid" data-toast="On the live site, this plays the YouTube video right here.">${PLAY}</button><b style="font-size:16px">${esc(v[1])}</b><span style="font-size:12.5px;color:var(--soft)">${esc(v[2])}</span></div>`;
+$('#homeVids').innerHTML=vids.slice(0,3).map(vidCard).join('');
+$('#allVids').innerHTML=vids.map(vidCard).join('');
+const tt=n=>Array.from({length:n},(_,i)=>`<div>TikTok ${i+1}</div>`).join('');
+$('#homeTT').innerHTML=tt(5);$('#allTT').innerHTML=tt(8);
+const gCard=g=>`<div class="card gc"><div class="slot">Your photo of the ${esc(g[0])}</div><span class="tag">${g[1]}</span><b>${esc(g[0])}</b><a class="btn red" href="${g[2]}">Shop Link →</a></div>`;
+$('#homeGear').innerHTML=[gear[0][2][0],gear[0][2][2],gear[1][2][0],gear[0][2][1]].map(gCard).join('');
+$('#gearRows').innerHTML=gear.map(r=>{const inner=`<div class="wrap sec"><h2 class="tape" style="background:${r[3]}">${esc(r[1])}</h2><div class="g4">${r[2].map(gCard).join('')}${r[0]==='tools'?'<div class="howr"><span class="so" data-sio="lens"></span><b>How I review</b><span style="font-size:13.5px">I use everything for at least a few weeks before it goes on this page.</span></div>':''}</div></div>`;return `<div class="grow ${r[4]?'band':''}" data-k="${r[0]}">${inner}</div>`}).join('');
+let shown=5;
+const pCard=(p,i,big)=>`<a class="card post${big?' big':''}" href="#post" data-i="${i}" data-k="${p[0]}"><div class="slot">Cover photo</div><div style="display:flex;flex-direction:column;gap:6px"><span class="tag" style="background:${p[5]};${p[5]==='#fff'?'border:1px solid #1E2230':''}">${p[1]}</span><b>${esc(p[2])}</b>${big?`<span>${esc(p[3])}</span>`:''}<span class="meta">Dec ${20-i} · ${p[4]} min read</span>${big?'<span style="color:var(--red);font-weight:800">Read the post →</span>':''}</div></a>`;
+let postFilter='all';
+const drawPosts=()=>{const list=posts.slice(0,shown).map((p,i)=>[p,i]).filter(([p])=>postFilter==='all'||p[0]===postFilter);
+$('#posts').innerHTML=list.map(([p,i],n)=>pCard(p,i,postFilter==='all'&&n===0)).join('')+'<p class="empty hand"'+(list.length?'':' style="display:block"')+'>No posts here yet — Siopao is still writing!</p>';
+$('#more').style.display=shown>=posts.length?'none':''};
+drawPosts();
+$('#mostRead').innerHTML=[2,0,4].map(i=>`<li><a href="#post" data-i="${i}">${esc(posts[i][2])}</a></li>`).join('');
+$('#more').onclick=()=>{shown=posts.length;drawPosts();toast('More posts loaded!')};
+let cur=0;
+const drawPost=i=>{const p=posts[i]||posts[0];cur=posts.indexOf(p);
+$('#article').innerHTML=`<a href="#blog" style="font-weight:700;text-decoration:none">← Brew Blog</a><span class="tag" style="background:${p[5]}">${p[1].replace('FEATURED · ','')}</span><h1>${esc(p[2])}</h1><div style="display:flex;align-items:center;gap:8px;font-size:14px"><span class="so" data-sio="smile" style="width:30px"></span><b>Jeki</b> · Dec 20 · ${p[4]} min read</div><div class="slot" style="aspect-ratio:16/9;border:1.5px solid var(--ink)">Cover photo</div><p>${esc(p[3])} This is where the opening paragraph goes: why you made this, what makes it work and who it is for.</p>${p[0]==='recipe'?`<div class="rec"><div><b>YOU'LL NEED</b> <span class="sample">tap to check off</span><ul><li>60 ml heavy cream</li><li>30 ml 2% milk</li><li>10 ml vanilla syrup</li><li>Pinch of sea salt</li></ul></div><div><b>STEPS</b><ol><li>Add everything to a frothing pitcher.</li><li>Froth 20–30 seconds until thick but pourable.</li><li>Pour slowly over iced cold brew.</li></ol></div><div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-toast="On the live site this opens a print-friendly recipe card.">Print recipe</button><a class="btn ghost" href="https://brewscool.com">Log it in Brew's Cool</a></div></div>`:''}<p>Body text: tips, what went wrong the first time, and variations to try next.</p><button class="vid" style="aspect-ratio:16/9" data-toast="On the live site, the YouTube video plays here.">${PLAY}<span>Watch me make it · loads from YouTube when tapped</span></button><p style="font-size:13.5px;border:1.5px dashed #B9BFCB;border-radius:7px;padding:10px 12px;background:#fff">Gear in this post: <a href="#gear">Turrin DF64</a>, <a href="#gear">X-Chef Milk Frother</a> — affiliate links, I may earn a small commission.</p><div class="note" style="display:flex;gap:14px;align-items:center;padding:16px"><span class="so" data-sio="yum" style="width:70px;flex:none"></span><div><b>Made this? Tag me @jekijekiyow on TikTok</b><br><span style="font-size:14px">Questions about the recipe? <a href="#hire">Send me a note</a>.</span></div></div><span class="sample">Sample post text.</span>`;
+$('#morePosts').innerHTML=posts.map((p,j)=>[p,j]).filter(([,j])=>j!==cur).slice(0,3).map(([p,j])=>`<a class="card post" href="#post" data-i="${j}"><div class="slot" style="aspect-ratio:16/10">Cover photo</div><b>${esc(p[2])}</b></a>`).join('');
+fill()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-i]');if(a)drawPost(+a.dataset.i);
+const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}
+const li=e.target.closest('.rec ul li');if(li)li.classList.toggle('done');
+const pk=e.target.closest('[data-pick]');if(pk){$('#f-need').value=pk.dataset.pick;$('#hireForm').scrollIntoView({behavior:'smooth'});$('#f-name').focus({preventScroll:true})}
+const s=e.target.closest('.so');if(s)talk(s)});
+$$('[data-chips]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f,k=g.dataset.chips;
+if(k==='posts'){postFilter=f;drawPosts();fill()}
+if(k==='vids')$$('#allVids .card').forEach(c=>c.hidden=f!=='all'&&c.dataset.k!==f);
+if(k==='gear')$$('#gearRows .grow').forEach(r=>r.hidden=f!=='all'&&r.dataset.k!==f)}));
+$$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=f.querySelector('.sent');const em=f.querySelector('[type=email]');if(!em.value||!em.checkValidity()){s.textContent='Add an email so Jeki can write back.';s.classList.add('on');em.focus();return}s.textContent="Looks good! This preview doesn't send yet — on the live site this goes straight to Jeki's inbox.";s.classList.add('on');const b=f.closest('.talk').querySelector('[data-say]');if(b)b.textContent='Yay! Talk soon ☕'}));
+const puns=['Deja brew!','Espresso yourself!','Thanks a latte!','You mocha me happy!','Stay grounded.','Brew-tiful day!','Bean thinking of you!','Don\'t worry, be frappe!'];
+let tt2;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt2);tt2=setTimeout(()=>t.classList.remove('on'),2600)};
+const talk=s=>{s.classList.remove('now');void s.offsetWidth;s.classList.add('now');const b=s.parentElement.querySelector('[data-say]');const pl=b&&b.dataset.puns?b.dataset.puns.split('|'):puns;const p=pl[Math.floor(Math.random()*pl.length)];if(b)b.textContent=p;else toast('Siopao says: '+p)};
+$$('[data-puns]').forEach(b=>{const l=b.dataset.puns.split('|');b.textContent=l[Math.floor(Math.random()*l.length)]});
+const fill=()=>$$('[data-sio]').forEach(el=>{if(!el.dataset.done){el.innerHTML=(window.SIO||{})[el.dataset.sio]||'';if(el.closest('.logo')){const g=el.querySelector('svg');g&&g.classList.replace('sio','siologo')}el.dataset.done=1;el.setAttribute('role','img');el.setAttribute('aria-label','Siopao, the steamed bun mascot');el.tabIndex=0}});
+const pages=['home','blog','post','apps','videos','gear','hire','privacy'];
+const route=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='home';
+$$('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===h));
+const nav=h==='post'?'blog':h;$$('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===nav));
+if(h==='post'&&!$('#article').innerHTML)drawPost(0);
+closeD();scrollTo({top:0});fill();document.title=(h==='home'?'itsmejeki':h[0].toUpperCase()+h.slice(1)+' · itsmejeki')+''};
+const D=$('#drawer'),closeD=()=>{D.classList.remove('on');$('#burger').setAttribute('aria-expanded','false')};
+$('#burger').onclick=()=>{D.classList.add('on');$('#burger').setAttribute('aria-expanded','true');fill();$('#close').focus()};
+$('#close').onclick=closeD;D.onclick=e=>{if(e.target===D)closeD()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if(e.key==='Enter'&&e.target.classList?.contains('so'))talk(e.target)});
+addEventListener('hashchange',route);route();
+if(window.BC&&BC.sio){const free=()=>!D.classList.contains('on');BC.sio.side(free);BC.sio.lift(free)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

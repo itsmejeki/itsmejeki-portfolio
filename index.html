@@ -643,7 +643,7 @@ const v=sel=>(f.querySelector(sel)||{}).value||'';const name=v('[autocomplete=na
 if(!em.value||!em.checkValidity()){say('Add an email so Jeki can write back.',true);em.focus();return}
 if(!msg){say('Add a short message first.',true);f.querySelector('textarea').focus();return}
 if(ok&&!ok.checked){say('Tick the box so Jeki can reply to your email.',true);ok.focus();return}
-if(v('[name=botcheck]'))return;
+if(f.querySelector('[name=botcheck]')?.checked)return;
 if(W3KEY.startsWith('PASTE')){say('The message box isn’t connected yet. Please reach Jeki on TikTok or YouTube for now.',true);return}
 btn.disabled=true;const was=btn.textContent;btn.textContent='Sending…';
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3KEY,subject:'New message from itsmejeki.com'+(need?' · '+need:''),from_name:'itsmejeki.com',name:name||'(no name)',email:em.value,replyto:em.value,topic:need||undefined,message:msg})});const d=await r.json().catch(()=>({}));

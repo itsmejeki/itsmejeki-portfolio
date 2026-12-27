@@ -51,6 +51,11 @@ export async function onRequest({ request, env, params }) {
   const route = [].concat(params.path || []).join('/');
 
   if (request.method === 'GET' && route === 'me') return json({ ok: true });
+  if (request.method === 'GET' && route === 'check') {
+    const r = await gh(env, '');
+    const d = await r.json().catch(() => ({}));
+    return json({ github: r.status, message: d.message || null, permissions: d.permissions || null, tokenLength: String(env.GITHUB_TOKEN).length, tokenStart: String(env.GITHUB_TOKEN).slice(0, 11) });
+  }
 
   if (request.method === 'GET' && route === 'content') {
     const list = await gh(env, `/contents/content/posts?ref=${BRANCH}`);
@@ -70,13 +75,13 @@ export async function onRequest({ request, env, params }) {
     const message = String(b.message || 'Update from post builder').slice(0, 120);
     if (request.method === 'DELETE') {
       const r = await gh(env, `/contents/${b.path}`, { method: 'DELETE', body: JSON.stringify({ message, sha: b.sha, branch: BRANCH }) });
-      return r.ok ? json({ ok: true }) : json({ error: 'GitHub said ' + r.status }, r.status === 409 ? 409 : 502);
+      return r.ok ? json({ ok: true }) : json({ error: 'GitHub said ' + r.status }, r.status === 409 ? 409 : 500);
     }
     const content = typeof b.text === 'string' ? utf8b64(b.text) : String(b.base64 || '');
     if (!content || content.length > 9e6) return json({ error: 'Nothing to save, or the file is too big' }, 400);
     const r = await gh(env, `/contents/${b.path}`, { method: 'PUT', body: JSON.stringify({ message, content, branch: BRANCH, ...(b.sha ? { sha: b.sha } : {}) }) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) return json({ error: r.status === 409 || r.status === 422 ? 'This changed somewhere else. Reload the builder and try again.' : 'GitHub said ' + r.status }, r.status === 409 || r.status === 422 ? 409 : 502);
+    if (!r.ok) return json({ error: r.status === 409 || r.status === 422 ? 'This changed somewhere else. Reload the builder and try again.' : 'GitHub said ' + r.status + ': ' + (d.message || '') }, r.status === 409 || r.status === 422 ? 409 : 500);
     return json({ ok: true, sha: d.content && d.content.sha, path: b.path });
   }
   return json({ error: 'Not found' }, 404);

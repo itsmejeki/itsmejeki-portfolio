@@ -137,6 +137,14 @@ img{max-width:100%;display:block}
 .vid{aspect-ratio:16/9;background:#2A2E3A;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer;border:0;width:100%;font-family:inherit}
 .vid svg{width:46px;height:46px}
 .tt{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.tt{padding-top:14px;padding-left:4px}
+.tt>div[data-tt]{position:relative;transition:width .35s ease,transform .35s cubic-bezier(.34,1.8,.64,1),box-shadow .35s}
+.tt>div[data-tt]:not(.open):hover,.tt>div[data-tt]:not(.open):focus-visible{transform:translateY(-10px) rotate(-2deg);box-shadow:0 12px 22px rgba(0,0,0,.18)}
+.tt>div[data-tt]:not(.open):active{transform:translateY(-4px) scale(.97)}
+.tt>div[data-tt].open{width:min(340px,80vw);cursor:default}
+.ttx{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:#2A2E3A;color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:2}
+.ttx:hover{background:#E8735A}
+@media (prefers-reduced-motion:reduce){.tt>div[data-tt]{transition:none}.tt>div[data-tt]:not(.open):hover{transform:none}}
 .tt>div{flex:none;width:clamp(130px,16vw,170px);aspect-ratio:9/16;background:#2A2E3A;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;scroll-snap-align:start}
 .talk{background:var(--yel);clip-path:polygon(0 2%,4% 0,8% 2%,92% 0,96% 2%,100% 0,99% 50%,100% 100%,94% 98%,6% 100%,0 98%,1% 50%);padding:clamp(30px,4vw,54px);display:grid;grid-template-columns:1fr 1.15fr auto;gap:30px;align-items:center;margin:20px 0 50px}
 .talk h2{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,42px)}
@@ -475,7 +483,7 @@ const pic=(src,alt,txt,st='')=>safe(src)?`<img class="slot pic" src="${esc(safe(
 const nice=d=>{const t=new Date(String(d)+'T12:00:00');return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
 const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1]||'';
 const ttId=u=>(String(u).match(/video\/(\d+)/)||[])[1]||'';
-const ytFrame=id=>`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0;aspect-ratio:16/9;width:100%;border-radius:6px"></iframe>`;
+const ytFrame=id=>`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&description=0&music_info=0&loop=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="border:0;aspect-ratio:16/9;width:100%;border-radius:6px"></iframe>`;
 const ttFrame=id=>`<iframe src="https://www.tiktok.com/player/v1/${esc(id)}?autoplay=1&rel=0" title="TikTok video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;width:100%;height:100%;border-radius:8px"></iframe>`;
 const appCard=a=>{const st=STAT[a.status]||STAT.web;return `<div class="card ac">${pic(a.screenshot,a.name+' screenshot',a.name+' screenshot')}<div style="display:flex;flex-direction:column;gap:6px"><b>${esc(a.name)}</b><span style="font-size:14px;color:var(--soft)">${esc(a.description)}</span><span class="tag" style="background:${st[1]}">${st[0]}</span>${safe(a.link)?`<a class="go" href="${esc(safe(a.link))}">Try it →</a>`:'<span style="font-weight:800;font-size:14px;color:#777">Coming soon</span>'}</div></div>`};
 const vidCard=v=>`<div class="card" data-k="${esc(v.category)}"><button class="vid" data-yt="${esc(v.id)}" aria-label="Play ${esc(v.title)}" style="background:#2A2E3A url('${esc(v.thumb)}') center/cover">${PLAY}</button><b style="font-size:16px">${esc(v.title)}</b></div>`;
@@ -515,8 +523,12 @@ $('#article').innerHTML=`<a href="#blog" style="font-weight:700;text-decoration:
 const others=S.posts.filter(x=>x!==p).slice(0,3);$('#moreBox').hidden=!others.length;
 $('#morePosts').innerHTML=others.map(x=>`<a class="card post" href="#post-${esc(x.slug)}">${pic(x.cover,'','Cover photo','aspect-ratio:16/10')}<b>${esc(x.title)}</b></a>`).join('');
 fill()};
+function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=PLAY;k.focus({preventScroll:true})}
+addEventListener('message',e=>{if(!/tiktok\.com$/.test(new URL(e.origin).hostname))return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}
+if(d&&d.type==='onStateChange'&&d.value===0){document.querySelectorAll('[data-tt].open iframe').forEach(f=>{if(f.contentWindow===e.source)ttClose(f.closest('[data-tt]'))})}});
 document.addEventListener('click',e=>{const y=e.target.closest('[data-yt]');if(y){y.outerHTML=ytFrame(y.dataset.yt);return}
-const k=e.target.closest('[data-tt]');if(k&&!k.querySelector('iframe')){k.style.width='min(340px,80vw)';k.innerHTML=ttFrame(k.dataset.tt);return}
+const kx=e.target.closest('.ttx');if(kx){e.stopPropagation();ttClose(kx.closest('[data-tt]'));return}
+const k=e.target.closest('[data-tt]');if(k&&!k.classList.contains('open')){document.querySelectorAll('[data-tt].open').forEach(ttClose);k.classList.add('open');k.innerHTML=ttFrame(k.dataset.tt)+'<button class="ttx" aria-label="Close video">×</button>';return}
 const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}
 const li=e.target.closest('.rec ul li');if(li)li.classList.toggle('done');
 const pk=e.target.closest('[data-pick]');if(pk){$('#f-need').value=pk.dataset.pick;$('#hireForm').scrollIntoView({behavior:'smooth'});$('#f-name').focus({preventScroll:true})}

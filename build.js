@@ -9,6 +9,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'content'), { recursive: true });
 for (const f of ['index.html', 'sio.js', 'sio.css', 'siopao.js']) fs.copyFileSync(f, path.join(OUT, f));
 fs.cpSync('img', path.join(OUT, 'img'), { recursive: true });
+fs.cpSync('admin', path.join(OUT, 'admin'), { recursive: true });
+fs.copyFileSync(require.resolve('marked/marked.min.js'), path.join(OUT, 'admin', 'marked.min.js'));
 
 // ---- blog posts: content/posts/*.md (front matter + Markdown)
 const posts = [];

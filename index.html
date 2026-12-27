@@ -52,7 +52,7 @@ img{max-width:100%;display:block}
 .top{position:sticky;top:0;z-index:20;background:var(--band);border-bottom:1.5px solid var(--edge);box-shadow:0 1px 0 #EFEBE2}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
 .logo{display:flex;align-items:center;gap:8px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,30px);text-decoration:none}
-.logo .so{width:46px}.siologo{display:block;width:100%;height:auto;overflow:visible}
+.logo .so{width:46px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.siologo{display:block;width:100%;height:auto;overflow:visible}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
 .nav a{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;text-decoration:none;padding:6px 0;border-bottom:2.5px solid transparent;letter-spacing:.02em}
 .nav a.on{border-color:var(--ink)}
@@ -541,6 +541,9 @@ const D=$('#drawer'),closeD=()=>{D.classList.remove('on');$('#burger').setAttrib
 $('#burger').onclick=()=>{D.classList.add('on');$('#burger').setAttribute('aria-expanded','true');fill();$('#close').focus()};
 $('#close').onclick=closeD;D.onclick=e=>{if(e.target===D)closeD()};
 addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.tt){e.target.click();return}if(e.key==='Escape')closeD();if(e.key==='Enter'&&e.target.classList?.contains('so'))talk(e.target)});
+{const L=$('.logo .so');let t=0,long=false;const go=()=>{long=true;L.classList.remove('now');void L.offsetWidth;L.classList.add('now');setTimeout(()=>location.href='/admin/',350)};
+L.addEventListener('pointerdown',()=>{long=false;clearTimeout(t);t=setTimeout(go,2000)});['pointerup','pointerleave','pointercancel'].forEach(x=>L.addEventListener(x,()=>clearTimeout(t)));
+L.addEventListener('contextmenu',e=>e.preventDefault());L.closest('a').addEventListener('click',e=>{if(long)e.preventDefault()},true)}
 addEventListener('hashchange',route);route();
 fetch('content/site.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{Object.assign(S,d);renderAll();route()}).catch(()=>{renderAll()});
 if(window.BC&&BC.sio){const free=()=>!D.classList.contains('on');BC.sio.side(free);BC.sio.lift(free)}

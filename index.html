@@ -130,6 +130,23 @@ html[data-theme=ube] mark{background:#E6DAF8}
 .slist{overscroll-behavior:auto!important}
 @media(max-width:900px){.slist{height:auto!important;max-height:none;overflow:visible}.slist>.srow:nth-child(n+4){display:none}.slist.all>.srow{display:flex}.singR .tt{overscroll-behavior-x:contain}}
 .smore-btn{display:none}@media(max-width:900px){.smore-btn{display:inline-block}}
+
+.morebar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.morebar .more{margin:0}.more.less{box-shadow:none;border-style:dashed}
+.srch{width:46px;height:46px;border:1.5px solid var(--ink);border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.srch:hover{animation:boing .45s ease-out forwards;background:var(--yel)}.srch.m{border-radius:9px}
+.sx{position:fixed;inset:0;z-index:70;background:rgba(30,34,48,.45);display:flex;justify-content:center;align-items:flex-start;padding:70px 12px 12px}
+.sx[hidden]{display:none}
+.sxbox{width:min(760px,100%);max-height:calc(100vh - 90px);overflow:auto;background:var(--band);border:2.5px solid var(--ink);border-radius:16px;box-shadow:6px 7px 0 var(--ink);padding:14px;animation:tpop .3s cubic-bezier(.34,1.8,.64,1)}
+.sxtop{display:flex;gap:10px;align-items:center}.sxtop .x{width:46px;height:46px;flex:none;border-radius:9px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+#sxq{flex:1;min-width:0;min-height:50px;font:inherit;font-size:17px;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;background:var(--card);color:var(--ink)}
+#sxq:focus{outline:3px solid var(--yel);outline-offset:1px}
+.sxchips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.sxchips button{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:13px;cursor:pointer}.sxchips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sxres h5{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;margin:14px 0 6px}
+.sxr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px;margin-bottom:8px;font:inherit;cursor:pointer;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.8,.64,1)}
+.sxr:hover{transform:translateX(4px)}.sxr .th{width:96px;aspect-ratio:16/9;flex:none;border-radius:6px;background:#2A2E3A center/cover}.sxr .th.t{width:54px;aspect-ratio:9/16}
+.sxr b{display:block;font-size:15px;line-height:1.25}.sxr small{color:var(--soft);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sxr mark{padding:0 2px}.sxplay{margin-bottom:10px;border-radius:12px;overflow:hidden;border:2px solid var(--ink)}.sxplay.y{aspect-ratio:16/9}.sxplay.t{width:min(260px,70vw);aspect-ratio:9/16;margin-inline:auto}.sxplay iframe{width:100%;height:100%;border:0;display:block}
+.sxempty{text-align:center;padding:18px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -164,9 +181,9 @@ html[data-theme=ube] mark{background:#E6DAF8}
 <div class="wrap">
 <a class="logo" href="#home"><span class="so" data-sio="smile"></span>itsmejeki</a>
 <nav class="nav" aria-label="Main">
-<a href="#home" data-r="home">HOME</a><a href="#blog" data-r="blog">BREW BLOG</a><a href="#apps" data-r="apps">APPS</a><a href="#videos" data-r="videos">VIDEOS</a><a href="#gear" data-r="gear">GEAR</a><span class="thm"><button class="thmb" type="button" aria-label="Change color theme" aria-haspopup="true" aria-expanded="false"></button></span><a class="pill" href="#hire" data-r="hire">HIRE ME</a>
+<a href="#home" data-r="home">HOME</a><a href="#blog" data-r="blog">BREW BLOG</a><a href="#apps" data-r="apps">APPS</a><a href="#videos" data-r="videos">VIDEOS</a><a href="#gear" data-r="gear">GEAR</a><button class="srch" type="button" data-search aria-label="Search the site"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span class="thm"><button class="thmb" type="button" aria-label="Change color theme" aria-haspopup="true" aria-expanded="false"></button></span><a class="pill" href="#hire" data-r="hire">HIRE ME</a>
 </nav>
-<div class="mbar"><a class="mhire" href="#hire">HIRE ME</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<div class="mbar"><a class="mhire" href="#hire">HIRE ME</a><button class="srch m" type="button" data-search aria-label="Search the site"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2"/></svg></button></div>
 </div>
 </header>
 <div class="drawer" id="drawer">
@@ -178,6 +195,9 @@ html[data-theme=ube] mark{background:#E6DAF8}
 </nav>
 </div>
 
+<div class="sx" id="sx" hidden role="dialog" aria-modal="true" aria-label="Search the site"><div class="sxbox">
+<div class="sxtop"><span class="so" data-sio="lens" style="width:54px;flex:none"></span><input id="sxq" type="search" placeholder="Search videos, posts, cafés, gear…" autocomplete="off" aria-label="Search"><button class="x" type="button" data-sxclose aria-label="Close search">×</button></div>
+<div class="sxchips" id="sxchips"></div><div id="sxres" class="sxres" aria-live="polite"></div></div></div>
 <main id="view">
 <!-- ================= HOME ================= -->
 <section class="page" data-page="home">
@@ -578,7 +598,7 @@ const PLAY='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" 
 const TAGS={recipe:['RECIPE','var(--note)'],cafe:['CAFÉ VISIT','var(--mint)'],gear:['GEAR REVIEW','var(--pink)'],bar:['BEHIND THE BAR','#fff'],app:['APP DIARY','#C9DAF5'],sing:['SINGING','var(--lav)'],product:['PRODUCT REVIEW','#FAD9B5'],diy:['HOME & DIY','var(--blue)']};
 const STAT={android:['ANDROID APP','var(--mint)'],ios:['IPHONE APP','var(--blue)'],web:['WEB PROTOTYPE','var(--note)'],progress:['IN PROGRESS','var(--pink)']};
 const GROUPS=[['espresso','ESPRESSO','var(--pink)',1],['pour','POUR-OVER','var(--mint)',0],['tools','TOOLS & MILK','var(--yel)',1]];
-let S={posts:[],gear:[],apps:[],youtube:[],tiktok:[],cafes:[]};
+let S={posts:[],gear:[],apps:[],youtube:[],tiktok:[],cafes:[]};window.__S=S;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^(https?:\/\/|img\/|\/img\/|#)/.test(String(u||''))?String(u):'';
 const pic=(src,alt,txt,st='')=>safe(src)?`<img class="slot pic" src="${esc(safe(src))}" alt="${esc(alt)}" loading="lazy" style="${st}">`:`<div class="slot" style="${st}">${esc(txt)}</div>`;
@@ -641,12 +661,12 @@ function limitGrid(id,reset){const g=document.getElementById(id);if(!g)return;co
  it.forEach(x=>x.classList.remove('over'));if(!g.offsetParent&&!reset)return;
  const cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(' ').length);if(reset||!g._rows)g._rows=L.step(cols);
  const show=g._rows*cols;it.forEach((x,i)=>x.classList.toggle('over',i>=show));
- let b=g.parentElement.querySelector(':scope > .more[data-more="'+id+'"]');if(!b){b=document.createElement('button');b.type='button';b.className='more';b.dataset.more=id;g.after(b)}
- const left=it.length-show,what=id==='cafeGrid'?'cafés':'videos';b.hidden=it.length<=L.step(cols)*cols;
- b.innerHTML=left>0?`Show more ${what} <small>(${left} more)</small> ↓`:`Show less ↑`}
+ let w=g.parentElement.querySelector(':scope > .morebar[data-for="'+id+'"]');if(!w){w=document.createElement('div');w.className='morebar';w.dataset.for=id;w.innerHTML=`<button type="button" class="more" data-more="${id}"></button><button type="button" class="more less" data-less="${id}">Show less ↑</button>`;g.after(w)}
+ const left=it.length-show,what=id==='cafeGrid'?'cafés':'videos',base=L.step(cols)*cols;w.hidden=it.length<=base;
+ const b=w.querySelector('[data-more]');b.hidden=left<=0;b.innerHTML=`Show more ${what} <small>(${left} more)</small> ↓`;w.querySelector('[data-less]').hidden=show<=base}
 function capVids(reset){limitGrid('allVids',reset);limitGrid('cafeGrid',reset)}
-document.addEventListener('click',e=>{const b=e.target.closest('.more[data-more]');if(!b)return;const g=document.getElementById(b.dataset.more);const cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(' ').length);
- const total=g.querySelectorAll('.over').length;if(total){g._rows+=LIM[b.dataset.more].step(cols)}else{g._rows=LIM[b.dataset.more].step(cols);limitGrid(b.dataset.more);g.scrollIntoView({behavior:'smooth',block:'start'});return}limitGrid(b.dataset.more)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-more],[data-less]');if(!b||!b.closest('.morebar'))return;const id=b.dataset.more||b.dataset.less,g=document.getElementById(id);const cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(' ').length);
+ if(b.dataset.more){g._rows+=LIM[id].step(cols);limitGrid(id)}else{g._rows=LIM[id].step(cols);limitGrid(id);g.closest('.sec').scrollIntoView({behavior:'smooth',block:'start'})}});
 addEventListener('resize',()=>{clearTimeout(capVids.t);capVids.t=setTimeout(capVids,150)});addEventListener('hashchange',()=>setTimeout(capVids,60));
 const TTH=new WeakMap();
 function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=TTH.get(k)||PLAY;k.focus({preventScroll:true})}
@@ -730,6 +750,40 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-theme-pick
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)close()});
 addEventListener('scroll',()=>panel&&close(),{passive:true});addEventListener('resize',()=>panel&&close());
 face(false);mark()})();
+</script>
+<script>
+(()=>{const X=document.getElementById('sx'),Q=document.getElementById('sxq'),R=document.getElementById('sxres'),C=document.getElementById('sxchips');let kind='all',from=null;
+const K=[['all','Everything'],['yt','YouTube'],['tt','TikTok'],['post','Blog'],['cafe','Cafés'],['gear','Gear'],['app','Apps']];
+const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const hi=(t,ws)=>{let h=e(t);ws.forEach(w=>{if(w.length>1)h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h};
+const data=()=>{const S=window.__S||{};return [
+ ...(S.youtube||[]).map(v=>({k:'yt',t:v.title,d:v.desc,th:v.thumb,go:{yt:v.id},tag:{howto:'Barista how-to',gear:'Coffee gear',product:'Product review',diy:'Home & DIY',sing:'Singing'}[v.category]||''})),
+ ...(S.tiktok||[]).map(v=>({k:'tt',t:v.title||'TikTok video',d:v.category==='sing'?'Singing':'Behind the bar',th:v.thumb,go:{tt:v.id},tag:v.category==='sing'?'Singing':'Coffee'})),
+ ...(S.posts||[]).map(p=>({k:'post',t:p.title,d:p.summary,th:p.cover,go:{href:'#post-'+p.slug},tag:'Blog post'})),
+ ...(S.cafes||[]).map(c=>({k:'cafe',t:c.name,d:c.town,th:c.photo,go:{cafe:c},tag:'Café'})),
+ ...(S.gear||[]).map(g=>({k:'gear',t:g.name,d:g.kind,th:g.photo,go:{href:g.link,ext:1},tag:'Gear'})),
+ ...(S.apps||[]).map(a=>({k:'app',t:a.name,d:a.description,th:a.screenshot,go:{href:a.link||'#apps',ext:!!a.link},tag:'App'}))]};
+const NAME={yt:'YouTube videos',tt:'TikToks',post:'Blog posts',cafe:'Cafés',gear:'Gear',app:'Apps'};
+function run(){const q=norm(Q.value).trim(),ws=q.split(/\s+/).filter(Boolean);C.innerHTML=K.map(([k,l])=>`<button type="button" data-sxk="${k}" aria-pressed="${kind===k}">${l}</button>`).join('');
+ if(!ws.length){R.innerHTML='<div class="sxempty">Try “latte”, “Bambino”, “Olivia”, “Lisle” or “DIY”.</div>';return}
+ const hits=data().filter(x=>(kind==='all'||x.k===kind)&&ws.every(w=>norm(x.t+' '+x.d+' '+x.tag).includes(w)));
+ if(!hits.length){R.innerHTML='<div class="sxempty">No matches for “'+e(Q.value)+'”. Try a shorter word.</div>';return}
+ const by={};hits.forEach((x,i)=>{(by[x.k]=by[x.k]||[]).push([x,i])});window.__SX=hits;
+ R.innerHTML=Object.entries(by).map(([k,L])=>`<h5>${NAME[k]} <small style="color:var(--soft)">(${L.length})</small></h5>`+L.slice(0,kind==='all'?6:60).map(([x,i])=>`<${x.go.href&&!x.go.ext?'a href="'+e(x.go.href)+'"':x.go.ext?'a target="_blank" rel="noopener" href="'+e(x.go.href)+'"':'button type="button"'} class="sxr" data-sxi="${i}"><span class="th${k==='tt'?' t':''}" style="${x.th?`background-image:url('${e(x.th)}')`:''}"></span><span style="min-width:0"><b>${hi(x.t,ws)}</b><small>${e(x.tag)}${x.d&&x.d!==x.tag?' · '+hi(x.d,ws):''}</small></span></${x.go.href?'a':'button'}>`).join('')+(kind==='all'&&L.length>6?`<button type="button" class="more" data-sxk="${k}" style="margin:0 0 6px">See all ${L.length} ${NAME[k].toLowerCase()} →</button>`:'')).join('')}
+const open=b=>{from=b;X.hidden=false;document.body.style.overflow='hidden';run();setTimeout(()=>Q.focus(),30)};
+const close=()=>{X.hidden=true;document.body.style.overflow='';R.querySelectorAll('iframe').forEach(f=>f.remove());from&&from.focus({preventScroll:true})};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-search]');if(b){const d=document.getElementById('drawer');d&&d.classList.remove('on');open(b);return}
+ if(X.hidden)return;if(ev.target===X||ev.target.closest('[data-sxclose]')){close();return}
+ const k=ev.target.closest('[data-sxk]');if(k){kind=k.dataset.sxk;run();R.scrollTop=0;return}
+ const r=ev.target.closest('[data-sxi]');if(!r)return;const x=(window.__SX||[])[+r.dataset.sxi];if(!x)return;
+ if(x.go.yt){ev.preventDefault();R.querySelectorAll('.sxplay').forEach(f=>f.remove());r.insertAdjacentHTML('beforebegin',`<div class="sxplay y"><iframe src="https://www.youtube-nocookie.com/embed/${e(x.go.yt)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`);return}
+ if(x.go.tt){ev.preventDefault();R.querySelectorAll('.sxplay').forEach(f=>f.remove());r.insertAdjacentHTML('beforebegin',`<div class="sxplay t"><iframe src="https://www.tiktok.com/player/v1/${e(x.go.tt)}?autoplay=1&loop=1&rel=0&description=0&music_info=0" title="TikTok video" allow="autoplay; encrypted-media"></iframe></div>`);return}
+ if(x.go.cafe){close();location.hash='#videos';setTimeout(()=>{const s=document.getElementById('cafeSec');s&&s.scrollIntoView({behavior:'smooth',block:'start'})},120);return}
+ if(x.go.href&&!x.go.ext)close()});
+Q.addEventListener('input',run);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!X.hidden){ev.stopPropagation();close()}if(ev.key==='/'&&X.hidden&&!/input|textarea|select/i.test(document.activeElement.tagName)){ev.preventDefault();open(null)}},true);
+})();
 </script>
 </body>
 </html>

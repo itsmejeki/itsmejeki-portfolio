@@ -151,6 +151,27 @@
       "title": "How to Grow your Followers on Smule"
     },
     {
+      "url": "https://www.youtube.com/watch?v=fiC-4hNTfJw",
+      "category": "sing",
+      "title": "Sun and Moon TikTok Challenge",
+      "featured": true
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_hHoIIi7cog",
+      "category": "sing",
+      "title": "Killjoy Singing #shorts"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=V3mC8KEqDfM",
+      "category": "sing",
+      "title": "Hug Me - Jung Joon iL/Sohyang (English Cover)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=L2gIZV9czu0",
+      "category": "sing",
+      "title": "Buses and Trains - Cover"
+    },
+    {
       "url": "https://www.youtube.com/watch?v=Gn_T0iBsnMc",
       "category": "sing",
       "title": "Palayo Sayo - Jheq (Original Composition)"
@@ -171,11 +192,6 @@
       "title": "Alone - Jheq (Original Composition)"
     },
     {
-      "url": "https://www.youtube.com/watch?v=V3mC8KEqDfM",
-      "category": "sing",
-      "title": "Hug Me - Jung Joon iL/Sohyang (English Cover)"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=Isq9KHU9a1g",
       "category": "sing",
       "title": "Never Enough - The Greatest Showman (Smule Cover)"
@@ -184,16 +200,6 @@
       "url": "https://www.youtube.com/watch?v=VJRcNgY_V74",
       "category": "sing",
       "title": "Habits - Smule cover"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=L2gIZV9czu0",
-      "category": "sing",
-      "title": "Buses and Trains - Cover"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=_hHoIIi7cog",
-      "category": "sing",
-      "title": "Killjoy Singing #shorts"
     }
   ],
   "tiktok": [
@@ -390,28 +396,8 @@
       "title": ""
     },
     {
-      "url": "https://www.tiktok.com/@jekijekiyow/video/7372257750425947434",
-      "title": "I brew, I sing",
-      "category": "sing"
-    },
-    {
-      "url": "https://www.tiktok.com/@jekijekiyow/video/7398600412716174622",
-      "title": "Espresso (Sabrina Carpenter)",
-      "category": "sing"
-    },
-    {
       "url": "https://www.tiktok.com/@jekijekiyow/video/7700029011229199647",
       "title": "Good Luck, Babe! (cover)",
-      "category": "sing"
-    },
-    {
-      "url": "https://www.tiktok.com/@jekijekiyow/video/7572336966465785119",
-      "title": "Man I Need (Olivia Dean)",
-      "category": "sing"
-    },
-    {
-      "url": "https://www.tiktok.com/@jekijekiyow/video/7381944043737042206",
-      "title": "One Day in Your Life",
       "category": "sing"
     },
     {
@@ -430,8 +416,28 @@
       "category": "sing"
     },
     {
+      "url": "https://www.tiktok.com/@jekijekiyow/video/7572336966465785119",
+      "title": "Man I Need (Olivia Dean)",
+      "category": "sing"
+    },
+    {
       "url": "https://www.tiktok.com/@jekijekiyow/video/7552982830553386271",
       "title": "One of my favorite covers",
+      "category": "sing"
+    },
+    {
+      "url": "https://www.tiktok.com/@jekijekiyow/video/7398600412716174622",
+      "title": "Espresso (Sabrina Carpenter)",
+      "category": "sing"
+    },
+    {
+      "url": "https://www.tiktok.com/@jekijekiyow/video/7381944043737042206",
+      "title": "One Day in Your Life",
+      "category": "sing"
+    },
+    {
+      "url": "https://www.tiktok.com/@jekijekiyow/video/7372257750425947434",
+      "title": "I brew, I sing",
       "category": "sing"
     }
   ],

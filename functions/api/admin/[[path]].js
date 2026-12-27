@@ -6,6 +6,7 @@
 //   ACCESS_TEAM             the Zero Trust team name (the part before .cloudflareaccess.com)
 //   ACCESS_AUD              the Application Audience (AUD) tag of the /admin Access app
 //   ADMIN_EMAIL             the one email address allowed in
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const OWNER = 'itsmejeki', REPO = 'itsmejeki-portfolio', BRANCH = 'main';
 const ALLOWED = /^(content\/posts\/[a-z0-9][a-z0-9-]{0,80}\.md|content\/(videos|gear|apps)\.json|img\/uploads\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|jpeg|png|webp))$/;
 
@@ -69,6 +70,45 @@ export async function onRequest({ request, env, params }) {
     return json(out);
   }
 
+
+  if (request.method === 'GET' && route === 'tiktok') {
+    const u = new URL(request.url).searchParams.get('url') || '';
+    let id = (u.match(/video\/(\d{8,})/) || [])[1];
+    let page = u;
+    if (!id && /^https:\/\/(vm|vt|www)\.tiktok\.com\//.test(u)) { // short links: follow the redirect
+      const r0 = await fetch(u, { redirect: 'follow', headers: { 'user-agent': UA } }).catch(() => null);
+      if (r0) { page = r0.url; id = (page.match(/video\/(\d{8,})/) || [])[1]; }
+    }
+    if (!id) return json({ error: 'That doesn’t look like a TikTok video link' }, 400);
+    let desc = '', cover = '';
+    try {
+      const h = await (await fetch(`https://www.tiktok.com/@jekijekiyow/video/${id}`, { headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' } })).text();
+      const m = h.match(/<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/);
+      if (m) { const d = JSON.parse(m[1]); const it = d?.__DEFAULT_SCOPE__?.['webapp.video-detail']?.itemInfo?.itemStruct || {}; desc = it.desc || ''; cover = it.video?.cover || it.video?.originCover || ''; }
+      if (!desc) desc = (h.match(/<meta property="og:description" content="([^"]*)"/) || [])[1] || '';
+      if (!cover) cover = (h.match(/<meta property="og:image" content="([^"]*)"/) || [])[1] || '';
+    } catch {}
+    let thumb = '';
+    if (cover) {
+      try {
+        const img = await fetch(cover.replace(/&amp;/g, '&'), { headers: { 'user-agent': UA } });
+        if (img.ok) {
+          const buf = new Uint8Array(await img.arrayBuffer());
+          if (buf.length > 1000 && buf.length < 6e6) {
+            let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+            const path = `img/uploads/tt-${id}.jpg`;
+            const ex = await meta(env, path);
+            const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `[CF-Pages-Skip] TikTok cover ${id}`, content: btoa(bin), branch: BRANCH, ...(ex ? { sha: ex.sha } : {}) }) });
+            if (r.ok) thumb = '/' + path;
+          }
+        }
+      } catch {}
+    }
+    const clean = desc.replace(/#\S+/g, '').replace(/@\S+\s?/g, '').replace(/\s+/g, ' ').trim();
+    const title = clean.length > 90 ? clean.slice(0, 90).replace(/\s+\S*$/, '') + '…' : clean;
+    const sing = /#(cover|covers|songcover|songcovers|singing|singtok|karaoke|duet|smule|sing2music|sing2guitar|acousticcovers|musiccover)\b/i.test(desc);
+    return json({ id, url: `https://www.tiktok.com/@jekijekiyow/video/${id}`, title, category: sing ? 'sing' : 'coffee', thumb, found: !!(desc || cover) });
+  }
   if (route === 'file' && (request.method === 'PUT' || request.method === 'DELETE')) {
     const b = await request.json().catch(() => ({}));
     if (!ALLOWED.test(String(b.path || ''))) return json({ error: 'That file can’t be changed from here' }, 400);

@@ -58,6 +58,7 @@ const getJSON = async u => { try { const r = await fetch(u, { signal: AbortSigna
     }
     tiktok.push({ id, title: it.title || (o && o.title) || '', thumb, category: it.category || 'coffee' });
   }
+  tiktok.sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : BigInt(b.id) < BigInt(a.id) ? -1 : 0));
   const site = { posts, gear: read('content/gear.json'), apps: read('content/apps.json'), youtube, tiktok, cafes: v.cafes || [], built: new Date().toISOString() };
   fs.writeFileSync(path.join(OUT, 'content/site.json'), JSON.stringify(site));
   console.log(`Built: ${posts.length} posts, ${youtube.length} YouTube, ${tiktok.length} TikTok, ${site.gear.length} gear, ${site.apps.length} apps, ${site.cafes.length} cafés`);

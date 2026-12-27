@@ -104,10 +104,10 @@ export async function onRequest({ request, env, params }) {
         }
       } catch {}
     }
-    const clean = desc.replace(/#\S+/g, '').replace(/@\S+\s?/g, '').replace(/\s+/g, ' ').trim();
+    const clean = desc.replace(/#\S+/g, '').replace(/@(\S+)/g, '$1').replace(/\s+/g, ' ').trim();
     const title = clean.length > 90 ? clean.slice(0, 90).replace(/\s+\S*$/, '') + '…' : clean;
     const sing = /#(cover|covers|songcover|songcovers|singing|singtok|karaoke|duet|smule|sing2music|sing2guitar|acousticcovers|musiccover)\b/i.test(desc);
-    return json({ id, url: `https://www.tiktok.com/@jekijekiyow/video/${id}`, title, category: sing ? 'sing' : 'coffee', thumb, found: !!(desc || cover) });
+    return json({ id, url: `https://www.tiktok.com/@jekijekiyow/video/${id}`, title, category: sing ? 'sing' : 'coffee', thumb, preview: cover, found: !!(desc || cover) });
   }
   if (route === 'file' && (request.method === 'PUT' || request.method === 'DELETE')) {
     const b = await request.json().catch(() => ({}));

@@ -80,6 +80,10 @@ textarea{resize:vertical}
 .qa-cats button[aria-pressed=true],.vfilter button[aria-pressed=true]{background:var(--ink);color:#fff}
 .vfilter{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:6px;border-bottom:1.5px dashed var(--edge)}
 .vsep{width:1.5px;height:26px;background:var(--edge);margin:0 4px}
+.imgbar{position:fixed;z-index:80;display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:calc(100vw - 16px);background:#F5D65E;border:2px solid var(--ink);border-radius:12px;padding:6px 8px;box-shadow:3px 3px 0 var(--ink)}.imgbar span{font-weight:800;font-size:13px}
+.imgbar button{min-height:34px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}.imgbar button[aria-pressed=true]{background:var(--ink);color:#fff}
+#p-body img{cursor:pointer;max-width:100%}#p-body img.picked{outline:3px solid var(--red);outline-offset:2px}
+#p-body img.ph-left{float:left;width:42%;margin:4px 14px 8px 0}#p-body img.ph-right{float:right;width:42%;margin:4px 0 8px 14px}#p-body img.ph-half{display:inline-block;width:calc(50% - 6px);margin:4px 2px}#p-body img.ph-full{display:block;width:100%}#p-body::after{content:"";display:block;clear:both}
 </style>
 </head>
 <body>
@@ -219,7 +223,7 @@ $('#t-link').onmousedown=e=>{e.preventDefault();const sel=getSelection();const r
 const linkBox=r=>{const box=document.createElement('div');box.className='card';box.innerHTML='<label>Link address<input type="url" placeholder="https://" id="lk"></label><div class="row" style="margin-top:8px"><button class="btn small" id="lkOk">Add link</button><button class="btn ghost small" id="lkNo">Cancel</button></div>';$('.tools').after(box);const i=box.querySelector('#lk');i.focus();
 box.querySelector('#lkNo').onclick=()=>box.remove();box.querySelector('#lkOk').onclick=()=>{const u=i.value.trim();box.remove();if(!/^https?:\/\//.test(u)&&!u.startsWith('#'))return;const s=getSelection();s.removeAllRanges();if(r)s.addRange(r);$('#p-body').focus();if(r&&!r.collapsed)document.execCommand('createLink',false,u);else document.execCommand('insertHTML',false,`<a href="${esc(u)}">${esc(u)}</a>`);dirty=true}};
 const ALLOW={P:1,H2:1,H3:1,STRONG:1,B:1,EM:1,I:1,UL:1,OL:1,LI:1,A:1,IMG:1,BLOCKQUOTE:1,BR:1};
-const clean=html=>{const doc=new DOMParser().parseFromString(html,'text/html');const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);let t=c.tagName;if(t==='H1')t='H2';if(t==='H4'||t==='H5'||t==='H6')t='H3';if(t==='DIV')t='P';if(!ALLOW[t]){c.replaceWith(...c.childNodes);return}const e=document.createElement(t);if(t==='A'&&/^(https?:|#)/.test(c.getAttribute('href')||''))e.setAttribute('href',c.getAttribute('href'));if(t==='IMG'){const s=c.getAttribute('src')||'';if(!/^(https?:|\/img\/)/.test(s)){c.remove();return}e.setAttribute('src',s);e.setAttribute('alt',c.getAttribute('alt')||'')}e.append(...c.childNodes);c.replaceWith(e)}else if(c.nodeType!==3)c.remove()})};walk(doc.body);return doc.body.innerHTML};
+const clean=html=>{const doc=new DOMParser().parseFromString(html,'text/html');const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);let t=c.tagName;if(t==='H1')t='H2';if(t==='H4'||t==='H5'||t==='H6')t='H3';if(t==='DIV')t='P';if(!ALLOW[t]){c.replaceWith(...c.childNodes);return}const e=document.createElement(t);if(t==='A'&&/^(https?:|#)/.test(c.getAttribute('href')||''))e.setAttribute('href',c.getAttribute('href'));if(t==='IMG'){const s=c.getAttribute('src')||'';if(!/^(https?:|\/img\/)/.test(s)){c.remove();return}e.setAttribute('src',s);e.setAttribute('alt',c.getAttribute('alt')||'');const lc=(c.getAttribute('class')||'').match(/ph-(full|left|right|half)/);if(lc)e.setAttribute('class',lc[0])}e.append(...c.childNodes);c.replaceWith(e)}else if(c.nodeType!==3)c.remove()})};walk(doc.body);return doc.body.innerHTML};
 $('#p-body').addEventListener('paste',e=>{e.preventDefault();const h=e.clipboardData.getData('text/html'),t=e.clipboardData.getData('text/plain');const out=h?clean(h):t.split(/\n{2,}/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');document.execCommand('insertHTML',false,out);dirty=true});
 
 // ---------- photos (shrunk to 1600px before upload)
@@ -229,7 +233,7 @@ try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.wi
 const name=slugify(f.name.replace(/\.[^.]+$/,''))+'-'+Date.now().toString(36)+'.jpg';const path='img/uploads/'+name;
 await api('file',{method:'PUT',body:JSON.stringify({path,base64:url.split(',')[1],message:'Add photo '+name})});previews['/'+path]=url;cb('/'+path);dirty=true;say('Photo added ✓')}catch(e){say(e.message||'Photo upload failed',true)}};
 $('#p-cover').onclick=()=>choose(p=>setCover(p));$('#p-cover').onkeydown=e=>{if(e.key==='Enter')$('#p-cover').click()};
-$('#t-img').onmousedown=e=>{e.preventDefault();const sel=getSelection();const r=sel.rangeCount?sel.getRangeAt(0):null;choose(p=>{$('#p-body').focus();const s=getSelection();s.removeAllRanges();if(r)s.addRange(r);document.execCommand('insertHTML',false,`<img src="${esc(previews[p]||p)}" data-src="${esc(p)}" alt="">`)})};
+$('#t-img').onmousedown=e=>{e.preventDefault();const sel=getSelection();const r=sel.rangeCount?sel.getRangeAt(0):null;choose(p=>{$('#p-body').focus();const s=getSelection();s.removeAllRanges();if(r)s.addRange(r);document.execCommand('insertHTML',false,`<img class="ph-full" src="${esc(previews[p]||p)}" data-src="${esc(p)}" alt="">`);say('Photo added ✓ Tap it to pick a layout.')})};
 const bodyHTML=()=>{const d=$('#p-body').cloneNode(true);d.querySelectorAll('img[data-src]').forEach(i=>{i.setAttribute('src',i.dataset.src);i.removeAttribute('data-src')});return clean(d.innerHTML)};
 
 // ---------- preview
@@ -306,9 +310,15 @@ window.vfilter=()=>{document.querySelectorAll('[data-vf]').forEach(b=>b.setAttri
  const cs=VF.sec==='yt'?CATS.yt:VF.sec==='tt'?CATS.tt:null;$q('vcat').innerHTML=cs?['all',...Object.keys(cs)].map(k=>`<button type="button" data-vc="${k}" aria-pressed="${VF.cat===k}">${k==='all'?'Any category':cs[k]}</button>`).join(''):'';
  ['yt','tt'].forEach(k=>document.querySelectorAll('#'+k+' .ed-row').forEach(r=>{const it=SPEC[k].get()[+r.dataset.i];r.hidden=VF.sec===k&&VF.cat!=='all'&&(it.category||(k==='tt'?'coffee':'howto'))!==VF.cat}))};
 })();
+
+{let selImg=null;const ib=$('#imgbar');const hide=()=>{ib.hidden=true;if(selImg)selImg.classList.remove('picked');selImg=null};
+document.addEventListener('click',e=>{const im=e.target.closest('#p-body img');if(im){if(selImg)selImg.classList.remove('picked');selImg=im;im.classList.add('picked');const r=im.getBoundingClientRect();ib.hidden=false;ib.style.top=Math.max(8,r.top-56)+'px';ib.style.left=Math.max(8,Math.min(innerWidth-ib.offsetWidth-8,r.left))+'px';ib.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',im.classList.contains(b.dataset.lay)));return}
+ const b=e.target.closest('[data-lay]');if(b&&selImg){if(b.dataset.lay==='del'){selImg.remove();hide();dirty=true;return}['ph-full','ph-left','ph-right','ph-half'].forEach(c=>selImg.classList.remove(c));selImg.classList.add(b.dataset.lay);dirty=true;const r=selImg.getBoundingClientRect();ib.style.top=Math.max(8,r.top-56)+'px';ib.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',selImg.classList.contains(x.dataset.lay)));say(b.dataset.lay==='ph-half'?'Tip: put two “Side by side” photos next to each other.':'Layout set ✓');return}
+ if(!e.target.closest('#imgbar'))hide()});addEventListener('scroll',hide,{passive:true})}
 load();
 }
 </script>
 
-</body>
+
+<div id="imgbar" class="imgbar" hidden><span>Photo layout:</span><button type="button" data-lay="ph-full">▭ Full width</button><button type="button" data-lay="ph-left">◧ Left + text</button><button type="button" data-lay="ph-right">◨ Right + text</button><button type="button" data-lay="ph-half">◫ Side by side</button><button type="button" data-lay="del">🗑 Remove</button></div></body>
 </html>

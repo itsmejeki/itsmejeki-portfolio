@@ -52,8 +52,8 @@ const getJSON = async u => { try { const r = await fetch(u, { signal: AbortSigna
     const o = await getJSON('https://www.tiktok.com/oembed?url=' + encodeURIComponent(url));
     if (!id && o && o.embed_product_id) id = String(o.embed_product_id);
     if (!id) continue;
-    let thumb = '';
-    if (o && o.thumbnail_url) { // TikTok's picture links expire, so keep a copy with the site
+    let thumb = it.thumb || (fs.existsSync(path.join('img/uploads', 'tt-' + id + '.jpg')) ? 'img/uploads/tt-' + id + '.jpg' : '');
+    if (!thumb && o && o.thumbnail_url) { // TikTok's picture links expire, so keep a copy with the site
       try { const r = await fetch(o.thumbnail_url, { signal: AbortSignal.timeout(8000) }); if (r.ok) { fs.writeFileSync(path.join(OUT, 'img/tt', id + '.jpg'), Buffer.from(await r.arrayBuffer())); thumb = 'img/tt/' + id + '.jpg'; } } catch {}
     }
     tiktok.push({ id, title: it.title || (o && o.title) || '', thumb });

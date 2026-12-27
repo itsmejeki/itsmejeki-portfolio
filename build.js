@@ -56,7 +56,7 @@ const getJSON = async u => { try { const r = await fetch(u, { signal: AbortSigna
     if (!thumb && o && o.thumbnail_url) { // TikTok's picture links expire, so keep a copy with the site
       try { const r = await fetch(o.thumbnail_url, { signal: AbortSignal.timeout(8000) }); if (r.ok) { fs.writeFileSync(path.join(OUT, 'img/tt', id + '.jpg'), Buffer.from(await r.arrayBuffer())); thumb = 'img/tt/' + id + '.jpg'; } } catch {}
     }
-    tiktok.push({ id, title: it.title || (o && o.title) || '', thumb });
+    tiktok.push({ id, title: it.title || (o && o.title) || '', thumb, category: it.category || 'coffee' });
   }
   const site = { posts, gear: read('content/gear.json'), apps: read('content/apps.json'), youtube, tiktok, cafes: v.cafes || [], built: new Date().toISOString() };
   fs.writeFileSync(path.join(OUT, 'content/site.json'), JSON.stringify(site));

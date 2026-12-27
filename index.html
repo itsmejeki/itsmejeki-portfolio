@@ -63,6 +63,24 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 #allVids{padding:10px 12px 10px 4px;margin:-10px -12px -10px -4px}
 #allVids.capped{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;border-bottom:2px dashed var(--edge)}
 #allVids::-webkit-scrollbar{width:8px}#allVids::-webkit-scrollbar-thumb{background:var(--ink);border-radius:8px}
+
+.mixrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:stretch;margin-top:10px}
+.mixL{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mixR{position:relative;min-width:0}
+.mixRin{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}
+.slist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 10px 4px 2px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.slist::-webkit-scrollbar{width:7px}.slist::-webkit-scrollbar-thumb{background:var(--ink);border-radius:7px}
+.srow{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:9px;padding:6px;font:inherit;color:var(--ink);cursor:pointer;flex:none;transition:transform .35s cubic-bezier(.34,1.8,.64,1),box-shadow .3s}
+.srow:not(.open):hover,.srow:focus-visible{transform:translateX(4px) rotate(-.6deg);box-shadow:3px 4px 0 var(--ink)}
+.sth{width:92px;aspect-ratio:16/9;flex:none;border-radius:6px;background:#2A2E3A center/cover;display:grid;place-items:center}
+.srow[data-tt] .sth{width:52px;aspect-ratio:9/12}
+.sth svg{width:26px;height:26px}
+.stx{display:flex;flex-direction:column;gap:3px;min-width:0}.stx b{font-size:14.5px;line-height:1.25}
+.sbd{align-self:flex-start;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px}
+.srow.open{display:block;position:relative;width:min(100%,210px);aspect-ratio:9/16;margin:0 auto;padding:0;border-radius:9px;overflow:hidden;cursor:default}
+.syt{flex:none;aspect-ratio:16/9;border-radius:9px;overflow:hidden;border:2px solid var(--ink)}.syt iframe{width:100%;height:100%;border:0;display:block}
+.cafeline{margin:16px 0 0;padding-top:12px;border-top:2px dashed var(--edge);font-size:14.5px}
+@media(max-width:900px){.mixrow{grid-template-columns:1fr}.mixR{position:static}.mixRin{position:static;height:380px}}
 </style>
 </head>
 <body>
@@ -250,11 +268,11 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 <div class="band"><div class="wrap sec">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><h2 class="tape" style="background:var(--pink)">FROM MY YOUTUBE</h2><span style="font-size:14px;font-weight:700;color:var(--soft)">videos load only when you tap play ↓</span></div>
 <div class="g3" id="homeVids"></div>
-<h3 class="tape" style="background:var(--mint);margin-top:10px;align-self:flex-start">BEHIND THE BAR ON TIKTOK</h3>
-<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start" class="ttrow">
-<div class="tt" id="homeTT"></div>
-<div class="note" id="homeCafeNote" hidden style="--t:var(--blue);max-width:290px;transform:rotate(1deg)"><b style="font-family:Fredoka,sans-serif;font-size:18px">Cafés I've filmed at</b><ul id="homeCafes" style="margin:8px 0;padding-left:18px;font-size:14px;line-height:1.8"></ul><a href="#videos" class="hand">more on the Videos page →</a></div>
+<div class="mixrow">
+<div class="mixL"><h3 class="tape" style="background:var(--mint);align-self:flex-start">BEHIND THE BAR ON TIKTOK</h3><div class="tt" id="homeTT"></div></div>
+<div class="mixR"><div class="mixRin"><h3 class="tape" style="background:var(--lav);align-self:flex-start">OFF THE CLOCK: I SING 🎤</h3><div class="slist" id="homeSing"></div><a class="go" href="#videos" data-singall style="text-align:right">See all my singing →</a></div></div>
 </div>
+<p class="cafeline" id="homeCafeNote" hidden>📍 <b>Cafés I've filmed at:</b> <span id="homeCafes"></span> <a href="#videos" class="go">more →</a></p>
 </div></div>
 
 <div class="wrap sec" style="padding-top:22px">
@@ -533,9 +551,14 @@ $('#homeApps').innerHTML=S.apps.slice(0,4).map(appCard).join('');
 $('#allApps').innerHTML=S.apps.map(appCard).join('')+`<div class="idea"><span class="so" data-sio="think"></span><b style="font-size:17px">Your app could be here</b><a class="btn red" href="#hire">Tell me your idea</a></div>`;
 $('#homeVids').innerHTML=S.youtube.length?S.youtube.filter(v=>v.category==='howto'||v.category==='gear').slice(0,3).map(vidCard).join(''):noVids;
 $('#allVids').innerHTML=S.youtube.length?S.youtube.map(vidCard).join(''):noVids;requestAnimationFrame(capVids);
-$('#homeTT').innerHTML=S.tiktok.length?S.tiktok.slice(0,8).map(ttCard).join(''):noTT;
-$('#allTT').innerHTML=S.tiktok.length?S.tiktok.map(ttCard).join(''):noTT;
-$('#homeCafes').innerHTML=S.cafes.slice(0,5).map(c=>`<li>${esc(c.name)}${c.town?' — '+esc(c.town):''}</li>`).join('');
+const TTc=S.tiktok.filter(t=>t.category!=='sing');
+$('#homeTT').innerHTML=TTc.length?TTc.slice(0,8).map(ttCard).join(''):noTT;
+$('#allTT').innerHTML=TTc.length?TTc.map(ttCard).join(''):noTT;
+{const y=S.youtube.filter(v=>v.category==='sing'),t=S.tiktok.filter(v=>v.category==='sing'),m=[];for(let i=0;i<Math.max(y.length,t.length);i++){if(y[i])m.push(['y',y[i]]);if(t[i])m.push(['t',t[i]])}
+$('#homeSing').innerHTML=m.map(([k,v])=>{const orig=/original/i.test(v.title),b=k==='t'?['TikTok','#E1F5EE','#085041']:orig?['Original','#EEEDFE','#3C3489']:['Cover','#FBEAF0','#72243E'];const ttl=esc(v.title.replace(/\s*[-(:]+\s*(Jheq\s*)?\(?original compos\w*\)?:*/i,'').replace(/\s*-\s*Jheq$/,''));
+const inner=`<span class="sth" style="${v.thumb?`background-image:url('${esc(v.thumb)}')`:''}">${PLAY}</span><span class="stx"><span class="sbd" style="background:${b[1]};color:${b[2]}">${b[0]}</span><b>${ttl}</b></span>`;
+return k==='y'?`<button class="srow" data-yt="${esc(v.id)}" aria-label="Play ${esc(v.title)}">${inner}</button>`:`<div class="srow" data-tt="${esc(v.id)}" role="button" tabindex="0" aria-label="Play TikTok ${esc(v.title)}">${inner}</div>`}).join('')||'<p style="font-size:14px">Songs coming soon!</p>'}
+$('#homeCafes').innerHTML=S.cafes.slice(0,5).map(c=>esc(c.name)).join(' · ');
 $('#homeCafeNote').hidden=!S.cafes.length;
 $('#cafeCards').innerHTML=S.cafes.map(cafeCard).join('');
 const hg=S.gear.filter(g=>g.home);$('#homeGear').innerHTML=(hg.length?hg:S.gear).slice(0,4).map(gCard).join('');
@@ -557,10 +580,12 @@ function capVids(){const g=$('#allVids');if(!g)return;g.style.maxHeight='';g.cla
 const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;const first=cs[cols*3];if(!first)return;
 const pad=parseFloat(getComputedStyle(g).paddingTop)||0;g.style.maxHeight=(first.offsetTop-g.offsetTop-pad+4)+'px';g.classList.add('capped')}
 addEventListener('resize',()=>{clearTimeout(capVids.t);capVids.t=setTimeout(capVids,150)});addEventListener('hashchange',()=>setTimeout(capVids,60));
-function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=PLAY;k.focus({preventScroll:true})}
-document.addEventListener('click',e=>{const y=e.target.closest('[data-yt]');if(y){y.outerHTML=ytFrame(y.dataset.yt);return}
+const TTH=new WeakMap();
+function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=TTH.get(k)||PLAY;k.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const sa=e.target.closest('[data-singall]');if(sa){setTimeout(()=>{const b=document.querySelector('[data-chips=vids] [data-f=sing]');b&&b.click()},80)}
+const y=e.target.closest('[data-yt]');if(y){y.outerHTML=y.classList.contains('srow')?`<div class="syt">${ytFrame(y.dataset.yt)}</div>`:ytFrame(y.dataset.yt);return}
 const kx=e.target.closest('.ttx');if(kx){e.stopPropagation();ttClose(kx.closest('[data-tt]'));return}
-const k=e.target.closest('[data-tt]');if(k&&!k.classList.contains('open')){document.querySelectorAll('[data-tt].open').forEach(ttClose);k.classList.add('open');k.innerHTML=ttFrame(k.dataset.tt);return}
+const k=e.target.closest('[data-tt]');if(k&&!k.classList.contains('open')){document.querySelectorAll('[data-tt].open').forEach(ttClose);TTH.set(k,k.innerHTML);k.classList.add('open');k.innerHTML=ttFrame(k.dataset.tt);return}
 if(k&&e.target.closest('.ttfol'))return;
 if(k&&e.target.closest('.ttsnd')){const b=e.target.closest('.ttsnd'),on=b.dataset.on==='1';ttSend(k,on?'mute':'unMute');b.dataset.on=on?'0':'1';b.innerHTML=on?MUTE_I:SND_I;b.setAttribute('aria-label',on?'Turn sound on':'Turn sound off');return}
 if(k&&(e.target.closest('.ttpp')||e.target.closest('.ttshield'))){ttPP(k);return}

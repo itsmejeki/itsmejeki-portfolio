@@ -150,7 +150,7 @@ textarea{resize:vertical}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fill=()=>$$('[data-sio]').forEach(e=>{if(!e.dataset.done){e.innerHTML=(window.SIO||{})[e.dataset.sio]||'';e.dataset.done=1}});fill();
-const TAGS={recipe:'Recipe',cafe:'Café visit',gear:'Gear review',bar:'Behind the bar',app:'App diary'};
+const TAGS={recipe:'Recipe',cafe:'Café visit',gear:'Coffee gear review',bar:'Behind the bar',app:'App diary',sing:'Singing',product:'Product review (not coffee)',diy:'Home & DIY'};
 let D=null,tab='posts',cur=null,dirty=false,previews={};
 const api=async(path,opt={})=>{const r=await fetch('/api/admin/'+path,{...opt,headers:{'content-type':'application/json'},credentials:'same-origin'});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||('Error '+r.status)),{status:r.status});return d};
 const say=(t,bad)=>{const m=$('#msg');m.textContent=t;m.classList.toggle('bad',!!bad)};

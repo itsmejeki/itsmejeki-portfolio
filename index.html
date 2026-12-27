@@ -331,7 +331,7 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 <div class="wrap ph1 bh"><h1>BREW BLOG</h1><p>Recipes I'm testing, cafés I visit, gear I review, and diaries from the apps I'm building.</p><span class="so big" data-sio="paper"></span></div>
 <div class="band"><div class="wrap blog">
 <div style="display:flex;flex-direction:column;gap:18px">
-<div class="chips" data-chips="posts"><button aria-pressed="true" data-f="all">All</button><button data-f="recipe" style="--c:var(--note)">Recipes</button><button data-f="cafe" style="--c:var(--mint)">Café visits</button><button data-f="gear" style="--c:var(--pink)">Gear reviews</button><button data-f="bar">Behind the bar</button><button data-f="app" style="--c:#C9DAF5">App diaries</button></div>
+<div class="chips" data-chips="posts"><button aria-pressed="true" data-f="all">All</button><button data-f="recipe" style="--c:var(--note)">Recipes</button><button data-f="cafe" style="--c:var(--mint)">Café visits</button><button data-f="gear" style="--c:var(--pink)">Gear reviews</button><button data-f="bar">Behind the bar</button><button data-f="app" style="--c:#C9DAF5">App diaries</button><button data-f="sing" style="--c:var(--lav)">Singing 🎤</button><button data-f="product" style="--c:#FAD9B5">Product reviews</button><button data-f="diy" style="--c:var(--blue)">Home &amp; DIY</button></div>
 <div class="posts" id="posts"></div>
 <button class="btn ghost" id="more" style="align-self:center">Load more posts</button>
 </div>
@@ -530,7 +530,7 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PLAY='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#D33A40"/><path d="M12 9l9 6-9 6z" fill="#fff"/></svg>';
-const TAGS={recipe:['RECIPE','var(--note)'],cafe:['CAFÉ VISIT','var(--mint)'],gear:['GEAR REVIEW','var(--pink)'],bar:['BEHIND THE BAR','#fff'],app:['APP DIARY','#C9DAF5']};
+const TAGS={recipe:['RECIPE','var(--note)'],cafe:['CAFÉ VISIT','var(--mint)'],gear:['GEAR REVIEW','var(--pink)'],bar:['BEHIND THE BAR','#fff'],app:['APP DIARY','#C9DAF5'],sing:['SINGING','var(--lav)'],product:['PRODUCT REVIEW','#FAD9B5'],diy:['HOME & DIY','var(--blue)']};
 const STAT={android:['ANDROID APP','var(--mint)'],ios:['IPHONE APP','var(--blue)'],web:['WEB PROTOTYPE','var(--note)'],progress:['IN PROGRESS','var(--pink)']};
 const GROUPS=[['espresso','ESPRESSO','var(--pink)',1],['pour','POUR-OVER','var(--mint)',0],['tools','TOOLS & MILK','var(--yel)',1]];
 let S={posts:[],gear:[],apps:[],youtube:[],tiktok:[],cafes:[]};

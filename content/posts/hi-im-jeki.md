@@ -34,7 +34,7 @@ draft: true
 <h2>And I sing! 🎤</h2>
 <p>Before coffee and apps, there was singing. My YouTube started with Smule covers and a few original songs I wrote. Some are hugot songs, sakit bes! These days I post covers on TikTok because honestly, singing saved my sanity more than once. You'll find my songs on the Home page under <strong>Off the Clock: I Sing</strong>.</p>
 <h2>So why this website?</h2>
-<img src="/img/uploads/hi-jeki-selfie.jpg" alt="Selfie of Jeki smiling in a black cap and glasses" class="ph-left">
+<img src="/img/uploads/hi-jeki-selfie-edmy68edff.jpg" alt="Selfie of Jeki smiling in a black cap and glasses" class="ph-left">
 
 <p>I've wanted a real portfolio for a long time. My old site never looked the way I pictured it, and my stuff was scattered everywhere: TikTok, YouTube, my apps, the gear I use. So I built one home for all of it. 🏠</p>
 <p>Here you'll find my <strong>Brew Blog</strong> (recipes, café visits, gear reviews and app diaries), my <strong>apps</strong>, my <strong>videos</strong>, and the <strong>gear</strong> I actually use behind the bar.</p>

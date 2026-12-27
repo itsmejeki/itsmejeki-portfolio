@@ -405,7 +405,8 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="https://www.youtube.com/@ItsMeJeki">Subscribe on YouTube</a><a class="btn" href="https://www.tiktok.com/@jekijekiyow">Follow on TikTok</a></div>
 <div class="chips" data-chips="vids"><button aria-pressed="true" data-f="all">All</button><button data-f="howto">Barista how-tos</button><button data-f="gear">Coffee gear</button><button data-f="product">Product reviews</button><button data-f="diy">Home &amp; DIY how-tos</button><button data-f="sing" style="--c:var(--lav)">Singing 🎤</button></div></div>
 <div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--pink);align-self:flex-start;padding-right:14px">ON YOUTUBE</h2><div class="g3" id="allVids"></div><span style="font-size:14px;font-weight:700;color:var(--soft)">videos only load from YouTube when you tap play</span></div></div>
-<div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--mint);align-self:flex-start;padding-right:14px">BEHIND THE BAR ON TIKTOK</h2><div class="tt" id="allTT"></div></div>
+<div class="wrap sec" style="padding-top:22px" id="ttCoffeeSec"><h2 class="tape" style="background:var(--mint);align-self:flex-start;padding-right:14px">BEHIND THE BAR ON TIKTOK</h2><div class="tt" id="allTT"></div></div>
+<div class="wrap sec" style="padding-top:6px" id="ttSingSec"><h2 class="tape" style="background:var(--lav);align-self:flex-start;padding-right:14px">SINGING ON TIKTOK 🎤</h2><div class="tt" id="allSingTT"></div></div>
 <div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">CAFÉS I'VE FILMED AT</h2>
 <div class="g4 cafes" style="align-items:start"><div id="cafeCards" style="display:contents"></div>
 <div class="note" style="--t:var(--blue);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;transform:rotate(1deg)"><span class="so" data-sio="happy" style="width:80px"></span><b style="margin-bottom:-11px">Café owner? Want a visit?</b><span style="font-size:14px">I film honest café features and product reviews.</span><a class="btn red" href="#hire">Get in touch</a></div></div>
@@ -563,6 +564,7 @@ $('#allVids').innerHTML=S.youtube.length?S.youtube.map(vidCard).join(''):noVids;
 const TTc=S.tiktok.filter(t=>t.category!=='sing');
 $('#homeTT').innerHTML=TTc.length?TTc.slice(0,8).map(ttCard).join(''):noTT;
 $('#allTT').innerHTML=TTc.length?TTc.map(ttCard).join(''):noTT;
+{const ts=S.tiktok.filter(t=>t.category==='sing');$('#allSingTT').innerHTML=ts.map(ttCard).join('');$('#ttSingSec').hidden=!ts.length}
 {const ys=S.youtube.filter(v=>v.category==='sing'),f=ys.find(v=>v.featured)||ys[0],rest=ys.filter(v=>v!==f),ts=S.tiktok.filter(v=>v.category==='sing');
 $('#singFeat').innerHTML=f?`<div class="sfeat"><button class="sft" data-yt="${esc(f.id)}" aria-label="Play ${esc(f.title)}" style="background-image:url('${esc(f.thumb)}')">${PLAY}</button><div class="stx"><span class="sbd" style="background:#FAEEDA;color:#633806">⭐ Featured</span><b class="sftl">${esc(f.title)}</b>${f.desc?`<span class="sdesc d3">${esc(f.desc)}</span>`:''}</div></div>`:'';
 $('#homeSing').innerHTML=rest.map(v=>{const orig=/original/i.test(v.title),b=orig?['Original','#EEEDFE','#3C3489']:['Cover','#FBEAF0','#72243E'];const ttl=esc(v.title.replace(/\s*-\s*Jheq.*$/i,'').replace(/\s*-\s*(SMULE )?cover.*$/i,'').replace(/\s*\|\s*#shorts/i,''));
@@ -605,7 +607,7 @@ const pk=e.target.closest('[data-pick]');if(pk){$('#f-need').value=pk.dataset.pi
 const s=e.target.closest('.so');if(s)talk(s)});
 $$('[data-chips]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f,k=g.dataset.chips;
 if(k==='posts'){postFilter=f;drawPosts();fill()}
-if(k==='vids'){$$('#allVids .card').forEach(c=>c.hidden=f!=='all'&&c.dataset.k!==f);$('#allVids').scrollTop=0;capVids()}
+if(k==='vids'){$$('#allVids .card').forEach(c=>c.hidden=f!=='all'&&c.dataset.k!==f);$('#allVids').scrollTop=0;capVids();$$('[data-tt].open').forEach(ttClose);$('#ttCoffeeSec').hidden=!['all','howto','gear'].includes(f);$('#ttSingSec').hidden=!['all','sing'].includes(f)||!S.tiktok.some(t=>t.category==='sing')}
 if(k==='gear')$$('#gearRows .grow').forEach(r=>r.hidden=f!=='all'&&r.dataset.k!==f)}));
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=f.querySelector('.sent');const em=f.querySelector('[type=email]');if(!em.value||!em.checkValidity()){s.textContent='Add an email so Jeki can write back.';s.classList.add('on');em.focus();return}s.textContent="Looks good! This preview doesn't send yet — on the live site this goes straight to Jeki's inbox.";s.classList.add('on');const b=f.closest('.talk').querySelector('[data-say]');if(b)b.textContent='Yay! Talk soon ☕'}));
 const puns=['Deja brew!','Espresso yourself!','Thanks a latte!','You mocha me happy!','Stay grounded.','Brew-tiful day!','Bean thinking of you!','Don\'t worry, be frappe!'];

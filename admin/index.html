@@ -84,6 +84,11 @@ textarea{resize:vertical}
 .imgbar button{min-height:34px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}.imgbar button[aria-pressed=true]{background:var(--ink);color:#fff}
 #p-body img{cursor:pointer;max-width:100%}#p-body img.picked{outline:3px solid var(--red);outline-offset:2px}
 #p-body img.ph-left{float:left;width:42%;margin:4px 14px 8px 0}#p-body img.ph-right{float:right;width:42%;margin:4px 0 8px 14px}#p-body img.ph-half{display:inline-block;width:calc(50% - 6px);margin:4px 2px}#p-body img.ph-full{display:block;width:100%}#p-body::after{content:"";display:block;clear:both}
+.pe{position:fixed;inset:0;z-index:90;background:rgba(30,34,48,.5);display:flex;align-items:center;justify-content:center;padding:12px}.pe[hidden]{display:none}
+.pebox{width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;background:var(--bg);border:2.5px solid var(--ink);border-radius:16px;box-shadow:6px 7px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:10px}
+.pe-prev{background:#2A2E3A;border-radius:10px;display:grid;place-items:center;padding:6px;min-height:200px}.pe-prev canvas{max-width:100%;max-height:46vh;border-radius:6px}
+.pe-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pe-quick span{font-weight:800;font-size:13px}.pe-quick button{min-height:36px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.pe-row{display:grid;grid-template-columns:96px 1fr 48px;align-items:center;gap:10px;font-weight:800;font-size:14px}.pe-row input{width:100%;accent-color:var(--red)}.pe-row span{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -171,6 +176,17 @@ textarea{resize:vertical}
 </div></div>
 <input type="file" id="file" accept="image/*" hidden>
 
+<div id="imgbar" class="imgbar" hidden><span>Photo layout:</span><button type="button" data-lay="ph-full">▭ Full width</button><button type="button" data-lay="ph-left">◧ Left + text</button><button type="button" data-lay="ph-right">◨ Right + text</button><button type="button" data-lay="ph-half">◫ Side by side</button><button type="button" data-lay="del">🗑 Remove</button></div>
+<div id="pe" class="pe" hidden role="dialog" aria-modal="true" aria-label="Edit photo"><div class="pebox">
+<b style="font-family:Fredoka,sans-serif;font-size:20px">Edit photo ✨</b>
+<div class="pe-prev"><canvas id="pe-c"></canvas></div>
+<div class="pe-quick"><span>Quick looks:</span><button type="button" data-pa="pop">✨ Pop</button><button type="button" data-pa="warm">☀️ Warm</button><button type="button" data-pa="bw">🖤 B&amp;W</button><button type="button" data-pa="rot">↻ Rotate</button><button type="button" data-pa="reset">Reset</button></div>
+<label class="pe-row">Brightness<input type="range" min="50" max="150" data-pe="b"><span></span></label>
+<label class="pe-row">Contrast<input type="range" min="50" max="150" data-pe="c"><span></span></label>
+<label class="pe-row">Saturation<input type="range" min="0" max="200" data-pe="s"><span></span></label>
+<label class="pe-row">Warmth<input type="range" min="-50" max="50" data-pe="w"><span></span></label>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px"><button type="button" class="btn ghost" data-pa="cancel">Cancel</button><button type="button" class="btn red" data-pa="use">Use photo</button></div>
+</div></div>
 <script src="/sio.js"></script>
 <script src="/admin/marked.min.js"></script>
 <script>
@@ -229,7 +245,7 @@ $('#p-body').addEventListener('paste',e=>{e.preventDefault();const h=e.clipboard
 // ---------- photos (shrunk to 1600px before upload)
 let pick=null;const choose=cb=>{pick=cb;$('#file').value='';$('#file').click()};
 $('#file').onchange=async()=>{const f=$('#file').files[0];if(!f||!pick)return;const cb=pick;pick=null;say('Uploading photo…');
-try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.85);
+try{const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});say('');const c=await editPhoto(bmp);if(!c){say('Photo not added.');return}say('Uploading photo…');const url=c.toDataURL('image/jpeg',.85);
 const name=slugify(f.name.replace(/\.[^.]+$/,''))+'-'+Date.now().toString(36)+'.jpg';const path='img/uploads/'+name;
 await api('file',{method:'PUT',body:JSON.stringify({path,base64:url.split(',')[1],message:'Add photo '+name})});previews['/'+path]=url;cb('/'+path);dirty=true;say('Photo added ✓')}catch(e){say(e.message||'Photo upload failed',true)}};
 $('#p-cover').onclick=()=>choose(p=>setCover(p));$('#p-cover').onkeydown=e=>{if(e.key==='Enter')$('#p-cover').click()};
@@ -315,10 +331,20 @@ window.vfilter=()=>{document.querySelectorAll('[data-vf]').forEach(b=>b.setAttri
 document.addEventListener('click',e=>{const im=e.target.closest('#p-body img');if(im){if(selImg)selImg.classList.remove('picked');selImg=im;im.classList.add('picked');const r=im.getBoundingClientRect();ib.hidden=false;ib.style.top=Math.max(8,r.top-56)+'px';ib.style.left=Math.max(8,Math.min(innerWidth-ib.offsetWidth-8,r.left))+'px';ib.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',im.classList.contains(b.dataset.lay)));return}
  const b=e.target.closest('[data-lay]');if(b&&selImg){if(b.dataset.lay==='del'){selImg.remove();hide();dirty=true;return}['ph-full','ph-left','ph-right','ph-half'].forEach(c=>selImg.classList.remove(c));selImg.classList.add(b.dataset.lay);dirty=true;const r=selImg.getBoundingClientRect();ib.style.top=Math.max(8,r.top-56)+'px';ib.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',selImg.classList.contains(x.dataset.lay)));say(b.dataset.lay==='ph-half'?'Tip: put two “Side by side” photos next to each other.':'Layout set ✓');return}
  if(!e.target.closest('#imgbar'))hide()});addEventListener('scroll',hide,{passive:true})}
+
+const editPhoto=bmp=>new Promise(res=>{const M=$('#pe');const V={b:100,c:100,s:100,w:0,r:0};const pv=$('#pe-c');
+ const draw=(cv,max)=>{const rot=V.r%180!==0;const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const w=Math.round(bmp.width*k),h=Math.round(bmp.height*k);cv.width=rot?h:w;cv.height=rot?w:h;const x=cv.getContext('2d');x.save();x.translate(cv.width/2,cv.height/2);x.rotate(V.r*Math.PI/180);x.filter=`brightness(${V.b}%) contrast(${V.c}%) saturate(${V.s}%)`;x.drawImage(bmp,-w/2,-h/2,w,h);x.restore();x.filter='none';
+  if(V.w){x.globalCompositeOperation='soft-light';x.fillStyle=V.w>0?`rgba(255,150,40,${V.w/100})`:`rgba(60,130,255,${-V.w/100})`;x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='source-over'}return cv};
+ const sync=()=>{M.querySelectorAll('[data-pe]').forEach(i=>{i.value=V[i.dataset.pe];i.nextElementSibling.textContent=i.dataset.pe==='w'?(V.w>0?'+':'')+V.w:V[i.dataset.pe]+'%'});draw(pv,700)};
+ const done=r=>{M.hidden=true;M.oninput=M.onclick=null;document.body.style.overflow='';res(r)};
+ M.oninput=e=>{const i=e.target.closest('[data-pe]');if(i){V[i.dataset.pe]=+i.value;sync()}};
+ M.onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;const a=b.dataset.pa;
+  if(a==='rot')V.r=(V.r+90)%360;else if(a==='reset')Object.assign(V,{b:100,c:100,s:100,w:0,r:0});else if(a==='pop')Object.assign(V,{b:105,c:112,s:125,w:8});else if(a==='warm')Object.assign(V,{b:104,c:104,s:110,w:22});else if(a==='bw')Object.assign(V,{s:0,c:115,w:0});
+  else if(a==='use')return done(draw(document.createElement('canvas'),1600));else if(a==='cancel')return done(null);sync()};
+ M.hidden=false;document.body.style.overflow='hidden';sync()});
 load();
 }
 </script>
 
-
-<div id="imgbar" class="imgbar" hidden><span>Photo layout:</span><button type="button" data-lay="ph-full">▭ Full width</button><button type="button" data-lay="ph-left">◧ Left + text</button><button type="button" data-lay="ph-right">◨ Right + text</button><button type="button" data-lay="ph-half">◫ Side by side</button><button type="button" data-lay="del">🗑 Remove</button></div></body>
+</body>
 </html>

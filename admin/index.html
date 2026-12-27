@@ -227,7 +227,7 @@ try{await api('file',{method:'DELETE',body:JSON.stringify({path:cur.path,sha:cur
 
 // ---------- list editors (videos, cafés, gear, apps)
 const SPEC={
- yt:{get:()=>D.videos.data.youtube,blank:{url:'',category:'howto',title:''},fields:[['url','YouTube link','url'],['category','Category',{howto:'Barista how-to',gear:'Gear review',cafe:'Café visit'}],['title','Title (optional — leave empty to use YouTube’s)']],thumb:r=>{const m=String(r.url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?`https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg`:''}},
+ yt:{get:()=>D.videos.data.youtube,blank:{url:'',category:'howto',title:''},fields:[['url','YouTube link','url'],['category','Category',{howto:'Barista how-to',gear:'Coffee gear',product:'Product review',diy:'Home & DIY how-to',sing:'Singing'}],['title','Title (optional — leave empty to use YouTube’s)']],thumb:r=>{const m=String(r.url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?`https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg`:''}},
  tt:{get:()=>D.videos.data.tiktok,blank:{url:'',title:''},fields:[['url','TikTok link','url'],['title','Title (optional)']]},
  cafes:{get:()=>D.videos.data.cafes,blank:{name:'',town:'',photo:'',video:'',post:''},fields:[['name','Café name'],['town','Town'],['video','Video link (optional)','url'],['post','Blog post link (optional)','url']],photo:'photo'},
  gear:{get:()=>D.gear.data,blank:{name:'',category:'espresso',kind:'',link:'',photo:'',home:false},fields:[['name','Product name'],['category','Section',{espresso:'Espresso',pour:'Pour-over',tools:'Tools & milk'}],['kind','Label on the card (e.g. Grinder)'],['link','Shop link (affiliate)','url'],['home','Show on the home page','check']],photo:'photo'},

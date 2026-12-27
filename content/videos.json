@@ -1,5 +1,201 @@
 {
-  "youtube": [],
+  "youtube": [
+    {
+      "url": "https://www.youtube.com/watch?v=VYvRyBH2HaA",
+      "category": "gear",
+      "title": "Breville Bambino Unboxing & an EPIC first-time use"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qyHMlR5EcJw",
+      "category": "howto",
+      "title": "Simple Raspberry Mocha Recipe"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0ZyL-jldMY8",
+      "category": "gear",
+      "title": "DF64 Single Dose Coffee Grinder V4 | Unboxing"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=H7Iym6zGJ6M",
+      "category": "howto",
+      "title": "Cardamom Latte"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=j8pKsLVVfZM",
+      "category": "gear",
+      "title": "It's a machine for a small Coffee Shop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kXcdDph6yBw",
+      "category": "gear",
+      "title": "1Zpresso JX-PRO Manual Coffee Grinder Quick Unboxing"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SPkLmkpGMTY",
+      "category": "howto",
+      "title": "Life as a Barista | Coffee Vlogs"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LM7nX6PavDI",
+      "category": "howto",
+      "title": "Brew's Cool"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=X5vkUIoB1Ew",
+      "category": "product",
+      "title": "Jupiter Discovery X5 | Is it worth it?"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HWqiDorrzWA",
+      "category": "product",
+      "title": "Why you should get Sha Cerlin bed frame"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JCH_RBQt8KM",
+      "category": "product",
+      "title": "SHA CERLIN King Platform Bed | Unboxing & Assembly"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4MMIUXnnPBI",
+      "category": "product",
+      "title": "Clatina Mellet Executive Ergonomic Chair | Tag-Lish"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=I6MoM-ESapI",
+      "category": "product",
+      "title": "Unboxing Winkbed KING Firmer"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JdYrD_BMOr0",
+      "category": "product",
+      "title": "PurSteam Cleaner Review and Product Test"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=uCBMDL7WNag",
+      "category": "product",
+      "title": "The BEST Humidifier | HuPro Premium Ultrasonic Cool & Warm Mist"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xk4ejv3L3YQ",
+      "category": "product",
+      "title": "Unboxing Sqoon Rugged Case and Spigen Liquid Air Armor"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=o6SH0Nep6ms",
+      "category": "product",
+      "title": "Condenser Microphones for Smule"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=lennxVwpxic",
+      "category": "product",
+      "title": "Unboxing Neewer 700"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rmNDzICGQ_o",
+      "category": "product",
+      "title": "Unboxing of Samsung S9+"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=EQKT3YVxnqc",
+      "category": "product",
+      "title": "Ringke Cover for Zenfone 3"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BDuoTdAs27k",
+      "category": "diy",
+      "title": "How to install a bidet | No plumbing experience needed"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=TRSZdUomBdg",
+      "category": "diy",
+      "title": "DIY Gallery Light | Budget Friendly"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=R8Ok_xmEck0",
+      "category": "diy",
+      "title": "Large DIY Texture Canvas"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BXaoViFSTRg",
+      "category": "diy",
+      "title": "DIY Texture Wall Art | Spackle Art"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=GEpsgdaTIU0",
+      "category": "diy",
+      "title": "Deep Cleaning Oven"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=zHu3jNNfMnU",
+      "category": "diy",
+      "title": "DIY Knuckle Grip for Oculus Quest 2"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aXDczM-x_f0",
+      "category": "diy",
+      "title": "How to use a condenser microphone for Smule | Complete guide"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3OBuqUV9IuQ",
+      "category": "diy",
+      "title": "How to Livestream Smule using OBS"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=svrFxiRqZWI",
+      "category": "diy",
+      "title": "Turn any song into a Smule Karaoke Song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=z9B0MaQmbCc",
+      "category": "diy",
+      "title": "How to Grow your Followers on Smule"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Gn_T0iBsnMc",
+      "category": "sing",
+      "title": "Palayo Sayo - Jheq (Original Composition)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=a5A6cBdmWpM",
+      "category": "sing",
+      "title": "Para Sayo - Jheq (Original Composition)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VRHDa_fcyqY",
+      "category": "sing",
+      "title": "Alak at Ikaw - Jheq (Original Composition)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kVV8HV3yZ7k",
+      "category": "sing",
+      "title": "Alone - Jheq (Original Composition)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=V3mC8KEqDfM",
+      "category": "sing",
+      "title": "Hug Me - Jung Joon iL/Sohyang (English Cover)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Isq9KHU9a1g",
+      "category": "sing",
+      "title": "Never Enough - The Greatest Showman (Smule Cover)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VJRcNgY_V74",
+      "category": "sing",
+      "title": "Habits - Smule cover"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=L2gIZV9czu0",
+      "category": "sing",
+      "title": "Buses and Trains - Cover"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_hHoIIi7cog",
+      "category": "sing",
+      "title": "Killjoy Singing #shorts"
+    }
+  ],
   "tiktok": [
     {
       "url": "https://www.tiktok.com/@jekijekiyow/video/7243199058339237162",

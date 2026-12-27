@@ -245,7 +245,7 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 </div>
 
 <div class="band"><div class="wrap sec">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><h2 class="tape" style="background:var(--pink)">MOST WATCHED ON YOUTUBE</h2><span style="font-size:14px;font-weight:700;color:var(--soft)">videos load only when you tap play ↓</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><h2 class="tape" style="background:var(--pink)">FROM MY YOUTUBE</h2><span style="font-size:14px;font-weight:700;color:var(--soft)">videos load only when you tap play ↓</span></div>
 <div class="g3" id="homeVids"></div>
 <h3 class="tape" style="background:var(--mint);margin-top:10px;align-self:flex-start">BEHIND THE BAR ON TIKTOK</h3>
 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start" class="ttrow">
@@ -371,10 +371,10 @@ nav a:not(.pill):hover,.l a:hover,.go:hover,.card a:not(.btn):hover,.logo:hover{
 <style>
 .cafe{flex-direction:row;align-items:center;gap:12px}.cafe .slot{width:96px;height:96px;flex:none}
 </style>
-<div class="wrap ph1 bh" style="padding-bottom:14px"><h1 style="background:var(--mint)">VIDEOS</h1><p>Barista how-tos, gear reviews and café visits from YouTube and TikTok.</p>
+<div class="wrap ph1 bh" style="padding-bottom:14px"><h1 style="background:var(--mint)">VIDEOS</h1><p>Barista how-tos, coffee gear, product reviews, DIY how-tos and singing from YouTube, plus café visits on TikTok.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="https://www.youtube.com/@ItsMeJeki">Subscribe on YouTube</a><a class="btn" href="https://www.tiktok.com/@jekijekiyow">Follow on TikTok</a></div>
-<div class="chips" data-chips="vids"><button aria-pressed="true" data-f="all">All</button><button data-f="howto">Barista how-tos</button><button data-f="gear">Gear reviews</button><button data-f="cafe">Café visits</button></div></div>
-<div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--pink);align-self:flex-start;padding-right:14px">MOST WATCHED</h2><div class="g3" id="allVids"></div><span style="font-size:14px;font-weight:700;color:var(--soft)">videos only load from YouTube when you tap play</span></div></div>
+<div class="chips" data-chips="vids"><button aria-pressed="true" data-f="all">All</button><button data-f="howto">Barista how-tos</button><button data-f="gear">Coffee gear</button><button data-f="product">Product reviews</button><button data-f="diy">Home &amp; DIY how-tos</button><button data-f="sing" style="--c:var(--lav)">Singing 🎤</button></div></div>
+<div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--pink);align-self:flex-start;padding-right:14px">ON YOUTUBE</h2><div class="g3" id="allVids"></div><span style="font-size:14px;font-weight:700;color:var(--soft)">videos only load from YouTube when you tap play</span></div></div>
 <div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--mint);align-self:flex-start;padding-right:14px">BEHIND THE BAR ON TIKTOK</h2><div class="tt" id="allTT"></div></div>
 <div class="band"><div class="wrap sec" style="padding-top:22px"><h2 class="tape" style="background:var(--yel);align-self:flex-start;padding-right:14px">CAFÉS I'VE FILMED AT</h2>
 <div class="g4 cafes" style="align-items:start"><div id="cafeCards" style="display:contents"></div>
@@ -528,7 +528,7 @@ $('#more').style.display=all.length>shown?'':'none';fill()};
 const renderAll=()=>{
 $('#homeApps').innerHTML=S.apps.slice(0,4).map(appCard).join('');
 $('#allApps').innerHTML=S.apps.map(appCard).join('')+`<div class="idea"><span class="so" data-sio="think"></span><b style="font-size:17px">Your app could be here</b><a class="btn red" href="#hire">Tell me your idea</a></div>`;
-$('#homeVids').innerHTML=S.youtube.length?S.youtube.slice(0,3).map(vidCard).join(''):noVids;
+$('#homeVids').innerHTML=S.youtube.length?S.youtube.filter(v=>v.category==='howto'||v.category==='gear').slice(0,3).map(vidCard).join(''):noVids;
 $('#allVids').innerHTML=S.youtube.length?S.youtube.map(vidCard).join(''):noVids;
 $('#homeTT').innerHTML=S.tiktok.length?S.tiktok.slice(0,8).map(ttCard).join(''):noTT;
 $('#allTT').innerHTML=S.tiktok.length?S.tiktok.map(ttCard).join(''):noTT;

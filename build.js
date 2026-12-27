@@ -43,7 +43,7 @@ const getJSON = async u => { try { const r = await fetch(u, { signal: AbortSigna
   for (const it of v.youtube || []) {
     const id = ytId(it.url); if (!id) continue;
     const o = it.title ? null : await getJSON('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
-    youtube.push({ id, title: it.title || (o && o.title) || 'Watch on YouTube', category: it.category || 'howto', featured: !!it.featured, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
+    youtube.push({ id, title: it.title || (o && o.title) || 'Watch on YouTube', category: it.category || 'howto', featured: !!it.featured, desc: it.desc || '', thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
   }
   const tiktok = [];
   fs.mkdirSync(path.join(OUT, 'img/tt'), { recursive: true });

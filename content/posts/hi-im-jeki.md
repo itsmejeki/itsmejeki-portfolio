@@ -6,7 +6,7 @@ cover: "/img/uploads/1000019434-my68blki.jpg"
 summary: "Barista, app maker, content creator and part-time singer. Here's who's behind itsmejeki.com, and why I finally built this place."
 video: ""
 featured: true
-draft: true
+draft: false
 ---
 <p>Hello! I'm <strong>Jesus Bacsal</strong>, but pretty much everyone calls me <strong>Jeki</strong>. 😊</p>
 <p>I grew up in the Philippines and now I'm based in <strong>Westmont, IL</strong>, just outside Chicago. If you found this site, you probably saw me on TikTok making coffee, on YouTube unboxing something, or singing a song I definitely shouldn't be hitting those high notes on. lol!</p>

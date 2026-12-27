@@ -554,7 +554,7 @@ const others=S.posts.filter(x=>x!==p).slice(0,3);$('#moreBox').hidden=!others.le
 $('#morePosts').innerHTML=others.map(x=>`<a class="card post" href="#post-${esc(x.slug)}">${pic(x.cover,'','Cover photo','aspect-ratio:16/10')}<b>${esc(x.title)}</b></a>`).join('');
 fill()};
 function capVids(){const g=$('#allVids');if(!g)return;g.style.maxHeight='';g.classList.remove('capped');const cs=[...g.querySelectorAll('.card')].filter(c=>!c.hidden&&c.offsetParent);
-const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;const first=cs[cols*5];if(!first)return;
+const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1;const first=cs[cols*3];if(!first)return;
 const pad=parseFloat(getComputedStyle(g).paddingTop)||0;g.style.maxHeight=(first.offsetTop-g.offsetTop-pad+4)+'px';g.classList.add('capped')}
 addEventListener('resize',()=>{clearTimeout(capVids.t);capVids.t=setTimeout(capVids,150)});addEventListener('hashchange',()=>setTimeout(capVids,60));
 function ttClose(k){if(!k)return;k.classList.remove('open');k.innerHTML=PLAY;k.focus({preventScroll:true})}
